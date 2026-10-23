@@ -39,3 +39,7 @@ A publicação inicial usou a integração autenticada do GitHub e o navegador. 
 ## Pendências do material
 
 O envio recebido tem 11 CSVs, enquanto o roteiro prevê 12. Enunciado, dicionário e documentos de premissas não foram recebidos. O inventário técnico está em `saidas/inventario.md`; a comparação com o dicionário está pendente. Consulte `saidas/revisao_roteiro.md` antes de considerar a configuração concluída.
+
+## Tratativa do case
+
+O plano de trabalho, as fontes, as regras de tratamento e as pendências estão em [docs/TRATATIVA_CASE.md](docs/TRATATIVA_CASE.md). Consulte esse arquivo ao continuar o case.

@@ -9,7 +9,7 @@ A revisão confrontou o Word de instruções, o ZIP recebido, o projeto neste am
 | 1 e 2. Pasta e estrutura | Concluídas neste ambiente | vitaliza-grupo-09 com docs/, dados/brutos/, dados/processados/, notebooks/, src/ e saidas/. Não foi criada pasta no computador pessoal. |
 | 2. Regras e arquivos iniciais | Verificados | AGENTS.md corresponde ao modelo, com grupo 9 e comandos preenchidos; CLAUDE.md contém @AGENTS.md; .gitignore corresponde às seis regras exigidas; quatro .gitkeep vazios; README e registro de decisões presentes. |
 | 3. Importação | Parcial | Todos os 11 CSVs, o parquet e os dois conjuntos de heatmaps recebidos foram importados. O roteiro prevê 12 CSVs; sem lista oficial, isso não prova qual arquivo faltaria nem exclui divergência no roteiro. |
-| 3. Documentação | Pendente | Não recebidos PDFs do enunciado e dicionário, LEIA-ME.md, dicionario_dados.md e premissas.md. docs/ contém somente .gitkeep. |
+| 3. Documentação | Pendente | Não recebidos PDFs do enunciado e dicionário, LEIA-ME.md, dicionario_dados.md e premissas.md. O roteiro de tratativa do grupo está em docs/, mas não substitui a documentação oficial pendente. |
 | 3. Preservação | Verificada neste ambiente | Os 12 arquivos tabulares são idênticos ao ZIP por SHA-256. Não há ZIP, .DS_Store ou __MACOSX em dados/brutos/. Arquivos 0444 e diretórios 0555. Teste sem privilégios que contornem permissões recusou escrita. |
 | 4. Python | Concluída neste ambiente | .venv isolado; pandas, pyarrow 26, matplotlib e JupyterLab importados; pip check sem incompatibilidades; requisitos com versões fixadas. |
 | 4. Leitura das bases | Verificada | atividades.parquet: 1.254.475 linhas; usuarios.csv: 64.948 linhas. Inventário reproduzido após a revisão. |
