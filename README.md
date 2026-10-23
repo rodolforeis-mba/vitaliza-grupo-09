@@ -15,7 +15,7 @@ Projeto do MBA IA for Business do Inteli para estudar a saída de assinantes da 
 
 ## Ambiente
 
-Python 3.12. Crie o ambiente com `python -m venv .venv` e instale as dependências com `python -m pip install -r requirements.txt` após ativá-lo.
+Ambiente validado com Python 3.12 no Linux. A instalação no Windows/macOS ainda precisa ser validada em cada computador. Crie o ambiente com `python -m venv .venv` e instale as dependências com `python -m pip install -r requirements.txt` após ativá-lo.
 
 Ativação no Linux/macOS: `source .venv/bin/activate`.
 Ativação no Windows PowerShell: `.venv\Scripts\Activate.ps1`.
@@ -24,3 +24,18 @@ Abra os notebooks com `python -m jupyterlab`.
 ## Dados e colaboração
 
 Os dados do data room devem ser copiados separadamente para `dados/brutos/`. Dados, ambiente virtual e `.env` não são enviados ao GitHub. Antes de trabalhar, atualize o projeto; ao terminar, revise as alterações antes de commit e push.
+
+## Entrada dos integrantes
+
+1. Aceite o convite do repositório privado com sua conta do GitHub.
+2. Clone o repositório em uma pasta local fora de OneDrive, iCloud ou Google Drive.
+3. Crie `dados/brutos/` e `dados/processados/`; copie o data room separadamente, conforme o roteiro da aula.
+4. Crie e ative `.venv` e instale `requirements.txt`. Depois proteja os dados originais contra escrita no seu sistema.
+5. Abra a pasta no Codex ou Claude Code, leia `AGENTS.md` e valide a leitura das bases.
+6. Antes de trabalhar, faça `git pull`; ao terminar, revise e envie somente código, documentação e resultados.
+
+A publicação inicial usou a integração autenticada do GitHub e o navegador. Isso não configura automaticamente o Git, o GitHub CLI ou tokens no computador dos integrantes. Siga os passos 5 a 7 do roteiro se usar o fluxo com `gh` e `.env`.
+
+## Pendências do material
+
+O envio recebido tem 11 CSVs, enquanto o roteiro prevê 12. Enunciado, dicionário e documentos de premissas não foram recebidos. O inventário técnico está em `saidas/inventario.md`; a comparação com o dicionário está pendente. Consulte `saidas/revisao_roteiro.md` antes de considerar a configuração concluída.

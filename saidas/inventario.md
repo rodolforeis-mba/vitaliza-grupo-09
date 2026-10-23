@@ -4,7 +4,7 @@
 
 Inventário estrutural dos arquivos recebidos. Nenhum filtro, junção ou limpeza foi aplicado. Os números representam os arquivos completos, sem aplicação de corte temporal para análise de negócio.
 
-O pacote recebido contém 11 CSVs; o roteiro de configuração prevê 12. Sem o dicionário não é possível identificar com segurança qual arquivo falta. Enunciado, dicionário, LEIA-ME.md e premissas.md não vieram no pacote. Comparação de colunas e tipos esperados permanece pendente.
+O pacote recebido contém 11 CSVs; o roteiro de configuração prevê 12. Sem a lista oficial não é possível concluir se há arquivo faltante ou divergência no roteiro. Enunciado, dicionário, LEIA-ME.md e premissas.md não vieram no pacote. Comparação de colunas e tipos esperados permanece pendente.
 
 Tipos são os detectados pelo pandas na leitura padrão, não uma validação do significado das colunas. Vazios seguem a detecção padrão de valores ausentes do pandas. Textos vazios ou espaços e sentinelas não convencionais podem exigir revisão quando o dicionário estiver disponível.
 
