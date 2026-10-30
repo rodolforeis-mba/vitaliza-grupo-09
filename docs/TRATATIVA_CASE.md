@@ -91,9 +91,10 @@ As etapas abaixo são propostas de trabalho; não representam conclusões já ob
 - [x] Repositório privado publicado e vinculado a este projeto.
 - [x] Novo envio conferido: 11 CSVs, 1 parquet e 2 ZIPs, idênticos aos originais já organizados.
 - [x] Arquivos enviados organizados em pasta persistente do projeto, sem modificar seu conteúdo.
-- [ ] Receber enunciado, dicionário e premissas oficiais.
-- [ ] Esclarecer os 11 CSVs recebidos frente aos 12 previstos no roteiro; não é possível afirmar qual arquivo faltaria.
-- [ ] Validar colunas, tipos e relações contra o dicionário.
+- [x] Receber enunciado, dicionário e premissas oficiais (PDFs em `docs/`; premissas na seção 03 do enunciado; versão Markdown em `docs/dicionario_dados.md`).
+- [x] Esclarecer os 11 CSVs recebidos frente aos 12 previstos no roteiro: o dicionário lista 11 CSVs; a divergência é do roteiro (ver `decisoes.md`, 29/10/2026).
+- [x] Validar colunas e formatos contra o dicionário (ver `saidas/inventario.md` e `decisoes.md`).
+- [ ] Validar chaves e relações entre os arquivos antes das junções.
 - [ ] Confirmar definições de churn, base elegível e receita antes de calcular indicadores de negócio.
 - [ ] Validar a configuração de cada integrante no próprio computador e o acesso separado ao data room.
 

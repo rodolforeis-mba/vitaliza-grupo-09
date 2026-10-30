@@ -38,7 +38,7 @@ A publicação inicial usou a integração autenticada do GitHub e o navegador. 
 
 ## Pendências do material
 
-O envio recebido tem 11 CSVs, enquanto o roteiro prevê 12. Enunciado, dicionário e documentos de premissas não foram recebidos. O inventário técnico está em `saidas/inventario.md`; a comparação com o dicionário está pendente. Consulte `saidas/revisao_roteiro.md` antes de considerar a configuração concluída.
+Enunciado e dicionário estão em `docs/` (PDFs e `docs/dicionario_dados.md`); as premissas de negócio estão na seção 03 do enunciado. O data room tem 11 CSVs, o parquet e os heatmaps, como lista o dicionário: o "12 CSVs" do roteiro é divergência do roteiro. O inventário e a comparação com o dicionário estão em `saidas/inventario.md`, e as decisões em `decisoes.md`. `saidas/revisao_roteiro.md` registra a revisão de 22/10/2026, anterior a esses documentos.
 
 ## Tratativa do case
 

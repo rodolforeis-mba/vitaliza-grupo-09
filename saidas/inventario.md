@@ -4,9 +4,9 @@
 
 Inventário estrutural dos arquivos recebidos. Nenhum filtro, junção ou limpeza foi aplicado. Os números representam os arquivos completos, sem aplicação de corte temporal para análise de negócio.
 
-O pacote recebido contém 11 CSVs; o roteiro de configuração prevê 12. Sem a lista oficial não é possível concluir se há arquivo faltante ou divergência no roteiro. Enunciado, dicionário, LEIA-ME.md e premissas.md não vieram no pacote. Comparação de colunas e tipos esperados permanece pendente.
+O data room tem 11 CSVs, o atividades.parquet e a pasta heatmaps_90d/, como lista a Visão geral do dicionário (docs/dicionario_dados.md). O "12 arquivos .csv" do roteiro de configuração é uma divergência do roteiro, não arquivo faltante.
 
-Tipos são os detectados pelo pandas na leitura padrão, não uma validação do significado das colunas. Vazios seguem a detecção padrão de valores ausentes do pandas. Textos vazios ou espaços e sentinelas não convencionais podem exigir revisão quando o dicionário estiver disponível.
+Tipos são os detectados pelo pandas na leitura padrão, não uma validação do significado das colunas. Vazios seguem a detecção padrão de valores ausentes do pandas. A seção Comparação com o dicionário lê os valores brutos como texto e aponta sentinelas e formatos que diferem do dicionário.
 
 ## amizades.csv
 
@@ -215,7 +215,129 @@ Tipos são os detectados pelo pandas na leitura padrão, não uma validação do
 
 ## Comparação com o dicionário
 
-Pendente: docs/dicionario_dados.md não foi recebido. Não foram atribuídos significados, formatos esperados ou decisões de limpeza às colunas sem essa referência.
+Referência: docs/dicionario_dados.md. Gerado por src/comparar_dicionario.py. Leitura de todas as colunas como texto, sem conversão de vazios; nenhum arquivo de dados/brutos/ foi alterado.
+
+### Linhas
+
+| Arquivo | Dicionário | Base | Situação |
+| --- | ---: | ---: | --- |
+| usuarios.csv | 64,948 | 64,948 | ok |
+| assinaturas.csv | 32,643 | 32,643 | ok |
+| amizades.csv | 113,480 | 113,480 | ok |
+| campanha_ago26.csv | 14,120 | 14,120 | ok |
+| eventos_assinatura.csv | 275,565 | 275,565 | ok |
+| pagamentos.csv | 165,548 | 165,548 | ok |
+| uso_mensal.csv | 591,662 | 591,662 | ok |
+| atividades.parquet | 1,254,475 | 1,254,475 | ok |
+| onboarding.csv | 63,929 | 63,929 | ok |
+| pesquisa_saida.csv | 643 | 643 | ok |
+| feed_posts.csv | 119,309 | 119,309 | ok |
+| tickets_suporte.csv | 4,422 | 4,422 | ok |
+
+### Colunas
+
+| Arquivo | Faltam | Sobram |
+| --- | --- | --- |
+| usuarios.csv | — | — |
+| assinaturas.csv | — | — |
+| amizades.csv | — | — |
+| campanha_ago26.csv | — | — |
+| eventos_assinatura.csv | — | — |
+| pagamentos.csv | — | — |
+| uso_mensal.csv | — | — |
+| atividades.parquet | — | — |
+| onboarding.csv | — | — |
+| pesquisa_saida.csv | — | — |
+| feed_posts.csv | — | — |
+| tickets_suporte.csv | — | — |
+
+### Categorias listadas no dicionário
+
+Valores fora da lista do dicionário (inclui vazios).
+
+| Arquivo | Coluna | Linhas fora da lista | Valores fora da lista (mais comuns) |
+| --- | --- | ---: | --- |
+| assinaturas.csv | plano_atual | 60 | `cortesia` (60) |
+| assinaturas.csv | canal_cobranca | 60 | `interno` (60) |
+| campanha_ago26.csv | grupo | 0 | — |
+| campanha_ago26.csv | canal | 3,579 | `` (3,579) |
+| campanha_ago26.csv | oferta | 10,648 | `` (10,648) |
+| eventos_assinatura.csv | evento | 0 | — |
+| eventos_assinatura.csv | plano | 72,873 | `` (72,873) |
+| eventos_assinatura.csv | canal_cobranca | 0 | — |
+| pagamentos.csv | metodo | 0 | — |
+| pagamentos.csv | status | 0 | — |
+| atividades.parquet | origem | 0 | — |
+| pesquisa_saida.csv | motivo_principal | 0 | — |
+| tickets_suporte.csv | canal | 0 | — |
+| tickets_suporte.csv | status | 0 | — |
+
+### Categorias sem lista no dicionário
+
+Variações = valores que viram o mesmo depois de tirar espaços e maiúsculas.
+
+| Arquivo | Coluna | Valores distintos | Grupos com variação | Exemplos |
+| --- | --- | ---: | ---: | --- |
+| usuarios.csv | sexo | 7 | 0 | — |
+| usuarios.csv | uf | 11 | 0 | — |
+| usuarios.csv | canal_aquisicao | 7 | 0 | — |
+| usuarios.csv | sistema | 5 | 2 | `android` / `Android`; `ios` / `IOS` / `iOS` |
+| usuarios.csv | relogio_conectado | 3 | 0 | — |
+| assinaturas.csv | status_atual | 3 | 0 | — |
+| assinaturas.csv | renovacao_automatica | 2 | 0 | — |
+| assinaturas.csv | motivo_fim | 5 | 0 | — |
+| atividades.parquet | tipo | 11 | 0 | — |
+| onboarding.csv | nivel | 4 | 0 | — |
+| tickets_suporte.csv | categoria_atendente | 6 | 0 | — |
+
+### Formatos de data
+
+Padrão: dígitos viram 9 e letras viram a.
+
+| Arquivo | Coluna | Padrões distintos | Padrões mais comuns |
+| --- | --- | ---: | --- |
+| usuarios.csv | data_cadastro | 1 | `9999-99-99 99:99:99` (64,948) |
+| usuarios.csv | data_nascimento | 2 | `9999-99-99` (61,647); `(vazio)` (3,301) |
+| assinaturas.csv | inicio | 1 | `9999-99-99` (32,643) |
+| assinaturas.csv | data_fim | 2 | `9999-99-99` (17,830); `(vazio)` (14,813) |
+| amizades.csv | desde | 1 | `9999-99-99` (113,480) |
+| campanha_ago26.csv | enviado_em | 2 | `9999-99-99 99:99:99` (10,541); `(vazio)` (3,579) |
+| eventos_assinatura.csv | data_hora | 2 | `9999-99-99a99:99:99a` (186,323); `9999-99-99 99:99:99` (89,242) |
+| pagamentos.csv | data_hora | 2 | `9999-99-99a99:99:99a` (112,126); `9999-99-99 99:99:99` (53,422) |
+| uso_mensal.csv | mes | 1 | `9999-99` (591,662) |
+| atividades.parquet | inicio | 1 | `9999-99-99 99:99:99` (1,254,475) |
+| onboarding.csv | respondido_em | 1 | `9999-99-99` (63,929) |
+| pesquisa_saida.csv | respondido_em | 1 | `9999-99-99` (643) |
+| feed_posts.csv | data_hora | 1 | `9999-99-99 99:99:99` (119,309) |
+| tickets_suporte.csv | aberto_em | 1 | `9999-99-99 99:99:99` (4,422) |
+| tickets_suporte.csv | resolvido_em | 2 | `9999-99-99` (2,917); `(vazio)` (1,505) |
+
+### Heatmaps
+
+| Data | Dicionário | Base | Situação |
+| --- | ---: | ---: | --- |
+| 2026-07-31 | 12,426 | 12,426 | ok |
+| 2026-09-30 | 13,047 | 13,047 | ok |
+
+### Outros pontos
+
+- usuarios.csv · `cep_prefixo`: 1,894 vazios; 1,094 preenchidos sem 3 dígitos (padrões: `99` (1,094)).
+- campanha_ago26.csv · `canal` vazio por grupo: `controle` (3,579).
+- campanha_ago26.csv · `oferta` preenchida por grupo: `cupom` (3,472).
+- eventos_assinatura.csv · `app_store`: 92,741 horários com "Z" e 0 sem "Z".
+- eventos_assinatura.csv · `google_play`: 93,582 horários com "Z" e 0 sem "Z".
+- eventos_assinatura.csv · `web_cartao`: 0 horários com "Z" e 58,775 sem "Z".
+- eventos_assinatura.csv · `web_pix`: 0 horários com "Z" e 30,467 sem "Z".
+- eventos_assinatura.csv · `plano` vazio por evento: `trial_iniciado` (46,996); `trial_expirado` (19,143); `renovacao_automatica_desligada` (6,734).
+- pagamentos.csv · `valor`: 19,750 valores não numéricos na leitura padrão; padrões mais comuns: `99.99` (130,140); `a$ 99,99` (17,746); `999.99` (15,290); `a$ 999,99` (2,004); `-99.99` (206).
+- pagamentos.csv · `valor` no formato "R$ 99,99" por método: `cartao` (13,044); `pix_automatico` (6,706).
+- pagamentos.csv · `valor` negativo por status: `chargeback` (296); `estornado` (72).
+- pagamentos.csv · `app_store`: 57,020 horários com "Z" e 0 sem "Z".
+- pagamentos.csv · `cartao`: 0 horários com "Z" e 34,676 sem "Z".
+- pagamentos.csv · `google_play`: 55,106 horários com "Z" e 0 sem "Z".
+- pagamentos.csv · `pix_automatico`: 0 horários com "Z" e 18,746 sem "Z".
+- uso_mensal.csv · `mes` vai de 2025-01 a 2026-09 (dicionário: 2025-01 a 2026-09).
+- atividades.parquet · `treino_com`: 1,240,338 textos vazios e 14,137 preenchidos; o dicionário diz "se houver", mas a coluna não tem nulos.
 
 ## Preservação
 

@@ -5,14 +5,15 @@ import csv
 import gc
 import pandas as pd
 import pyarrow.parquet as pq
+from comparar_dicionario import comparar
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / 'dados/brutos'
 lines = ['# Inventário do data room Vitaliza · grupo 9', '',
          '## Escopo e limitações', '',
          'Inventário estrutural dos arquivos recebidos. Nenhum filtro, junção ou limpeza foi aplicado. Os números representam os arquivos completos, sem aplicação de corte temporal para análise de negócio.', '',
-         'O pacote recebido contém 11 CSVs; o roteiro de configuração prevê 12. Sem a lista oficial não é possível concluir se há arquivo faltante ou divergência no roteiro. Enunciado, dicionário, LEIA-ME.md e premissas.md não vieram no pacote. Comparação de colunas e tipos esperados permanece pendente.', '',
-         'Tipos são os detectados pelo pandas na leitura padrão, não uma validação do significado das colunas. Vazios seguem a detecção padrão de valores ausentes do pandas. Textos vazios ou espaços e sentinelas não convencionais podem exigir revisão quando o dicionário estiver disponível.', '']
+         'O data room tem 11 CSVs, o atividades.parquet e a pasta heatmaps_90d/, como lista a Visão geral do dicionário (docs/dicionario_dados.md). O "12 arquivos .csv" do roteiro de configuração é uma divergência do roteiro, não arquivo faltante.', '',
+         'Tipos são os detectados pelo pandas na leitura padrão, não uma validação do significado das colunas. Vazios seguem a detecção padrão de valores ausentes do pandas. A seção Comparação com o dicionário lê os valores brutos como texto e aponta sentinelas e formatos que diferem do dicionário.', '']
 summary=[]
 for f in sorted(RAW.iterdir()):
     if f.suffix.lower() == '.csv':
@@ -40,8 +41,7 @@ for folder in sorted((RAW/'heatmaps_90d').iterdir()):
     print(f'Heatmaps {folder.name}: {len(images)} imagens',flush=True)
     example=images[0].relative_to(folder).as_posix() if images else '(nenhuma)'
     lines.append(f'| {folder.name} | {len(images):,} | {example} |')
-lines += ['', '## Comparação com o dicionário', '',
-          'Pendente: docs/dicionario_dados.md não foi recebido. Não foram atribuídos significados, formatos esperados ou decisões de limpeza às colunas sem essa referência.', '',
+lines += ['', *comparar(),
           '## Preservação', '', 'Nenhum arquivo de dados/brutos/ foi modificado pelo inventário. Dados permanecem excluídos do Git. A proteção contra escrita é aplicada e verificada na etapa de importação.', '']
 (ROOT/'saidas/inventario.md').write_text('\n'.join(lines),encoding='utf-8')
 print('Inventário salvo em saidas/inventario.md',flush=True)

@@ -17,9 +17,8 @@
 
 ## Pendente
 
-- Receber enunciado, dicionário e os documentos LEIA-ME.md e premissas.md.
-- Identificar com a documentação a diferença entre os 11 CSVs recebidos e os 12 previstos no roteiro.
-- Comparar os esquemas e tipos com o dicionário.
+- LEIA-ME.md e premissas.md não fazem parte do material recebido; as premissas estão na seção 03 do enunciado (docs/).
+- Resolvido em 29/10/2026: enunciado e dicionário em docs/; 11 CSVs confirmados pelo dicionário; comparação com o dicionário em saidas/inventario.md.
 
 
 ## Pacote distribuído
