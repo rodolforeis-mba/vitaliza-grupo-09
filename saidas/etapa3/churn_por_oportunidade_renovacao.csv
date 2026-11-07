@@ -1,0 +1,16 @@
+cluster_id,exposicao_renovacao,n,churn_n,churn_pct,ic95_inf_pct,ic95_sup_pct
+0,anual_aniversario_setembro,96.0,17.0,17.708,11.361,26.541
+0,anual_fora_aniversario,1128.0,0.0,0.0,0.0,0.339
+0,mensal,1150.0,68.0,5.913,4.691,7.429
+1,anual_aniversario_setembro,171.0,6.0,3.509,1.618,7.443
+1,anual_fora_aniversario,2533.0,2.0,0.079,0.022,0.287
+1,mensal,2730.0,153.0,5.604,4.802,6.531
+2,anual_aniversario_setembro,170.0,82.0,48.235,40.846,55.702
+2,anual_fora_aniversario,1804.0,1.0,0.055,0.01,0.313
+2,mensal,1140.0,83.0,7.281,5.912,8.937
+3,anual_aniversario_setembro,277.0,221.0,79.783,74.661,84.091
+3,anual_fora_aniversario,1708.0,3.0,0.176,0.06,0.515
+3,mensal,97.0,19.0,19.588,12.914,28.578
+4,anual_aniversario_setembro,3.0,0.0,0.0,0.0,56.15
+4,anual_fora_aniversario,479.0,2.0,0.418,0.115,1.509
+4,mensal,833.0,57.0,6.843,5.319,8.763

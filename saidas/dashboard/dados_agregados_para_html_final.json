@@ -1,0 +1,120 @@
+{
+  "titulo": "Vitaliza | Análise de clusters | Etapa 3",
+  "coorte": "2026-09-01",
+  "corte": "2026-09-30",
+  "base_n": 14319,
+  "churn_n": 714,
+  "segments": [
+    {
+      "id": 0,
+      "nome": "Moderados guiados",
+      "n": 2374,
+      "churn_n": 85,
+      "churn_pct": 3.58,
+      "ci95": [
+        2.905,
+        4.406
+      ],
+      "treinos_bi_mediana_2m": 6.0,
+      "treinos_validos_mediana_2m": 14.0,
+      "dias_ativos_mediana_2m": 5.5,
+      "sessoes_app_mediana_2m": 9.0,
+      "tempo_assinatura_dias_mediana": 298.0,
+      "percentual_mensal": 48.44,
+      "churn_mensal_pct": 5.913,
+      "anual_aniversario_n": 96,
+      "anual_aniversario_churn_n": 17,
+      "anual_aniversario_churn_pct": 17.708,
+      "acao_recomendada": "Experiência de treino guiado/moderado: evitar desconto massivo; testar redução de fricção e trilhas progressivas; acompanhar chamados e recusas prévias."
+    },
+    {
+      "id": 1,
+      "nome": "Frequentes",
+      "n": 5434,
+      "churn_n": 161,
+      "churn_pct": 2.963,
+      "ci95": [
+        2.544,
+        3.448
+      ],
+      "treinos_bi_mediana_2m": 22.0,
+      "treinos_validos_mediana_2m": 24.0,
+      "dias_ativos_mediana_2m": 18.0,
+      "sessoes_app_mediana_2m": 29.0,
+      "tempo_assinatura_dias_mediana": 290.0,
+      "percentual_mensal": 50.24,
+      "churn_mensal_pct": 5.604,
+      "anual_aniversario_n": 171,
+      "anual_aniversario_churn_n": 6,
+      "anual_aniversario_churn_pct": 3.509,
+      "acao_recomendada": "Frequentes: preservar estabilidade, personalização leve e progressão; testar fidelização sem interferência comercial excessiva."
+    },
+    {
+      "id": 2,
+      "nome": "Moderados ao ar livre",
+      "n": 3114,
+      "churn_n": 166,
+      "churn_pct": 5.331,
+      "ci95": [
+        4.595,
+        6.176
+      ],
+      "treinos_bi_mediana_2m": 4.0,
+      "treinos_validos_mediana_2m": 12.0,
+      "dias_ativos_mediana_2m": 4.0,
+      "sessoes_app_mediana_2m": 7.0,
+      "tempo_assinatura_dias_mediana": 296.5,
+      "percentual_mensal": 36.61,
+      "churn_mensal_pct": 7.281,
+      "anual_aniversario_n": 170,
+      "anual_aniversario_churn_n": 82,
+      "anual_aniversario_churn_pct": 48.235,
+      "acao_recomendada": "Uso ao ar livre moderado: intervenção prioritária em janela de renovação; melhorias em rotas, desafios progressivos opcionais e comunicação de valor; medir renovação por plano."
+    },
+    {
+      "id": 3,
+      "nome": "Pouco ativos",
+      "n": 2082,
+      "churn_n": 243,
+      "churn_pct": 11.671,
+      "ci95": [
+        10.362,
+        13.122
+      ],
+      "treinos_bi_mediana_2m": 0.0,
+      "treinos_validos_mediana_2m": 0.0,
+      "dias_ativos_mediana_2m": 0.0,
+      "sessoes_app_mediana_2m": 2.0,
+      "tempo_assinatura_dias_mediana": 351.5,
+      "percentual_mensal": 4.66,
+      "churn_mensal_pct": 19.588,
+      "anual_aniversario_n": 277,
+      "anual_aniversario_churn_n": 221,
+      "anual_aniversario_churn_pct": 79.783,
+      "acao_recomendada": "Baixa atividade medida no app: foco principal em renovação anual; antes do vencimento, pesquisar necessidades e testar retomada opt-in; não presumir ausência de atividade fora do app; dividir quem nunca usa e quem deixou de usar."
+    },
+    {
+      "id": 4,
+      "nome": "Novos em aceleração",
+      "n": 1315,
+      "churn_n": 59,
+      "churn_pct": 4.487,
+      "ci95": [
+        3.494,
+        5.744
+      ],
+      "treinos_bi_mediana_2m": 6.0,
+      "treinos_validos_mediana_2m": 9.0,
+      "dias_ativos_mediana_2m": 5.0,
+      "sessoes_app_mediana_2m": 8.0,
+      "tempo_assinatura_dias_mediana": 19.0,
+      "percentual_mensal": 63.35,
+      "churn_mensal_pct": 6.843,
+      "anual_aniversario_n": 3,
+      "anual_aniversario_churn_n": 0,
+      "anual_aniversario_churn_pct": 0.0,
+      "acao_recomendada": "Recentes em aceleração: jornada de ativação e consolidação de hábito nos primeiros 30/60 dias, sem descontos iniciais generalizados."
+    }
+  ],
+  "metodologia": "K-Means K=5 com variáveis até agosto, avaliação de churn de setembro posterior, taxas observacionais, intervalos Wilson e ajuste observacional por contrato, canal, idade e tenure; oportunidade de renovação anual aproximada pelo mês de início."
+}

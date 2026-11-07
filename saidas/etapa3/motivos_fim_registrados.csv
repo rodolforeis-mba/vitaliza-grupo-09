@@ -1,0 +1,16 @@
+cluster_id,motivo_fim,n
+0,chargeback,1
+0,falha_pagamento,14
+0,renovacao_desligada,70
+1,falha_pagamento,26
+1,renovacao_desligada,135
+2,falha_pagamento,13
+2,reembolso,1
+2,renovacao_desligada,152
+3,chargeback,2
+3,falha_pagamento,3
+3,reembolso,2
+3,renovacao_desligada,236
+4,chargeback,8
+4,falha_pagamento,16
+4,renovacao_desligada,35

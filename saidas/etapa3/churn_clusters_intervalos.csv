@@ -1,0 +1,6 @@
+cluster_id,n,churn_n,churn_pct,ic95_inf_pct,ic95_sup_pct,segmento
+0,2374.0,85.0,3.58,2.905,4.406,Moderados de treino guiado
+1,5434.0,161.0,2.963,2.544,3.448,Frequentes e engajados
+2,3114.0,166.0,5.331,4.595,6.176,Moderados ao ar livre
+3,2082.0,243.0,11.671,10.362,13.122,Pouco ativos no aplicativo
+4,1315.0,59.0,4.487,3.494,5.744,Novos em aceleração
