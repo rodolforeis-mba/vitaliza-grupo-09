@@ -1,10 +1,10 @@
-# Tratativa do case Vitaliza do grupo 9
+# Tratativa do case Vitaliza do grupo 8
 
 Este arquivo orienta a continuidade do trabalho do MBA IA for Business do Inteli: estudar a saída de assinantes da Vitaliza, investigar fatores associados e propor ações de retenção apoiadas em evidências. É o plano do grupo e não substitui o enunciado, o dicionário de dados ou as premissas oficiais, ainda pendentes.
 
 ## Identificação e continuidade
 
-- Projeto: Vitaliza, grupo 9.
+- Projeto: Vitaliza, grupo 8.
 - Repositório privado: https://github.com/rodolforeis-mba/vitaliza-grupo-09.
 - Branch de trabalho publicada: main.
 - Regras obrigatórias: [AGENTS.md](../AGENTS.md).
@@ -18,7 +18,7 @@ A integração e o navegador foram autenticados nesta sessão. O Git do terminal
 
 ## Dados organizados e preservados
 
-Os 14 arquivos do novo envio foram organizados na pasta persistente `Vitaliza Grupo 9/Dados originais`, com os nomes de origem. Neste ambiente de trabalho, os dados tabulares estão em `dados/brutos/` e os heatmaps em `dados/brutos/heatmaps_90d/<data>/`.
+Os 14 arquivos do novo envio foram organizados na pasta persistente `Vitaliza Grupo 8/Dados originais`, com os nomes de origem. Neste ambiente de trabalho, os dados tabulares estão em `dados/brutos/` e os heatmaps em `dados/brutos/heatmaps_90d/<data>/`.
 
 O conteúdo dos 12 arquivos tabulares e dos dois ZIPs de heatmaps foi comparado por SHA-256 com o pacote original recebido. Todos são idênticos. Não foram substituídos, modificados nem duplicados os arquivos brutos já organizados.
 

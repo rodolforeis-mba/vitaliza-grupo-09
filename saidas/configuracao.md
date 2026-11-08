@@ -1,4 +1,4 @@
-# Configuração do projeto Vitaliza · grupo 9
+# Configuração do projeto Vitaliza · grupo 8
 
 ## Concluído
 

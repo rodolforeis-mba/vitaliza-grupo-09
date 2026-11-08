@@ -1,4 +1,4 @@
-# Revisão do roteiro de configuração do grupo 9
+# Revisão do roteiro de configuração do grupo 8
 
 A revisão confrontou o Word de instruções, o ZIP recebido, o projeto neste ambiente Linux e o repositório privado publicado. A estrutura e a publicação estão verificadas. O roteiro ainda não está integralmente concluído: faltam documentação do case, esclarecimento da contagem de CSVs e configuração nos computadores dos participantes.
 
@@ -7,7 +7,7 @@ A revisão confrontou o Word de instruções, o ZIP recebido, o projeto neste am
 | Etapa do Word | Situação | Evidência ou pendência |
 | --- | --- | --- |
 | 1 e 2. Pasta e estrutura | Concluídas neste ambiente | vitaliza-grupo-09 com docs/, dados/brutos/, dados/processados/, notebooks/, src/ e saidas/. Não foi criada pasta no computador pessoal. |
-| 2. Regras e arquivos iniciais | Verificados | AGENTS.md corresponde ao modelo, com grupo 9 e comandos preenchidos; CLAUDE.md contém @AGENTS.md; .gitignore corresponde às seis regras exigidas; quatro .gitkeep vazios; README e registro de decisões presentes. |
+| 2. Regras e arquivos iniciais | Verificados | AGENTS.md corresponde ao modelo, com grupo 8 e comandos preenchidos; CLAUDE.md contém @AGENTS.md; .gitignore corresponde às seis regras exigidas; quatro .gitkeep vazios; README e registro de decisões presentes. |
 | 3. Importação | Parcial | Todos os 11 CSVs, o parquet e os dois conjuntos de heatmaps recebidos foram importados. O roteiro prevê 12 CSVs; sem lista oficial, isso não prova qual arquivo faltaria nem exclui divergência no roteiro. |
 | 3. Documentação | Pendente | Não recebidos PDFs do enunciado e dicionário, LEIA-ME.md, dicionario_dados.md e premissas.md. O roteiro de tratativa do grupo está em docs/, mas não substitui a documentação oficial pendente. |
 | 3. Preservação | Verificada neste ambiente | Os 12 arquivos tabulares são idênticos ao ZIP por SHA-256. Não há ZIP, .DS_Store ou __MACOSX em dados/brutos/. Arquivos 0444 e diretórios 0555. Teste sem privilégios que contornem permissões recusou escrita. |

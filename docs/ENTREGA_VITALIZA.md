@@ -1,4 +1,4 @@
-# Vitaliza | Entrega de análise exploratória, K-Means e retenção
+# Vitaliza | Grupo 8 | Entrega de análise exploratória, K-Means e retenção
 
 ## Acesso à apresentação
 
@@ -30,3 +30,8 @@ Corte de negócio: **30/09/2026**. Coorte do modelo: **14.319 assinantes elegív
 Os scripts disponíveis em `src/etapa1/` pressupõem os arquivos do data room na pasta local `vitaliza_brutos/`. Para recomputar integralmente as etapas 2 e 3, é necessário usar os scripts e pacotes de trabalho completos preservados fora do Git. Os artefatos agregados aqui publicados permitem auditar os resultados apresentados, mas não substituem esses arquivos privados.
 
 Esta publicação preserva os arquivos já presentes na branch main, sem alterar os originais.
+
+
+## Equipe responsável (Grupo 8)
+
+Gabriel · Gabriela · Rodolfo · Tarsila · Thiago.

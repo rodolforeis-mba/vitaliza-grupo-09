@@ -1,4 +1,4 @@
-# Projeto Vitaliza · grupo 9
+# Projeto Vitaliza · grupo 8
 
 Projeto do MBA IA for Business do Inteli para estudar a saída de assinantes da Vitaliza e identificar oportunidades de retenção. Data de corte das análises: 30/09/2026.
 
@@ -43,3 +43,14 @@ Enunciado e dicionário estão em `docs/` (PDFs e `docs/dicionario_dados.md`); a
 ## Tratativa do case
 
 O plano de trabalho, as fontes, as regras de tratamento e as pendências estão em [docs/TRATATIVA_CASE.md](docs/TRATATIVA_CASE.md). Consulte esse arquivo ao continuar o case.
+
+
+## Identificação atual do grupo
+
+**MBA Inteli · Grupo 8**
+
+Integrantes (ordem alfabética): **Gabriel, Gabriela, Rodolfo, Tarsila e Thiago**.
+
+[Relatório HTML interativo do Vitaliza](saidas/dashboard/Vitaliza_Relatorio_Final_Interativo.html).
+
+> O nome técnico antigo do repositório (`vitaliza-grupo-09`) permanece no endereço GitHub; a identificação da equipe e dos entregáveis foi atualizada para Grupo 8.

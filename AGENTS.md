@@ -1,4 +1,4 @@
-# Projeto Vitaliza · grupo 9
+# Projeto Vitaliza · grupo 8
 
 ## O case
 A Vitaliza é um app de assinatura para quem treina. O grupo estuda a saída de assinantes:
