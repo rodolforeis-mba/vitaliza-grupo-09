@@ -9,7 +9,7 @@ from comparar_dicionario import comparar
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / 'dados/brutos'
-lines = ['# Inventário do data room Vitaliza · grupo 9', '',
+lines = ['# Inventário do data room Vitaliza · grupo 8', '',
          '## Escopo e limitações', '',
          'Inventário estrutural dos arquivos recebidos. Nenhum filtro, junção ou limpeza foi aplicado. Os números representam os arquivos completos, sem aplicação de corte temporal para análise de negócio.', '',
          'O data room tem 11 CSVs, o atividades.parquet e a pasta heatmaps_90d/, como lista a Visão geral do dicionário (docs/dicionario_dados.md). O "12 arquivos .csv" do roteiro de configuração é uma divergência do roteiro, não arquivo faltante.', '',
