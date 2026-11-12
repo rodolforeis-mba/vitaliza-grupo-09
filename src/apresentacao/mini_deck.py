@@ -23,6 +23,9 @@ BASE = json.loads((ROOT / 'saidas/dashboard/dados_agregados_para_html_final.json
 SEG = {s['id']: s for s in BASE['segments']}
 KS = pd.read_csv(ROOT / 'saidas/etapa2/comparacao_k_2a8.csv').to_dict('records')
 REN = pd.read_csv(ROOT / 'saidas/etapa3/churn_por_oportunidade_renovacao.csv')
+ANIV = pd.read_csv(ROOT / 'saidas/etapa3/aniversariantes_nov_dez_por_persona.csv')
+# Personas do Customer Segmentation Report (frente de Negócios): C0 e C1 unidos em Ativos Estáveis.
+PERSONA = {0: 'Ativos Estáveis', 1: 'Ativos Estáveis', 2: 'Ocasionais ao Ar Livre', 3: 'Anuais Desconectados', 4: 'Recém-chegados em Formação'}
 
 INK, MUTED, TINT, WHITE = RGBColor(0x14, 0x2B, 0x2A), RGBColor(0x52, 0x51, 0x4E), RGBColor(0xEE, 0xF3, 0xF2), RGBColor(0xFF, 0xFF, 0xFF)
 DARK, ON_DARK, ON_DARK_2 = RGBColor(0x12, 0x2E, 0x2C), RGBColor(0xF4, 0xF7, 0xF6), RGBColor(0xB9, 0xCC, 0xC8)
@@ -308,20 +311,21 @@ def main():
     # 8 · Os cinco perfis
     s = prs.slides.add_slide(branco)
     fundo(s, WHITE)
-    titulo(s, 'Cinco perfis de uso, lidos nas unidades originais', 'Medianas de julho e agosto; tamanho e churn de setembro')
-    imagem(s, '06_boxplot_clusters.png', MX, Inches(1.75), w=Inches(12.1), alt='Boxplots das variáveis por cluster')
+    titulo(s, 'Cinco perfis de uso, quatro personas de Negócios', 'Medianas de julho e agosto; tamanho e churn de setembro; persona do Customer Segmentation Report')
+    imagem(s, '06_boxplot_clusters.png', Inches(0.85), Inches(1.7), h=Inches(3.4), alt='Boxplots das variáveis por cluster')
     frases = {0: '6 treinos, quase nada ao ar livre', 1: '22 treinos e 29 sessões', 2: '4 treinos, todos ao ar livre',
               3: '0 treinos; 95% no plano anual', 4: '19 dias de casa, uso subindo'}
     for k in range(5):
         x = MX + Inches(2.45) * k
-        y = Inches(5.55)
-        cartao(s, x, y, Inches(2.3), Inches(1.3), nome=f'Perfil C{k}')
+        y = Inches(5.25)
+        cartao(s, x, y, Inches(2.3), Inches(1.6), nome=f'Perfil C{k}')
         bolinha(s, x + Inches(0.15), y + Inches(0.15), Inches(0.32), CLUSTER[k], nome=f'Cor C{k}')
         texto(s, x + Inches(0.55), y + Inches(0.12), Inches(1.7), Inches(0.4), f"C{k} · {SEG[k]['nome']}", tam=11, negrito=True)
-        texto(s, x + Inches(0.15), y + Inches(0.55), Inches(2.05), Inches(0.75),
-              [[(f"{num(SEG[k]['n'])} · churn {pct(SEG[k]['churn_pct'])}", {'negrito': True, 'tam': 11})], [(frases[k], {'tam': 11, 'cor': MUTED})]], tam=11)
+        texto(s, x + Inches(0.15), y + Inches(0.55), Inches(2.05), Inches(1.0),
+              [[(f"{num(SEG[k]['n'])} · churn {pct(SEG[k]['churn_pct'])}", {'negrito': True, 'tam': 11})], [(frases[k], {'tam': 11, 'cor': MUTED})],
+               [('→ ' + PERSONA[k], {'negrito': True, 'tam': 11, 'cor': INK})]], tam=11)
     rodape(s, 8)
-    notas(s, 'Os nomes resumem o perfil e são hipóteses; as personas são construídas pela trilha de Negócios.')
+    notas(s, 'C0 e C1 viram uma persona só (Ativos Estáveis) porque não diferem em risco depois do ajuste por plano, canal, tempo de casa, idade e janela de renovação (razão de chances 1,21; IC 0,91–1,60). Os demais clusters viram uma persona cada.')
 
     # 9 · Churn por cluster e renovação
     s = prs.slides.add_slide(branco)
@@ -350,14 +354,19 @@ def main():
         pt = pl.series[0].points[i]
         pt.format.fill.solid()
         pt.format.fill.fore_color.rgb = RGBColor.from_string(CLUSTER[k])
-    cartao(s, Inches(8.4), Inches(1.95), Inches(4.35), Inches(3.65), nome='Renovação anual')
-    texto(s, Inches(8.7), Inches(2.15), Inches(3.8), Inches(4.3), [
+    nov = ANIV[(ANIV.mes == 'novembro') & (ANIV.persona == 'Anuais Desconectados')].iloc[0]
+    dez = ANIV[(ANIV.mes == 'dezembro') & (ANIV.persona == 'Anuais Desconectados')].iloc[0]
+    cartao(s, Inches(8.4), Inches(1.95), Inches(4.35), Inches(3.75), nome='Renovação anual')
+    texto(s, Inches(8.7), Inches(2.1), Inches(3.8), Inches(4.4), [
         [('Anuais com aniversário em setembro', {'negrito': True})],
-        [(pct(ren[3]['churn_pct']), {'tam': 36, 'negrito': True, 'cor': RISK, 'fonte': HEAD}), (f"  no C3 ({num(ren[3]['n'])} assinantes)", {})],
-        [(pct(ren[1]['churn_pct']), {'tam': 36, 'negrito': True, 'fonte': HEAD}), (f"  no C1 ({num(ren[1]['n'])} assinantes)", {})],
-        [(f"O C3 é {pct(c3['n'] / base_n * 100)} da base e {pct(c3['churn_n'] / churn_n * 100)} das saídas. O plano anual adia a saída para a renovação: é aí que vale agir.", {'tam': 13, 'cor': MUTED})]], tam=15)
+        [(pct(ren[3]['churn_pct']), {'tam': 32, 'negrito': True, 'cor': RISK, 'fonte': HEAD}), (f"  no C3 ({num(ren[3]['n'])} assinantes)", {})],
+        [(pct(ren[1]['churn_pct']), {'tam': 32, 'negrito': True, 'fonte': HEAD}), (f"  no C1 ({num(ren[1]['n'])} assinantes)", {})],
+        [('Próximos aniversários do C3', {'negrito': True})],
+        [(f"{num(nov.aniversariantes)} em novembro e {num(dez.aniversariantes)} em dezembro: cabem no CS (teto de 300/mês). "
+          f"Em 01/10, {num(nov.renovacao_ja_desligada_em_0110)} dos de novembro já tinham desligado a renovação.", {'tam': 13, 'cor': MUTED})]], tam=15)
     rodape(s, 9)
-    notas(s, 'Taxas observadas em um mês, com intervalo de Wilson no HTML. Não são probabilidades individuais. C4 tem só 3 anuais aniversariantes: não extrapolar.')
+    notas(s, 'Taxas observadas em um mês, com intervalo de Wilson no HTML. Não são probabilidades individuais. C4 tem só 3 anuais aniversariantes: não extrapolar. '
+             'Aniversariantes de novembro e dezembro em saidas/etapa3/aniversariantes_nov_dez_por_persona.csv (quem já desligou a renovação está no intervalo entre os dois avisos da loja).')
 
     # 10 · Limites e próximos passos
     s = prs.slides.add_slide(branco)
