@@ -15,6 +15,15 @@ O relatório é autônomo e pode ser aberto localmente no navegador após baixar
 - `src/etapa1/`: scripts de auditoria e validações associados à preparação de dados.
 - `docs/`: enunciado e dicionário de dados originais, já existentes no repositório.
 
+## Complementos de 11/11/2026
+
+- **Mini deck executivo:** [`saidas/apresentacao/Vitaliza_Grupo8_mini_deck_EDA.pptx`](saidas/apresentacao/Vitaliza_Grupo8_mini_deck_EDA.pptx), 10 slides, gerado por `src/apresentacao/mini_deck.py`.
+- **Distribuições e correlação com o churn:** `saidas/eda/` (7 gráficos e `eda_correlacao.md` com a pergunta que cada gráfico responde), gerados por `src/eda/eda_correlacao.py`.
+- **Reprodução da etapa 2:** `src/etapa2/kmeans_reproducao.py` refaz a coorte de 01/09 e o K-Means K=5 a partir de `dados/brutos/` e confere tamanhos, churn e inércia com o publicado.
+- **Decisões técnicas:** registradas no `decisoes.md` (11/11/2026).
+
+Ordem para reproduzir: `python src/etapa2/kmeans_reproducao.py`, depois `python src/eda/eda_correlacao.py` e `python src/apresentacao/mini_deck.py`.
+
 ## Metodologia
 
 Corte de negócio: **30/09/2026**. Coorte do modelo: **14.319 assinantes elegíveis em 01/09/2026**. Foram identificados cinco clusters com K-Means, a partir de atributos disponíveis antes de setembro. O desfecho posterior de churn não foi utilizado como variável de treinamento.
