@@ -164,8 +164,14 @@ conf('Pesquisa', 'Respostas de quem seguia ativo em 30/09', 289, 'Dicionário, s
      int(q.user_id.isin(corte.user_id).sum()))
 
 # Campanha às 10h de 10/08: conta quem começou até 10/08 e quem terminou em 10/08 ou depois.
+# Dá 14.122. As 2 a mais são as únicas que terminaram em 10/08 por falha de pagamento (após período de
+# carência); as 33 sorteadas que terminaram no dia tinham desligado a renovação. Excluir todos em
+# carência não serve (tiraria 16, 15 deles sorteados), então fica como ressalva.
 d = pd.Timestamp('2026-08-10')
 camp_base = pag[(pag.ini <= d) & (pag.fim.isna() | (pag.fim >= d))]
+fora = camp_base[~camp_base.user_id.isin(c.user_id)]
+print(f'base da campanha pelo retrato: {len(camp_base):,}; fora do sorteio: {len(fora)} '
+      f'(motivo_fim: {fora.motivo_fim.value_counts().to_dict()})')
 conf('Campanha', 'Pagantes em 10/08/2026 pelo retrato (início até 10/08, fim em 10/08 ou depois)', 14120,
      'Enunciado, seção 02', len(camp_base), 2)
 conf('Campanha', 'Linhas da campanha que eram pagantes em 10/08', 14120, 'Dicionário, seção 05',
