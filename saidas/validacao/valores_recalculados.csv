@@ -1,0 +1,39 @@
+bloco,indicador,referencia,fonte_referencia,recalculado,status
+Base,Pagantes ativos em 30/09/2026,14753.0,"Enunciado, seção 01",14753.0,ok
+Base,"Status ""ativa"" no retrato de 01/10, excluindo cortesias",14753.0,"Enunciado, seção 01",14753.0,ok
+Base,Cortesias (plano e canal fora do dicionário),60.0,decisoes.md 29/10/2026,60.0,ok
+Base,% plano anual entre pagantes de 30/09,57.0,"Enunciado, seção 01",57.0,ok
+Base,% plano mensal entre pagantes de 30/09,43.0,"Enunciado, seção 01",43.0,ok
+Base,% canal app_store entre pagantes de 30/09,36.6,"Enunciado, seção 01",36.6,ok
+Base,% canal google_play entre pagantes de 30/09,33.6,"Enunciado, seção 01",33.6,ok
+Base,% canal web_cartao entre pagantes de 30/09,20.3,"Enunciado, seção 01",20.3,ok
+Base,% canal web_pix entre pagantes de 30/09,9.5,"Enunciado, seção 01",9.5,ok
+Base,Pagantes ativos em 01/01/2025,8540.0,"Enunciado, seção 01",8540.0,ok
+Base,Pagantes ativos em 01/09/2026 (coorte do K-Means),14319.0,Enunciado e decisoes.md 07/11,14319.0,ok
+Churn,Churn mensal médio 2025 (%),5.6,"Enunciado, seção 01",5.6,ok
+Churn,Churn mensal médio jan-set 2026 (%),6.6,"Enunciado, seção 01",6.6,ok
+Churn,Abril/2026: perdas,1154.0,"Enunciado, seção 01",1154.0,ok
+Churn,Abril/2026: ativos no início do mês,14237.0,"Enunciado, seção 01",14237.0,ok
+Churn,Abril/2026: churn (%),8.1,"Enunciado, seção 01",8.1,ok
+Churn,Churn 2026-08 (%),5.9,"Enunciado, seção 01",5.9,ok
+Churn,Churn 2026-09 (%),5.0,"Enunciado, seção 01",5.0,ok
+Churn,Saídas da coorte de 01/09 em setembro,714.0,decisoes.md 07/11,714.0,ok
+Saídas jun-set,Assinaturas terminadas de junho a setembro/2026,3389.0,"Enunciado, seção 02",3389.0,ok
+Saídas jun-set,… pela loja,2271.0,"Enunciado, seção 02",2271.0,ok
+Saídas jun-set,… pelo site,1118.0,"Enunciado, seção 02",1118.0,ok
+Saídas jun-set,"Delas, contas que responderam à pesquisa",353.0,"Enunciado, seção 02",353.0,ok
+Pesquisa,Respostas,643.0,"Dicionário, seção 11",643.0,ok
+Pesquisa,Contas que responderam,641.0,"Dicionário, seção 11",641.0,ok
+Pesquisa,Respostas de quem seguia ativo em 30/09,289.0,"Dicionário, seção 11",289.0,ok
+Campanha,"Pagantes em 10/08/2026 pelo retrato (início até 10/08, fim em 10/08 ou depois)",14120.0,"Enunciado, seção 02",14122.0,ressalva
+Campanha,Linhas da campanha que eram pagantes em 10/08,14120.0,"Dicionário, seção 05",14120.0,ok
+Receita set/2026,Cobranças aprovadas (lançamentos),7176.0,Etapa 1,7176.0,ok
+Receita set/2026,Aprovações registradas (R$),499402.4,Etapa 1,499402.4,ok
+Receita set/2026,"Repetições técnicas (mesma conta, instante, método e valor)",93.0,Etapa 1,93.0,ok
+Receita set/2026,Valor das repetições (R$),6830.7,Etapa 1,6830.7,ok
+Receita set/2026,Receita bruta sem repetições (R$),492571.7,Etapa 1 / aula 2,492571.7,ok
+Receita set/2026,"Receita líquida após taxas de loja, cartão e Pix (R$)",436442.0,Aula 2 (referência),436442.35,ok
+Receita set/2026,Líquido unitário 39.90 via app_store (R$),33.92,"Enunciado, seção 03",33.92,ok
+Receita set/2026,Líquido unitário 39.90 via cartao (R$),38.5,"Enunciado, seção 03",38.5,ok
+Receita set/2026,Líquido unitário 39.90 via pix_automatico (R$),39.5,"Enunciado, seção 03",39.5,ok
+Receita set/2026,Líquido unitário 299.90 via app_store (R$),254.92,"Enunciado, seção 03",254.92,ok

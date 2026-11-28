@@ -1,0 +1,22 @@
+arquivo,teste,valor,esperado,status
+usuarios.csv,user_id repetido,0,0,ok
+assinaturas.csv,assinatura_id repetido,0,0,ok
+assinaturas.csv,user_id com mais de uma assinatura,0,0,ok
+pagamentos.csv,pagamento_id repetido,0,0,ok
+campanha_ago26.csv,user_id repetido,0,0,ok
+pesquisa_saida.csv,resposta_id repetido,0,0,ok
+assinaturas.csv,user_id sem conta em usuarios.csv,0,0,ok
+eventos_assinatura.csv,user_id sem conta em usuarios.csv,0,0,ok
+pagamentos.csv,user_id sem conta em usuarios.csv,0,0,ok
+campanha_ago26.csv,user_id sem conta em usuarios.csv,0,0,ok
+pesquisa_saida.csv,user_id sem conta em usuarios.csv,0,0,ok
+eventos_assinatura.csv,user_id de evento com plano preenchido sem assinatura,0,0,ok
+eventos_assinatura.csv,renovação desligada sem plano (no teste grátis) de conta que depois assinou,0,0,ok
+eventos_assinatura.csv,renovação desligada sem plano de conta sem trial_iniciado,0,0,ok
+pagamentos.csv,user_id sem assinatura,0,0,ok
+campanha_ago26.csv,user_id sem assinatura,0,0,ok
+pesquisa_saida.csv,user_id sem assinatura,0,0,ok
+pagamentos.csv,cortesias com cobrança,0,0,ok
+assinaturas.csv × eventos,fim desde 01/07/2024 sem assinatura_expirada no mesmo dia,0,0,ok
+assinaturas.csv × eventos,assinatura_expirada sem fim em assinaturas.csv,0,0,ok
+assinaturas.csv × eventos,canal do retrato diferente do canal do último início/renovação,0,0,ok
