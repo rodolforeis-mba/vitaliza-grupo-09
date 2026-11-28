@@ -22,7 +22,13 @@ O relatório é autônomo e pode ser aberto localmente no navegador após baixar
 - **Reprodução da etapa 2:** `src/etapa2/kmeans_reproducao.py` refaz a coorte de 01/09 e o K-Means K=5 a partir de `dados/brutos/` e confere tamanhos, churn e inércia com o publicado.
 - **Decisões técnicas:** registradas no `decisoes.md` (11/11/2026).
 
-Ordem para reproduzir: `python src/etapa2/kmeans_reproducao.py`, depois `python src/eda/eda_correlacao.py` e `python src/apresentacao/mini_deck.py`.
+## Validação de 28/11/2026
+
+- **Números recalculados e conferidos:** [`saidas/validacao/validacao.md`](saidas/validacao/validacao.md), gerado por `src/validacao/recalculo_valores.py`. O script recalcula dos dados brutos a base de 30/09 (14.753), o churn mensal de 2025 e 2026, as saídas de junho a setembro, a campanha e a receita de setembro, e confere cada número com o enunciado e o dicionário. Resultado: 37 de 38 conferem exatamente, e o restante é uma ressalva explicada. As 21 verificações de chaves e relações estão ok.
+- **Receita líquida de setembro:** R$ 436.442,35, com as taxas da seção 03 do enunciado.
+- **Reprodução:** K-Means e aniversariantes rodados de novo; o resultado é idêntico ao publicado.
+
+Ordem para reproduzir: `python src/validacao/recalculo_valores.py`, `python src/etapa2/kmeans_reproducao.py`, depois `python src/eda/eda_correlacao.py` e `python src/apresentacao/mini_deck.py`.
 
 ## Metodologia
 
@@ -30,7 +36,7 @@ Corte de negócio: **30/09/2026**. Coorte do modelo: **14.319 assinantes elegív
 
 ### Ressalvas
 
-- O líquido de setembro **R$ 436.442** foi extraído do material da aula e não recalculado independentemente a partir das regras de tarifa.
+- O líquido de setembro **R$ 436.442** foi recalculado em 28/11/2026 com as taxas da seção 03 do enunciado (R$ 436.442,35) e confere com a referência da aula. Estornos e chargebacks do mês (R$ 3.058,20) não estão descontados.
 - Os resultados de churn e das campanhas por segmento são descrições observacionais; não representam efeitos causais por si só.
 - Dados brutos, identificadores individuais, arquivos processados por cliente e bases de treino não são publicados neste repositório por privacidade e tamanho; permanecem no data room privado.
 

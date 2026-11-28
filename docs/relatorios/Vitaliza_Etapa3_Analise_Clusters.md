@@ -72,7 +72,7 @@ No GLM com ajuste por plano, canal, log de tenure, idade e indicador de oportuni
 - **Causalidade:** o K-Means é não supervisionado. A relação entre engajamento e churn não prova que elevar treinos reduza saída; estratégias precisam ser testadas.
 - **Tratamento de pesquisa:** a pesquisa é opcional e restrita aos clientes que cancelam no site. Motivos administrativos e respostas livres não são equivalentes.
 - **Campanha:** o cruzamento entre cluster pós-campanha e grupo randomizado não é análise causal, e o estudo de eficácia da campanha exige outro desenho.
-- **Receita:** bruta de setembro reconciliada na Etapa 1; receita líquida de referência não tem fórmula reproduzida independentemente. Não extrapolar impacto financeiro.
+- **Receita:** bruta e líquida de setembro recalculadas e conferidas (R$ 492.571,70 e R$ 436.442,35; `saidas/validacao/`). Não extrapolar impacto financeiro sem efeito causal medido.
 - **Generalização:** a avaliação reflete apenas setembro de 2026 e os parâmetros do K-Means vigente. Validar segmentos novamente em coortes posteriores antes de implantação.
 
 ## 8. Critério de conclusão da Etapa 3

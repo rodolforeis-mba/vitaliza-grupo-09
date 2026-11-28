@@ -87,10 +87,10 @@ Ainda não foram executadas escala, codificação numérica, seleção de atribu
 | Aprovações registradas (7.176 lançamentos) | R$ 499.402,40 | Calculado dos CSVs |
 | 93 repetições candidatas de aprovações | R$ 6.830,70 | Marcadas por conta/instante/método/valor |
 | **Receita bruta após repetição técnica** | **R$ 492.571,70** | Reconciliada com aula 2 (arredondada R$ 492.572) |
-| **Receita líquida do exemplo da aula 2** | **R$ 436.442,00** | Valor de referência pedagógica, **não cálculo independente** |
-| Diferença bruta menos referência líquida | R$ 56.129,70 | Não interpretar como comissão total sem as alíquotas e competência oficiais |
+| **Receita líquida após taxas por canal** | **R$ 436.442,35** | Recalculada em 28/11/2026 com as taxas da seção 03 do enunciado; confere com a referência da aula 2 (R$ 436.442) |
+| Taxas retidas (lojas 15%, cartão 3,5%, Pix 0,99%) | R$ 56.129,35 | Lojas R$ 52.278,48; cartão R$ 3.381,18; Pix R$ 469,69 |
 
-**Ressalva transparente:** o PDF original *Enunciado do case.pdf* foi localizado no GitHub privado, porém as taxas e a regra exata de reconhecimento do líquido não foram extraídas para validação contábil. Não foi inventada uma taxa para fazer os números baterem. Isso **não bloqueia a segmentação**, pois a base do K-Means não contém receita líquida por pessoa, mas a validação integral do indicador líquido no HTML deve aguardar a fórmula oficial.
+**Atualização de 28/11/2026:** a ressalva original desta seção foi resolvida. As taxas estão na seção 03 do enunciado (`docs/`), e `src/validacao/recalculo_valores.py` aplica cada taxa à cobrança aprovada de setembro, sem as 93 repetições, em `Decimal` e com arredondamento só no total. O resultado é R$ 436.442,35, e os líquidos unitários conferem com o enunciado (R$ 33,92 · 38,50 · 39,50 · 254,92). Estornos e chargebacks de setembro (18 cobranças, −R$ 3.058,20) ficam fora desse líquido, como na referência. O detalhe está em `saidas/validacao/`.
 
 ## 8. Critérios de aceite da etapa 1
 
@@ -101,6 +101,6 @@ Ainda não foram executadas escala, codificação numérica, seleção de atribu
 - [x] Reconciliação da base pagante e do churn efetivo.
 - [x] Coorte sem duplicidade e sem desfecho futuro entre as variáveis para clusterização.
 - [x] Cálculo de receita bruta, com receita líquida oficial identificada como referência externa.
-- [ ] Reproduzir o cálculo líquido, dependente de tarifas e premissas do enunciado original, se a apresentação exigir demonstração contábil.
+- [x] Reproduzir o cálculo líquido com as taxas do enunciado (28/11/2026, `saidas/validacao/receita_setembro_por_metodo.csv`).
 
 **Decisão de passagem:** ETAPA 1 APROVADA TECNICAMENTE PARA INICIAR K-MEANS. A reconciliação do líquido é pendência de transparência financeira, não de integridade da matriz de segmentação.

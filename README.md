@@ -15,7 +15,7 @@ Projeto do MBA IA for Business do Inteli para estudar a saída de assinantes da 
 
 ## Ambiente
 
-Ambiente validado com Python 3.12 no Linux. A instalação no Windows/macOS ainda precisa ser validada em cada computador. Crie o ambiente com `python -m venv .venv` e instale as dependências com `python -m pip install -r requirements.txt` após ativá-lo.
+Ambiente validado com Python 3.12 no Linux e, em 28/11/2026, com Python 3.15 no Windows. No Python 3.15, o PyYAML (usado só pelo JupyterLab) não tem pacote pronto; nesse caso, instale apenas as bibliotecas de análise com `--only-binary=:all:` (ver `decisoes.md`). A instalação no macOS ainda precisa ser validada. Crie o ambiente com `python -m venv .venv` e instale as dependências com `python -m pip install -r requirements.txt` após ativá-lo.
 
 Ativação no Linux/macOS: `source .venv/bin/activate`.
 Ativação no Windows PowerShell: `.venv\Scripts\Activate.ps1`.

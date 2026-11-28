@@ -94,8 +94,10 @@ As etapas abaixo são propostas de trabalho; não representam conclusões já ob
 - [x] Receber enunciado, dicionário e premissas oficiais (PDFs em `docs/`; premissas na seção 03 do enunciado; versão Markdown em `docs/dicionario_dados.md`).
 - [x] Esclarecer os 11 CSVs recebidos frente aos 12 previstos no roteiro: o dicionário lista 11 CSVs; a divergência é do roteiro (ver `decisoes.md`, 29/10/2026).
 - [x] Validar colunas e formatos contra o dicionário (ver `saidas/inventario.md` e `decisoes.md`).
-- [ ] Validar chaves e relações entre os arquivos antes das junções.
-- [ ] Confirmar definições de churn, base elegível e receita antes de calcular indicadores de negócio.
-- [ ] Validar a configuração de cada integrante no próprio computador e o acesso separado ao data room.
+- [x] Validar chaves e relações entre os arquivos antes das junções: 21 verificações ok em 28/11/2026 (`saidas/validacao/validacao_chaves.csv`).
+- [x] Confirmar definições de churn, base elegível e receita: regras em `decisoes.md` (28/11/2026). Recalculadas dos brutos, conferem com o enunciado e o dicionário em 37 de 38 valores, e o único restante é uma ressalva explicada (`saidas/validacao/validacao.md`). A receita líquida de setembro foi recalculada: R$ 436.442,35.
+- [ ] Validar a configuração de cada integrante no próprio computador e o acesso separado ao data room. Gabriel (Windows, Python 3.15): validado em 28/11/2026, sem JupyterLab (ver `decisoes.md`).
 
-Próximo passo: incorporar a documentação oficial em `docs/`, atualizar as pendências e apresentar o plano da primeira análise escolhida pelo grupo. Nenhum resultado de negócio foi calculado neste documento.
+Situação em 28/11/2026: documentação oficial incorporada; etapas 1 a 3 (coorte, K-Means K=5, perfis), EDA e mini deck concluídos; números de base, churn e receita recalculados e validados (`saidas/validacao/validacao.md`). O trabalho está na branch `eda-correlacao` e ainda precisa entrar na `main`.
+
+Próximos passos, cada um com plano a aprovar: (1) levar a branch `eda-correlacao` à `main`; (2) avaliar a campanha de 10/08 contra o controle sorteado (objetivo 3 da seção 02 do enunciado); (3) testar o K-Means com uma só medida de frequência; (4) modelo de previsão de saída em 60 dias (objetivo 4).

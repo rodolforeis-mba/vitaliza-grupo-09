@@ -75,7 +75,7 @@ Não usar essas taxas como probabilidade individual preditiva, principalmente po
 - Variação de início de assinatura pode influenciar o cluster 4, e plano anual se associa fortemente ao cluster 3; isso deve ser contextualizado, não usado como prova causal.
 - Não houve treinamento supervisionado, cálculo de previsão de churn, validação por períodos futuros ou uso de dados de setembro na formação dos grupos.
 - As métricas de silhueta são amostrais e dependem das sete variáveis, transformação e escala. Conjuntos alternativos de variáveis podem produzir grupos diferentes.
-- Receita líquida do case permanece referência da aula, não reproduzida independentemente na etapa 1; não é atributo do treinamento.
+- Receita líquida de setembro recalculada em 28/11/2026 (R$ 436.442,35, igual à referência da aula); não é atributo do treinamento.
 
 ## 7. Arquivos
 
