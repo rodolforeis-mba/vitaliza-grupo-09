@@ -5,7 +5,7 @@ Também valida chaves e relações entre os arquivos usados (assinaturas, evento
 pesquisa de saída) antes de qualquer junção.
 
 Regras (ver decisoes.md):
-- pagante = plano_atual mensal ou anual (cortesia fica fora); ativo numa data D = início antes de D e
+- pagante = plano mensal ou anual, excluindo contas de teste pelo domínio de e-mail; ativo numa data D = início antes de D e
   sem fim antes de D (quem termina no próprio dia D ainda conta como ativo em D);
 - churn mensal = perdas no mês / ativos no início do mês (definição do enunciado);
 - horários das lojas (terminados em Z) convertidos para Brasília (UTC−3); site já está em Brasília;
@@ -19,6 +19,9 @@ from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 
 import pandas as pd
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'etapa1'))
+from regras import contas_teste, assinantes_pagantes
 
 ROOT = Path(__file__).resolve().parents[2]
 RAW, OUT = ROOT / 'dados/brutos', ROOT / 'saidas/validacao'
@@ -52,12 +55,12 @@ e = ler('eventos_assinatura.csv')
 p = ler('pagamentos.csv')
 c = ler('campanha_ago26.csv')
 q = ler('pesquisa_saida.csv')
-u = ler('usuarios.csv')[['user_id']]
+u = ler('usuarios.csv')
 
 a['ini'] = pd.to_datetime(a.inicio)
 a['fim'] = pd.to_datetime(a.data_fim.replace('', None))
-pag = a[a.plano_atual.isin(['mensal', 'anual'])].copy()
-print(f'assinaturas pagantes (sem cortesia): {len(a):,} → {len(pag):,} (−{len(a) - len(pag)} cortesias)')
+pag = a[assinantes_pagantes(a,u)].copy()
+print(f'assinaturas pagantes (sem contas de teste e sem planos não pagantes): {len(a):,} → {len(pag):,} (−{len(a) - len(pag)} cortesias)')
 
 
 def ativos(d):

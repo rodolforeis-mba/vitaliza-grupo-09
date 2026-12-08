@@ -6,6 +6,7 @@ from pathlib import Path
 import json
 import pandas as pd
 import numpy as np
+from regras import contas_teste, assinantes_pagantes
 
 B=Path('/mnt/data/vitaliza_brutos')
 O=Path('/mnt/data/vitaliza_etapa1_processados');O.mkdir(exist_ok=True)
@@ -47,12 +48,15 @@ metric('idades_invalidas_0_115',int(accounts.idade_invalida.sum()))
 # Assinantes e coorte temporal: a cópia de 01/10 é usada apenas para datas estáveis de início/fim,
 # e a coorte precisará de validação final nos eventos, pois o status está sobrescrito.
 a['inicio_dt']=pd.to_datetime(a.inicio,errors='coerce');a['fim_dt']=pd.to_datetime(a.data_fim,errors='coerce')
-a['pagante']=a.plano_atual.isin(['mensal','anual'])
+a['conta_teste']=a.user_id.isin(contas_teste(u))
+metric('contas_teste_dominio',len(contas_teste(u)))
+metric('assinaturas_contas_teste',int(a.conta_teste.sum()))
+a['pagante']=assinantes_pagantes(a,u)
 a['elegivel_set_01']=a.pagante & a.inicio_dt.lt(OBS)&(a.fim_dt.isna()|a.fim_dt.ge(OBS))
 a['ativo_set_30_estimativa']=a.pagante & a.inicio_dt.lt(CUT) & (a.fim_dt.isna()|a.fim_dt.ge(CUT))
 metric('assinaturas_pagantes_corte_snapshot',int(a.ativo_set_30_estimativa.sum()))
 metric('assinaturas_elegiveis_01_set_estimativa',int(a.elegivel_set_01.sum()))
-metric('cortesia_total',int((~a.pagante).sum()))
+metric('cortesia_total',int(a.plano_atual.eq('cortesia').sum()))
 metric('assinaturas_terminaram_durante_set',int((a.elegivel_set_01 & a.fim_dt.ge(OBS)&a.fim_dt.lt(CUT)).sum()))
 metric('pagantes_user_id_unicos_no_corte',int(a.loc[a.ativo_set_30_estimativa,'user_id'].nunique()))
 

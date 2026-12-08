@@ -3,6 +3,7 @@ Execução: python vitaliza_etapa1_continuacao.py && python vitaliza_etapa1_vali
 """
 from pathlib import Path
 import pandas as pd, numpy as np, json
+from regras import contas_teste
 B=Path('/mnt/data/vitaliza_brutos');O=Path('/mnt/data/vitaliza_etapa1_processados');O.mkdir(exist_ok=True)
 OBS=pd.Timestamp('2026-09-01');CUT=pd.Timestamp('2026-10-01')
 co=pd.read_csv(O/'coorte_setembro_pre_kmeans.csv',dtype={'user_id':'string','assinatura_id':'string'})
@@ -31,8 +32,9 @@ a=pd.read_csv(B/'assinaturas.csv',dtype='string'); e=pd.read_csv(B/'eventos_assi
 a['fim_dt']=pd.to_datetime(a['data_fim'],errors='coerce')
 e['horario_br']=localtime(e['data_hora']); exp=e[e.evento=='assinatura_expirada'].copy()
 exp['data_evento']=exp.horario_br.dt.normalize()
-sep_end=a[a.fim_dt.between(OBS,CUT-pd.Timedelta(days=1))].copy()
-exp_sep=exp[(exp.horario_br>=OBS)&(exp.horario_br<CUT)].copy()
+test_ids=contas_teste(pd.read_csv(B/'usuarios.csv',dtype='string'))
+sep_end=a[~a.user_id.isin(test_ids) & a.fim_dt.between(OBS,CUT-pd.Timedelta(days=1))].copy()
+exp_sep=exp[~exp.user_id.isin(test_ids) & (exp.horario_br>=OBS)&(exp.horario_br<CUT)].copy()
 joined=sep_end[['user_id','assinatura_id','fim_dt']].merge(exp_sep[['user_id','data_evento']],how='left',on='user_id',indicator=True)
 # Compare users not just presence but exact date; multiple events for same user can multiply joins.
 matching=joined['fim_dt'].eq(joined['data_evento'])

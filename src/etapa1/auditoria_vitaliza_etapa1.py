@@ -1,5 +1,6 @@
 from pathlib import Path
 import pandas as pd, json, numpy as np
+from regras import contas_teste, assinantes_pagantes
 base=Path('/mnt/data/vitaliza_brutos')
 keys={'usuarios.csv':'user_id','assinaturas.csv':'assinatura_id','onboarding.csv':'onboarding_id','uso_mensal.csv':None,'eventos_assinatura.csv':None,'pagamentos(1).csv':'pagamento_id','amizades.csv':None,'campanha_ago26.csv':'user_id','tickets_suporte.csv':'ticket_id','pesquisa_saida.csv':'resposta_id'}
 records={}; dfs={}
@@ -29,6 +30,7 @@ for name in ('eventos_assinatura.csv','pagamentos(1).csv'):
 u=dfs['usuarios.csv'];a=dfs['assinaturas.csv'];p=dfs['pagamentos(1).csv'];o=dfs['onboarding.csv'];m=dfs['uso_mensal.csv']
 records['usuarios.csv']['cep_dois_digitos']=int(u.cep_prefixo.str.fullmatch(r'\d{2}').sum())
 records['usuarios.csv']['data_nascimento_vazia']=int(u.data_nascimento.eq('').sum())
+records['usuarios.csv']['contas_teste_dominio']=len(contas_teste(u))
 records['assinaturas.csv']['cortesia']=int(a.plano_atual.eq('cortesia').sum())
 records['onboarding.csv']['objetivo_vazio']=int(o.objetivo_texto.str.strip().eq('').sum())
 records['pagamentos(1).csv']['formato_reais']=int(p.valor.str.contains('R$',regex=False).sum())
@@ -37,7 +39,7 @@ records['eventos_assinatura.csv']['plano_vazio']=int(dfs['eventos_assinatura.csv
 # audit churn baseline approximate snapshot vs events divergence
 records['assinaturas.csv']['atividades_snapshot']=int(a.status_atual.eq('ativa').sum())
 # counts active by simple dates NOT official validation
-starts=pd.to_datetime(a.inicio,errors='coerce'); ends=pd.to_datetime(a.data_fim,errors='coerce');eligible=a.plano_atual.isin(['mensal','anual']) & (starts<=pd.Timestamp('2026-09-30')) & (ends.isna() | (ends>pd.Timestamp('2026-09-30')))
+starts=pd.to_datetime(a.inicio,errors='coerce'); ends=pd.to_datetime(a.data_fim,errors='coerce');eligible=assinantes_pagantes(a,u) & (starts<=pd.Timestamp('2026-09-30')) & (ends.isna() | (ends>pd.Timestamp('2026-09-30')))
 records['assinaturas.csv']['data_fim_apos_corte_estimativa_nao_validada']=int(eligible.sum())
 # validate alignment uso 2025 absent 2026 zero
 records['uso_mensal.csv']['jan_2025_zero']=int(((m.mes=='2025-01')&(m.minutos=='0')).sum())
