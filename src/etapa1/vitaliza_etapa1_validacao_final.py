@@ -1,10 +1,10 @@
 """Etapa 1 Vitaliza: validações adicionais, sem modificar fontes brutas.
-Execução: python vitaliza_etapa1_continuacao.py && python vitaliza_etapa1_validacao_final.py
+Execução: python src/etapa1/vitaliza_etapa1_continuacao.py && python src/etapa1/vitaliza_etapa1_validacao_final.py
 """
 from pathlib import Path
 import pandas as pd, numpy as np, json
 from regras import contas_teste, marcar_pagamentos_duplicados
-B=Path('/mnt/data/vitaliza_brutos');O=Path('/mnt/data/vitaliza_etapa1_processados');O.mkdir(exist_ok=True)
+B=Path(__file__).resolve().parents[2] / 'dados/brutos';O=Path(__file__).resolve().parents[2] / 'dados/processados' / 'etapa1';O.mkdir(parents=True,exist_ok=True)
 OBS=pd.Timestamp('2026-09-01');CUT=pd.Timestamp('2026-10-01')
 co=pd.read_csv(O/'coorte_setembro_pre_kmeans.csv',dtype={'user_id':'string','assinatura_id':'string'})
 metrics=json.loads((O/'indicadores_auditoria.json').read_text())
@@ -49,7 +49,7 @@ historical={
  'fim_status_nao_usado_para_coorte':True
 }
 # Checagem de política de receita; não inferir alíquotas de diferença entre valores apresentados na aula.
-p=pd.read_csv(B/'pagamentos(1).csv',dtype='string')
+p=pd.read_csv(B/'pagamentos.csv',dtype='string')
 p['data_local']=localtime(p.data_hora);p['centavos']=pd.to_numeric(p.valor.str.replace('R$','',regex=False).str.replace(' ','',regex=False).str.replace(',','.',regex=False),errors='coerce').mul(100).round().astype('Int64')
 ap=p[p.status.eq('aprovado')].copy()
 ap['duplicado_candidato']=marcar_pagamentos_duplicados(ap,valor_col='centavos')

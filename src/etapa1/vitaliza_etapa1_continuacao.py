@@ -8,8 +8,8 @@ import pandas as pd
 import numpy as np
 from regras import contas_teste, assinantes_pagantes, marcar_pagamentos_duplicados
 
-B=Path('/mnt/data/vitaliza_brutos')
-O=Path('/mnt/data/vitaliza_etapa1_processados');O.mkdir(exist_ok=True)
+B=Path(__file__).resolve().parents[2] / 'dados/brutos'
+O=Path(__file__).resolve().parents[2] / 'dados/processados' / 'etapa1';O.mkdir(parents=True,exist_ok=True)
 CUT=pd.Timestamp('2026-10-01')
 OBS=pd.Timestamp('2026-09-01')
 
@@ -25,10 +25,10 @@ def numeric(s):return pd.to_numeric(s,errors='coerce')
 def dump(name,frame):
     frame.to_csv(O/name,index=False)
 
-u=read('usuarios.csv');a=read('assinaturas.csv');ev=read('eventos_assinatura.csv');pay=read('pagamentos(1).csv'); m=read('uso_mensal.csv');on=read('onboarding.csv');feed=read('feed_posts.csv');tickets=read('tickets_suporte.csv');survey=read('pesquisa_saida.csv');campaign=read('campanha_ago26.csv'); friends=read('amizades.csv')
+u=read('usuarios.csv');a=read('assinaturas.csv');ev=read('eventos_assinatura.csv');pay=read('pagamentos.csv'); m=read('uso_mensal.csv');on=read('onboarding.csv');feed=read('feed_posts.csv');tickets=read('tickets_suporte.csv');survey=read('pesquisa_saida.csv');campaign=read('campanha_ago26.csv'); friends=read('amizades.csv')
 metrics={}; metric=lambda k,v:metrics.update({k:v})
 # Qualidade, conferir a cardinalidade e ausência de órfãos.
-metric('arquivos_csv', {n:len(x) for n,x in [('usuarios.csv',u),('assinaturas.csv',a),('eventos_assinatura.csv',ev),('pagamentos(1).csv',pay),('uso_mensal.csv',m),('onboarding.csv',on),('feed_posts.csv',feed),('tickets_suporte.csv',tickets),('pesquisa_saida.csv',survey),('campanha_ago26.csv',campaign),('amizades.csv',friends)]})
+metric('arquivos_csv', {n:len(x) for n,x in [('usuarios.csv',u),('assinaturas.csv',a),('eventos_assinatura.csv',ev),('pagamentos.csv',pay),('uso_mensal.csv',m),('onboarding.csv',on),('feed_posts.csv',feed),('tickets_suporte.csv',tickets),('pesquisa_saida.csv',survey),('campanha_ago26.csv',campaign),('amizades.csv',friends)]})
 metric('total_linhas_csv',sum(metrics['arquivos_csv'].values()))
 metric('usuarios_assinaturas_duplicados',int(a.duplicated('user_id').sum()))
 metric('feed_posts_id_duplicados',int(feed.duplicated('post_id').sum()))
