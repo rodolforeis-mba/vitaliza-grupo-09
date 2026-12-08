@@ -6,7 +6,7 @@ from pathlib import Path
 import json
 import pandas as pd
 import numpy as np
-from regras import contas_teste, assinantes_pagantes
+from regras import contas_teste, assinantes_pagantes, marcar_pagamentos_duplicados
 
 B=Path('/mnt/data/vitaliza_brutos')
 O=Path('/mnt/data/vitaliza_etapa1_processados');O.mkdir(exist_ok=True)
@@ -84,15 +84,24 @@ metric('pagamentos_status_totais',pay.status.value_counts().to_dict())
 metric('pagamentos_setembro_por_status', {str(s): {'qtd':len(g),'soma_centavos':int(g.valor_centavos.sum())} for s,g in pay.loc[pay.mes_local=='2026-09'].groupby('status')})
 # Candidatos de aprovações duplicadas: coincidência exata no instante local, conta, método e valor.
 # Diferente de duas cobranças legítimas do mesmo cliente no mesmo mês.
-pay['duplicacao_aprovada_exata']=False
 ap=pay.status.eq('aprovado')
-pay.loc[ap,'duplicacao_aprovada_exata']=pay.loc[ap].duplicated(['user_id','data_local','metodo','valor_centavos'],keep='first').to_numpy()
+pay['duplicacao_aprovada_exata']=marcar_pagamentos_duplicados(pay)
+pay['conta_teste']=pay.user_id.isin(contas_teste(u))
+pay['elegivel_receita']=ap & ~pay.duplicacao_aprovada_exata & ~pay.conta_teste & pay.valor_centavos.notna() & pay.data_local.lt(CUT)
+metric('aprovacoes_duplicadas_historico',int(pay.duplicacao_aprovada_exata.sum()))
+metric('valor_duplicado_historico_centavos',int(pay.loc[pay.duplicacao_aprovada_exata,'valor_centavos'].sum()))
+metric('aprovacoes_elegiveis_receita_historico',int(pay.elegivel_receita.sum()))
+metric('pagamentos_contas_teste',int(pay.conta_teste.sum()))
+# Flags preservadas em saída local, não versionada.
+dump('pagamentos_tratados.csv',pay)
+mensal=pay.assign(aprovado=ap, bruto_elegivel_centavos=pay.valor_centavos.where(pay.elegivel_receita,0), duplicado_centavos=pay.valor_centavos.where(pay.duplicacao_aprovada_exata,0)).groupby('mes_local').agg(linhas=('status','size'),aprovacoes=('aprovado','sum'),duplicadas=('duplicacao_aprovada_exata','sum'),valor_duplicado_centavos=('duplicado_centavos','sum'),aprovacoes_elegiveis=('elegivel_receita','sum'),receita_bruta_centavos=('bruto_elegivel_centavos','sum')).reset_index()
+dump('receita_mensal_sem_duplicidades.csv',mensal)
 sep=pay.mes_local.eq('2026-09')
 metric('set_aprovacoes_duplicadas_exatas',int((sep&pay.duplicacao_aprovada_exata).sum()))
 metric('set_valor_duplicado_centavos',int(pay.loc[sep&pay.duplicacao_aprovada_exata,'valor_centavos'].sum()))
-metric('set_bruto_unico_centavos',int(pay.loc[sep&ap&~pay.duplicacao_aprovada_exata,'valor_centavos'].sum()))
+metric('set_bruto_unico_centavos',int(pay.loc[sep&pay.elegivel_receita,'valor_centavos'].sum()))
 metric('pagamentos_repeticoes_aprovadas_mes_valor',int(pay.loc[ap].duplicated(['user_id','mes_local','valor_centavos']).sum()))
-# NÃO eliminar pagamentos aprovados repetidos: mensalidade, reprocessamento e outros casos devem ser diferenciados.
+# Preservar todas as linhas; excluir apenas cópias técnicas marcadas dos cálculos de receita.
 # Agrupar tentativa e estorno sem imputar regra de competência.
 # Uso: preparar julho e agosto, com coluna de presença, sem imputar falta histórica como 0.
 for c in ['atividades','atividades_ar_livre','atividades_video','minutos','dias_ativos','sessoes_app']:

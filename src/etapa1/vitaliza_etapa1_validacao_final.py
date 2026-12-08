@@ -3,7 +3,7 @@ Execução: python vitaliza_etapa1_continuacao.py && python vitaliza_etapa1_vali
 """
 from pathlib import Path
 import pandas as pd, numpy as np, json
-from regras import contas_teste
+from regras import contas_teste, marcar_pagamentos_duplicados
 B=Path('/mnt/data/vitaliza_brutos');O=Path('/mnt/data/vitaliza_etapa1_processados');O.mkdir(exist_ok=True)
 OBS=pd.Timestamp('2026-09-01');CUT=pd.Timestamp('2026-10-01')
 co=pd.read_csv(O/'coorte_setembro_pre_kmeans.csv',dtype={'user_id':'string','assinatura_id':'string'})
@@ -52,14 +52,16 @@ historical={
 p=pd.read_csv(B/'pagamentos(1).csv',dtype='string')
 p['data_local']=localtime(p.data_hora);p['centavos']=pd.to_numeric(p.valor.str.replace('R$','',regex=False).str.replace(' ','',regex=False).str.replace(',','.',regex=False),errors='coerce').mul(100).round().astype('Int64')
 ap=p[p.status.eq('aprovado')].copy()
-ap['duplicado_candidato']=ap.duplicated(['user_id','data_local','metodo','centavos'],keep='first')
+ap['duplicado_candidato']=marcar_pagamentos_duplicados(ap,valor_col='centavos')
+ap['conta_teste']=ap.user_id.isin(test_ids)
 sep=ap[ap.data_local.between(OBS,CUT, inclusive='left')]
 fin={
+ 'aprovacoes_duplicadas_historico':int(ap.duplicado_candidato.sum()),
  'set_aprovacoes_total_centavos':int(sep.centavos.sum()),
  'set_aprovacoes_duplicadas_candidatas':int(sep.duplicado_candidato.sum()),
- 'set_bruto_sem_repeticoes_exatas_centavos':int(sep.loc[~sep.duplicado_candidato,'centavos'].sum()),
+ 'set_bruto_sem_repeticoes_exatas_centavos':int(sep.loc[~sep.duplicado_candidato & ~sep.conta_teste,'centavos'].sum()),
  'set_liquido_oficial_referencia_centavos':43644200,
- 'diferenca_para_liquido_referencia_centavos':int(sep.loc[~sep.duplicado_candidato,'centavos'].sum()-43644200),
+ 'diferenca_para_liquido_referencia_centavos':int(sep.loc[~sep.duplicado_candidato & ~sep.conta_teste,'centavos'].sum()-43644200),
  'liquido_recalculado_por_taxas':False,
  'observacao':'Valores de taxas por canal e regra de competência não acessíveis para reprodução; diferença não é taxa inferida.'
 }
