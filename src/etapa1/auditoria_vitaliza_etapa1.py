@@ -50,6 +50,8 @@ num=pd.to_numeric(pv,errors='coerce'); records['pagamentos.csv']['valor_nao_pars
 # timezone Brazilian: UTC ending Z shift 3 hours; site local no shift, only date bound
 raw=p.data_hora; parsed=pd.to_datetime(raw.str.replace('Z','',regex=False),errors='coerce'); local=parsed-pd.to_timedelta(raw.str.endswith('Z').astype(int)*3,unit='h')
 sep=(local>=pd.Timestamp('2026-09-01'))&(local<pd.Timestamp('2026-10-01'))
+# Inventário bruto: soma por status sem retirar repetições técnicas; a receita oficial está em src/validacao/recalculo_valores.py.
+records['pagamentos.csv']['set2026_por_status_observacao']='inventario bruto, sem deduplicar; nao usar como receita'
 records['pagamentos.csv']['set2026_por_status']={status:{'n':int((sep&(p.status==status)).sum()),'valor':round(float(num[sep&(p.status==status)].sum()),2)} for status in sorted(p.status.unique())}
 out=Path(__file__).resolve().parents[2] / 'dados/processados' / 'etapa1'
 out.mkdir(parents=True,exist_ok=True)

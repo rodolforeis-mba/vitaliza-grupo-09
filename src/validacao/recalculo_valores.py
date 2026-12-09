@@ -60,7 +60,7 @@ u = ler('usuarios.csv')
 a['ini'] = pd.to_datetime(a.inicio)
 a['fim'] = pd.to_datetime(a.data_fim.replace('', None))
 pag = a[assinantes_pagantes(a,u)].copy()
-print(f'assinaturas pagantes (sem contas de teste e sem planos não pagantes): {len(a):,} → {len(pag):,} (−{len(a) - len(pag)} cortesias)')
+print(f'assinaturas pagantes (sem contas de teste e sem planos não pagantes): {len(a):,} → {len(pag):,} (−{len(a) - len(pag)} contas de teste ou planos não pagantes)')
 
 
 def ativos(d):
