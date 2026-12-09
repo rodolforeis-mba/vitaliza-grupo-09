@@ -11,6 +11,9 @@ import numpy as np
 import pandas as pd
 from sklearn.cluster import KMeans
 from sklearn.preprocessing import StandardScaler
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'etapa1'))
+from regras import assinantes_pagantes
 
 ROOT = Path(__file__).resolve().parents[2]
 RAW, OUT = ROOT / 'dados/brutos', ROOT / 'dados/processados'
@@ -30,7 +33,8 @@ def coorte():
     a = pd.read_csv(RAW / 'assinaturas.csv', dtype='string', keep_default_na=False)
     a['inicio_dt'] = pd.to_datetime(a.inicio, errors='coerce')
     a['fim_dt'] = pd.to_datetime(a.data_fim, errors='coerce')
-    a = a[a.plano_atual.isin(['mensal', 'anual']) & a.inicio_dt.lt(OBS) & (a.fim_dt.isna() | a.fim_dt.ge(OBS))]
+    u = pd.read_csv(RAW / 'usuarios.csv', dtype='string', keep_default_na=False)
+    a = a[assinantes_pagantes(a,u) & a.inicio_dt.lt(OBS) & (a.fim_dt.isna() | a.fim_dt.ge(OBS))]
     co = a[['user_id', 'plano_atual', 'canal_cobranca', 'inicio_dt']].copy()
     co['churn_setembro'] = (a.fim_dt.ge(OBS) & a.fim_dt.lt(CUT)).astype(int).to_numpy()
     co['tempo_assinatura_dias'] = (OBS - co.inicio_dt).dt.days

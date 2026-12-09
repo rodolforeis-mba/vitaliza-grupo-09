@@ -1,9 +1,10 @@
 """Etapa 1 Vitaliza: validações adicionais, sem modificar fontes brutas.
-Execução: python vitaliza_etapa1_continuacao.py && python vitaliza_etapa1_validacao_final.py
+Execução: python src/etapa1/vitaliza_etapa1_continuacao.py && python src/etapa1/vitaliza_etapa1_validacao_final.py
 """
 from pathlib import Path
 import pandas as pd, numpy as np, json
-B=Path('/mnt/data/vitaliza_brutos');O=Path('/mnt/data/vitaliza_etapa1_processados');O.mkdir(exist_ok=True)
+from regras import contas_teste, marcar_pagamentos_duplicados
+B=Path(__file__).resolve().parents[2] / 'dados/brutos';O=Path(__file__).resolve().parents[2] / 'dados/processados' / 'etapa1';O.mkdir(parents=True,exist_ok=True)
 OBS=pd.Timestamp('2026-09-01');CUT=pd.Timestamp('2026-10-01')
 co=pd.read_csv(O/'coorte_setembro_pre_kmeans.csv',dtype={'user_id':'string','assinatura_id':'string'})
 metrics=json.loads((O/'indicadores_auditoria.json').read_text())
@@ -31,8 +32,9 @@ a=pd.read_csv(B/'assinaturas.csv',dtype='string'); e=pd.read_csv(B/'eventos_assi
 a['fim_dt']=pd.to_datetime(a['data_fim'],errors='coerce')
 e['horario_br']=localtime(e['data_hora']); exp=e[e.evento=='assinatura_expirada'].copy()
 exp['data_evento']=exp.horario_br.dt.normalize()
-sep_end=a[a.fim_dt.between(OBS,CUT-pd.Timedelta(days=1))].copy()
-exp_sep=exp[(exp.horario_br>=OBS)&(exp.horario_br<CUT)].copy()
+test_ids=contas_teste(pd.read_csv(B/'usuarios.csv',dtype='string'))
+sep_end=a[~a.user_id.isin(test_ids) & a.fim_dt.between(OBS,CUT-pd.Timedelta(days=1))].copy()
+exp_sep=exp[~exp.user_id.isin(test_ids) & (exp.horario_br>=OBS)&(exp.horario_br<CUT)].copy()
 joined=sep_end[['user_id','assinatura_id','fim_dt']].merge(exp_sep[['user_id','data_evento']],how='left',on='user_id',indicator=True)
 # Compare users not just presence but exact date; multiple events for same user can multiply joins.
 matching=joined['fim_dt'].eq(joined['data_evento'])
@@ -47,17 +49,19 @@ historical={
  'fim_status_nao_usado_para_coorte':True
 }
 # Checagem de política de receita; não inferir alíquotas de diferença entre valores apresentados na aula.
-p=pd.read_csv(B/'pagamentos(1).csv',dtype='string')
+p=pd.read_csv(B/'pagamentos.csv',dtype='string')
 p['data_local']=localtime(p.data_hora);p['centavos']=pd.to_numeric(p.valor.str.replace('R$','',regex=False).str.replace(' ','',regex=False).str.replace(',','.',regex=False),errors='coerce').mul(100).round().astype('Int64')
 ap=p[p.status.eq('aprovado')].copy()
-ap['duplicado_candidato']=ap.duplicated(['user_id','data_local','metodo','centavos'],keep='first')
+ap['duplicado_candidato']=marcar_pagamentos_duplicados(ap,valor_col='centavos')
+ap['conta_teste']=ap.user_id.isin(test_ids)
 sep=ap[ap.data_local.between(OBS,CUT, inclusive='left')]
 fin={
+ 'aprovacoes_duplicadas_historico':int(ap.duplicado_candidato.sum()),
  'set_aprovacoes_total_centavos':int(sep.centavos.sum()),
  'set_aprovacoes_duplicadas_candidatas':int(sep.duplicado_candidato.sum()),
- 'set_bruto_sem_repeticoes_exatas_centavos':int(sep.loc[~sep.duplicado_candidato,'centavos'].sum()),
+ 'set_bruto_sem_repeticoes_exatas_centavos':int(sep.loc[~sep.duplicado_candidato & ~sep.conta_teste,'centavos'].sum()),
  'set_liquido_oficial_referencia_centavos':43644200,
- 'diferenca_para_liquido_referencia_centavos':int(sep.loc[~sep.duplicado_candidato,'centavos'].sum()-43644200),
+ 'diferenca_para_liquido_referencia_centavos':int(sep.loc[~sep.duplicado_candidato & ~sep.conta_teste,'centavos'].sum()-43644200),
  'liquido_recalculado_por_taxas':False,
  'observacao':'Valores de taxas por canal e regra de competência não acessíveis para reprodução; diferença não é taxa inferida.'
 }

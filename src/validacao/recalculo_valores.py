@@ -5,7 +5,7 @@ Também valida chaves e relações entre os arquivos usados (assinaturas, evento
 pesquisa de saída) antes de qualquer junção.
 
 Regras (ver decisoes.md):
-- pagante = plano_atual mensal ou anual (cortesia fica fora); ativo numa data D = início antes de D e
+- pagante = plano mensal ou anual, excluindo contas de teste pelo domínio de e-mail; ativo numa data D = início antes de D e
   sem fim antes de D (quem termina no próprio dia D ainda conta como ativo em D);
 - churn mensal = perdas no mês / ativos no início do mês (definição do enunciado);
 - horários das lojas (terminados em Z) convertidos para Brasília (UTC−3); site já está em Brasília;
@@ -19,6 +19,9 @@ from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 
 import pandas as pd
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'etapa1'))
+from regras import contas_teste, assinantes_pagantes, marcar_pagamentos_duplicados
 
 ROOT = Path(__file__).resolve().parents[2]
 RAW, OUT = ROOT / 'dados/brutos', ROOT / 'saidas/validacao'
@@ -52,12 +55,12 @@ e = ler('eventos_assinatura.csv')
 p = ler('pagamentos.csv')
 c = ler('campanha_ago26.csv')
 q = ler('pesquisa_saida.csv')
-u = ler('usuarios.csv')[['user_id']]
+u = ler('usuarios.csv')
 
 a['ini'] = pd.to_datetime(a.inicio)
 a['fim'] = pd.to_datetime(a.data_fim.replace('', None))
-pag = a[a.plano_atual.isin(['mensal', 'anual'])].copy()
-print(f'assinaturas pagantes (sem cortesia): {len(a):,} → {len(pag):,} (−{len(a) - len(pag)} cortesias)')
+pag = a[assinantes_pagantes(a,u)].copy()
+print(f'assinaturas pagantes (sem contas de teste e sem planos não pagantes): {len(a):,} → {len(pag):,} (−{len(a) - len(pag)} contas de teste ou planos não pagantes)')
 
 
 def ativos(d):
@@ -181,10 +184,13 @@ conf('Campanha', 'Linhas da campanha que eram pagantes em 10/08', 14120, 'Dicion
 p['cent'] = (p.valor.str.replace('R$', '', regex=False).str.replace(' ', '', regex=False)
              .str.replace(',', '.', regex=False).astype(float) * 100).round().astype(int)
 p['dt'] = brasilia(p.data_hora)
+p['duplicado_tecnico'] = marcar_pagamentos_duplicados(p, data_col='dt', valor_col='cent')
+p['conta_teste'] = p.user_id.isin(contas_teste(u))
+conf('Receita histórica', 'Repetições técnicas em todo o arquivo', 1941, 'Correção do professor, item 3.1', int(p.duplicado_tecnico.sum()))
 set_ = p[(p.dt >= '2026-09-01') & (p.dt < '2026-10-01')]
 ap = set_[set_.status == 'aprovado']
-rep = ap.duplicated(['user_id', 'dt', 'metodo', 'cent'])
-ok = ap[~rep]
+rep = ap.duplicado_tecnico
+ok = ap[~rep & ~ap.conta_teste]
 print(f'cobranças de setembro: {len(set_):,}; aprovadas: {len(ap):,}; repetições técnicas: {int(rep.sum())}; '
       f'aprovadas sem repetição: {len(ok):,}')
 reais = lambda cent: float(Decimal(int(cent)) / 100)
@@ -212,6 +218,11 @@ receita = (ok.assign(canal=ok.metodo.where(~ok.metodo.isin(LOJA), 'loja'),
 receita.loc['total'] = receita.sum().round(2)
 receita['taxa_pct'] = [float(TAXA[m] * 100) if m in TAXA else None for m in receita.index]
 
+# Receita histórica por mês, com a mesma regra de deduplicação e taxas por método.
+hist = p[(p.status == 'aprovado') & ~p.duplicado_tecnico & ~p.conta_teste & (p.dt < '2026-10-01')].copy()
+hist['mes'] = hist.dt.dt.to_period('M').astype(str)
+hist['liquido_decimal'] = [Decimal(int(v)) * (1 - TAXA[m]) / 100 for v, m in zip(hist.cent, hist.metodo)]
+receita_mensal = hist.groupby('mes').agg(cobrancas=('cent','size'), bruto_reais=('cent', lambda s: Decimal(int(s.sum())) / 100), liquido_reais=('liquido_decimal', lambda s: sum(s).quantize(Decimal('0.01'), ROUND_HALF_UP)))
 # ---------------------------------------------------------------- saídas
 OUT.mkdir(parents=True, exist_ok=True)
 v = pd.DataFrame(linhas, columns=['bloco', 'indicador', 'referencia', 'fonte_referencia', 'recalculado', 'tolerancia'])
@@ -228,6 +239,7 @@ ch = pd.DataFrame(chaves, columns=['arquivo', 'teste', 'valor', 'esperado', 'sta
 ch.to_csv(OUT / 'validacao_chaves.csv', index=False)
 serie.to_csv(OUT / 'serie_churn_mensal.csv', index=False)
 receita.to_csv(OUT / 'receita_setembro_por_metodo.csv')
+receita_mensal.to_csv(OUT / 'receita_mensal_sem_duplicidades.csv')
 
 print(f'\nchaves: {(ch.status == "ok").sum()}/{len(ch)} ok')
 print(ch[ch.status != 'ok'].to_string(index=False) if (ch.status != 'ok').any() else '')
