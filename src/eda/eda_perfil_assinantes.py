@@ -53,3 +53,31 @@ def coorte():
     regioes={'norte':'ac ap am pa ro rr to','nordeste':'al ba ce ma pb pe pi rn se','centro-oeste':'df go mt ms','sudeste':'es mg rj sp','sul':'pr rs sc'}
     a['regiao']=a.uf.map({uf:reg for reg,ufs in regioes.items() for uf in ufs.split()})
     return a
+
+def objetivo(s):
+    """Codificação multitemática, transparente; não publica texto livre."""
+    import unicodedata
+    s=unicodedata.normalize('NFKD',str(s).lower()).encode('ascii','ignore').decode().strip()
+    regras={'peso':['emagrec','perder peso','perda de peso','secar','gordura'],'condicionamento':['condicionamento','resistencia','folego','performance','desempenho'],'forca_massa':['muscul','hipertrof','massa','forca'],'saude_bem_estar':['saude','bem estar','bem-estar','qualidade de vida','estresse'],'habito':['habito','rotina','constancia','sedentar','disciplina'],'modalidade':['corrid','caminh','pedal','ciclismo','yoga','pilates']}
+    return [k for k,v in regras.items() if any(t in s for t in v)] or (['outro_nao_classificado'] if s else ['nao_informado'])
+def onboarding(a):
+    o=ler('onboarding.csv')
+    o['dt']=local(o.respondido_em)
+    o=o[o.dt.lt(OBS)].sort_values('dt',kind='stable').drop_duplicates('user_id',keep='last')
+    o=o[['user_id','nivel','dias_por_semana','objetivo_texto']]
+    a=juntar(a,o)
+    a['nivel']=a.nivel.astype('string').str.strip().str.lower().replace('',pd.NA)
+    dias=a.dias_por_semana.astype('string').str.strip().str.extract(r'^([1-7])(?:\\s*(?:dias?)?)?$',expand=False)
+    a['dias_pretendidos']=pd.to_numeric(dias,errors='coerce')
+    a['objetivos']=a.objetivo_texto.fillna('').map(objetivo)
+    return a.drop(columns=['objetivo_texto','dias_por_semana'])
+def perfil(a):
+    cols=['faixa_idade','sexo','uf','regiao','plano_historico','canal_historico','canal_aquisicao','faixa_tempo','sistema','relogio_conectado','nivel','dias_pretendidos']
+    linhas=[]
+    for c in cols:
+        s=a[c].astype('string').fillna('não informado')
+        for k,n in s.value_counts().items():
+            linhas.append((c,k,int(n),len(a),100*n/len(a)))
+    for k,n in a.objetivos.explode().value_counts().items():
+        linhas.append(('objetivo_multirresposta',k,int(n),len(a),100*n/len(a)))
+    return pd.DataFrame(linhas,columns=['dimensao','categoria','n','denominador','pct'])
