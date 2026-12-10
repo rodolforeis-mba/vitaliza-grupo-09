@@ -95,7 +95,7 @@ def uso(a):
         a['mes_completo_'+lab]=a.inicio_dt.le(pd.Timestamp(ini))
         a['dias_expostos_'+lab]=(pd.Timestamp(fim)-a.inicio_dt.clip(lower=pd.Timestamp(ini))).dt.days.clip(lower=0)
         # BI agrega a conta, inclusive uso potencial anterior à assinatura.
-        a['estado_'+lab]=np.select([a['dias_expostos_'+lab].eq(0),~a['registro_'+lab],a['atividades_'+lab].eq(0).fillna(False),a['atividades_'+lab].gt(0).fillna(False)],['sem exposição pagante','sem registro','zero explícito','atividade positiva'],default='valor inválido')
+        a['estado_'+lab]=np.select([a['dias_expostos_'+lab].eq(0),~a['registro_'+lab],a['atividades_'+lab].eq(0).fillna(False).to_numpy(dtype=bool),a['atividades_'+lab].gt(0).fillna(False).to_numpy(dtype=bool)],['sem exposição pagante','sem registro','zero explícito','atividade positiva'],default='valor inválido')
     for c in cols:
         a[c+'_2m']=a[[c+'_jul',c+'_ago']].sum(axis=1,min_count=2)
     total=a.atividades_2m
@@ -126,7 +126,7 @@ def treinos(a):
     print('treinos brutos:',len(t))
     t['inicio_dt']=pd.to_datetime(t.inicio,errors='coerce')
     t.loc[t.origem.eq('garmin'),'inicio_dt']-=pd.Timedelta(hours=3)
-    t=t[t.user_id.isin(a.user_id)&t.inicio_dt.ge(INI-pd.Timedelta(minutes=5))&t.inicio_dt.lt(OBS+pd.Timedelta(minutes=5))].copy()
+    t=t[t.user_id.isin(a.user_id)&t.inicio_dt.ge(INI-pd.Timedelta(minutes=5))&t.inicio_dt.lt(OBS)].copy()
     t['tipo_n']=t.tipo.astype('string').str.strip().str.lower().replace(TIPO)
     t['duracao_min']=pd.to_numeric(t.duracao_min,errors='coerce')
     t['distancia_km']=pd.to_numeric(t.distancia_km,errors='coerce')
@@ -147,8 +147,84 @@ def treinos(a):
     a['registros_relogio']=a.user_id.map(sincron).fillna(0)
     a['usa_relogio_observado']=np.where(a.registros_relogio.gt(0),'sim','não observado')
     a['fracao_ar_livre_validos']=a.treinos_ar_livre.div(a.treinos_validos.where(a.treinos_validos.gt(0)))
-    a['estado_treino']=np.select([a.treinos_validos.eq(0),a.treinos_ar_livre.eq(0)],['sem treino válido registrado','treinou sem outdoor'],default='treinou outdoor')
+    a['estado_treino']=np.select([a.treinos_validos.eq(0).to_numpy(dtype=bool),a.treinos_ar_livre.eq(0).to_numpy(dtype=bool)],['sem treino válido registrado','treinou sem outdoor'],default='treinou outdoor')
     mod=v.groupby('tipo_n',dropna=False).agg(treinos=('user_id','size'),assinantes=('user_id','nunique')).reset_index()
     mod['pct_assinantes']=100*mod.assinantes/len(a)
     mod['pct_treinos']=100*mod.treinos/len(v) if len(v) else np.nan
     return a,mod
+
+def cruzar(a,x,y):
+    v=a[x].astype('string').fillna('não informado')
+    w=a[y].astype('string').fillna('não informado')
+    tab=pd.crosstab(v,w).stack().rename('n').reset_index()
+    tab.columns=['categoria','resultado','n']
+    tab['denominador']=tab.groupby('categoria').n.transform('sum')
+    tab['pct']=100*tab.n/tab.denominador
+    tab.insert(0,'dimensao',x)
+    tab.insert(1,'indicador',y)
+    return tab
+def estatistica(a):
+    cols=['idade','tempo_assinatura_dias','atividades_2m','dias_ativos_2m','sessoes_app_2m','minutos_2m','treinos_validos','minutos_validos','fracao_ar_livre_bi','fracao_ar_livre_validos','tendencia_comparavel','dias_pretendidos']
+    x=a[cols].apply(pd.to_numeric,errors='coerce').astype(float)
+    desc=x.describe(percentiles=[.01,.25,.5,.75,.95,.99,.995]).T
+    desc['ausentes']=x.isna().sum()
+    desc['zeros']=x.eq(0).sum()
+    desc['assimetria']=x.skew()
+    desc['n_total']=len(x)
+    corr=x.corr(method='spearman',min_periods=30)
+    n=x.notna().astype(int).T.dot(x.notna().astype(int))
+    pares=[]
+    for i,c in enumerate(cols):
+        for d in cols[i+1:]:
+            if pd.notna(corr.loc[c,d]) and abs(corr.loc[c,d])>=.85:
+                pares.append((c,d,corr.loc[c,d],n.loc[c,d]))
+    return x,desc,corr,n,pd.DataFrame(pares,columns=['variavel_1','variavel_2','spearman','n_pares'])
+def executar():
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    OUT.mkdir(parents=True,exist_ok=True)
+    a,mod=treinos(uso(onboarding(coorte())))
+    assert a.user_id.is_unique
+    prof=perfil(a)
+    prof.to_csv(OUT/'perfil.csv',index=False)
+    mod.to_csv(OUT/'modalidades.csv',index=False)
+    cruz=pd.concat([cruzar(a,x,y) for x,y in [('faixa_idade','estado_treino'),('regiao','plano_historico'),('plano_historico','estado_treino'),('canal_aquisicao','estado_treino'),('relogio_conectado','usa_relogio_observado'),('usa_relogio_observado','estado_treino'),('faixa_tempo','estado_jul'),('faixa_tempo','estado_ago'),('nivel','estado_treino')]],ignore_index=True)
+    cruz.to_csv(OUT/'cruzamentos.csv',index=False)
+    x,desc,corr,n,pares=estatistica(a)
+    desc.to_csv(OUT/'distribuicoes.csv')
+    corr.to_csv(OUT/'correlacao_spearman.csv')
+    n.to_csv(OUT/'correlacao_n_pares.csv')
+    pares.to_csv(OUT/'redundancias.csv',index=False)
+    estados=pd.concat([a[c].value_counts().rename('n').to_frame().assign(dimensao=c) for c in ['estado_jul','estado_ago','estado_treino','usa_relogio_observado']]).reset_index(names='categoria')
+    estados['pct']=100*estados.n/len(a)
+    estados.to_csv(OUT/'estados_atividade.csv',index=False)
+    # Comparar fontes só quando ambas as observações mensais estão disponíveis.
+    comp=a.assign(diferenca=a.treinos_validos-a.atividades_2m).groupby('usa_relogio_observado').agg(n=('user_id','size'),n_comparaveis=('diferenca','count'),mediana_diferenca=('diferenca','median'),mediana_treinos=('treinos_validos','median'))
+    comp.to_csv(OUT/'comparacao_fontes.csv')
+    # Exposição: distinguir assinantes novos de quem esteve elegível nos dois meses.
+    exp=a.groupby(['mes_completo_jul','mes_completo_ago']).agg(n=('user_id','size'),n_tendencia=('tendencia_comparavel','count'),mediana_tendencia=('tendencia_comparavel','median'))
+    exp.to_csv(OUT/'exposicao.csv')
+    for c in ['faixa_idade','regiao','plano_historico','canal_aquisicao','objetivo_multirresposta','relogio_conectado']:
+        v=prof[prof.dimensao.eq(c)].sort_values('pct')
+        fig,ax=plt.subplots(figsize=(9,max(3,len(v)*.38)))
+        ax.barh(v.categoria,v.pct);ax.set_xlabel('% de todos os assinantes');ax.set_title(c.replace('_',' ').capitalize())
+        fig.tight_layout();fig.savefig(OUT/(c+'.png'),dpi=150);plt.close(fig)
+    for c in ['treinos_validos','minutos_validos','tempo_assinatura_dias','fracao_ar_livre_validos','tendencia_comparavel']:
+        fig,ax=plt.subplots(figsize=(8,4));ax.hist(x[c].dropna(),bins=30);ax.set_title(c.replace('_',' '));ax.set_ylabel('assinantes')
+        fig.tight_layout();fig.savefig(OUT/(c+'.png'),dpi=150);plt.close(fig)
+    fig,ax=plt.subplots(figsize=(11,9));im=ax.imshow(corr,vmin=-1,vmax=1,cmap='coolwarm');ax.set_xticks(range(len(corr)),corr.columns,rotation=90);ax.set_yticks(range(len(corr)),corr.index);fig.colorbar(im,ax=ax);fig.tight_layout();fig.savefig(OUT/'correlacao.png',dpi=150);plt.close(fig)
+    print('coorte final:',len(a),'esperado: 14319; divergência:',len(a)-14319)
+    print(desc.to_string());print(pares.to_string(index=False))
+    # Leitura baseada em resultados calculados, sem afirmações antecipadas.
+    linhas=['# Resultados da EDA de assinantes','',f'Base: {len(a)} assinantes.','']
+    for c in ['faixa_idade','regiao','plano_historico','canal_aquisicao','objetivo_multirresposta','relogio_conectado']:
+        v=prof[prof.dimensao.eq(c)].sort_values('pct',ascending=False)
+        if len(v):
+            z=v.iloc[0];linhas += [f'![{c}]({c}.png)',f'Categoria mais frequente: {z.categoria} ({z.pct:.1f}% da coorte). Inclui ausências; objetivos podem ter múltiplas respostas.','']
+    for c in ['treinos_validos','minutos_validos','tempo_assinatura_dias','fracao_ar_livre_validos','tendencia_comparavel']:
+        z=desc.loc[c];linhas += [f'![{c}]({c}.png)',f'Mediana {z["50%"]:.2f}; p95 {z["95%"]:.2f}; ausentes {int(z.ausentes)}. Interpretar apenas a população observada.','']
+    linhas += ['![Correlação](correlacao.png)',f'{len(pares)} pares com |Spearman| >= 0,85; consultar redundancias.csv e n de pares antes de selecionar variáveis.','']
+    (OUT/'resultados.md').write_text('\n'.join(linhas),encoding='utf-8')
+if __name__=='__main__':
+    executar()
