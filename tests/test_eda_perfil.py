@@ -1,0 +1,22 @@
+import sys
+import unittest
+from pathlib import Path
+import pandas as pd
+import numpy as np
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src/eda'))
+from eda_perfil_assinantes import objetivo, marcar_copias, cruzar, juntar
+
+class TestEDA(unittest.TestCase):
+    def test_objetivo_multirresposta(self):
+        self.assertEqual(set(objetivo('Emagrecer e ganhar massa')),{'peso','forca_massa'})
+        self.assertEqual(objetivo(''),['nao_informado'])
+    def test_pares_distancia(self):
+        t=pd.DataFrame({'user_id':['a']*4,'tipo_n':['corrida']*4,'duracao_min':[20]*4,'inicio_dt':pd.to_datetime(['2026-07-01 10:00','2026-07-01 10:02','2026-07-01 10:04','2026-07-01 10:05']),'origem':['app','garmin','app','garmin'],'distancia_km':[3.,3.05,5.,8.]})
+        self.assertEqual(marcar_copias(t).tolist(),[False,True,False,False])
+    def test_percentual_por_categoria(self):
+        a=pd.DataFrame({'x':['a','a','b'],'y':['sim','nao','sim']})
+        z=cruzar(a,'x','y')
+        self.assertTrue(np.allclose(z.groupby('categoria').pct.sum(),100))
+    def test_cardinalidade(self):
+        with self.assertRaises(pd.errors.MergeError):
+            juntar(pd.DataFrame({'user_id':['a']}),pd.DataFrame({'user_id':['a','a']}))

@@ -32,13 +32,14 @@ def coorte():
     fim=pd.to_datetime(a.data_fim,errors='coerce')
     a=a.loc[assinantes_pagantes(a,u)&a.inicio_dt.lt(OBS)&(fim.isna()|fim.ge(OBS)),['user_id','inicio_dt','plano_atual','canal_cobranca']].copy()
     print('coorte:',len(a))
+    if a.user_id.duplicated().any(): raise ValueError('Mais de uma assinatura elegível por conta; revisar cardinalidade')
     e=ler('eventos_assinatura.csv')
     e['dt']=local(e.data_hora)
     e=e[e.dt.lt(OBS)&e.evento.isin(['assinatura_iniciada','renovacao'])&e.plano.isin(['mensal','anual'])].sort_values('dt',kind='stable').drop_duplicates('user_id',keep='last')
     a=juntar(a,e[['user_id','plano','canal_cobranca']].rename(columns={'canal_cobranca':'canal_evento'}))
     # Não imputar plano histórico com informação posterior ao corte.
-    a['plano_historico']=a.plano
-    a['canal_historico']=a.canal_evento
+    a['plano_historico']=a.plano.astype('string').replace('',pd.NA)
+    a['canal_historico']=a.canal_evento.astype('string').replace('',pd.NA)
     print('sem evento de plano anterior ao corte:',a.plano.isna().sum())
     a=a.drop(columns=['plano_atual','canal_cobranca','plano','canal_evento'])
     a['tempo_assinatura_dias']=(OBS-a.inicio_dt).dt.days
@@ -91,11 +92,11 @@ def uso(a):
         x=x.rename(columns={c:c+'_'+lab for c in cols})
         x['registro_'+lab]=True
         a=juntar(a,x)
-        a['registro_'+lab]=a['registro_'+lab].eq(True)
+        a['registro_'+lab]=a['registro_'+lab].fillna(False).astype(bool)
         a['mes_completo_'+lab]=a.inicio_dt.le(pd.Timestamp(ini))
         a['dias_expostos_'+lab]=(pd.Timestamp(fim)-a.inicio_dt.clip(lower=pd.Timestamp(ini))).dt.days.clip(lower=0)
         # BI agrega a conta, inclusive uso potencial anterior à assinatura.
-        a['estado_'+lab]=np.select([a['dias_expostos_'+lab].eq(0),~a['registro_'+lab],a['atividades_'+lab].eq(0).fillna(False).to_numpy(dtype=bool),a['atividades_'+lab].gt(0).fillna(False).to_numpy(dtype=bool)],['sem exposição pagante','sem registro','zero explícito','atividade positiva'],default='valor inválido')
+        a['estado_'+lab]=np.select([a['dias_expostos_'+lab].eq(0).to_numpy(dtype=bool),~a['registro_'+lab].to_numpy(dtype=bool),a['atividades_'+lab].eq(0).fillna(False).to_numpy(dtype=bool),a['atividades_'+lab].gt(0).fillna(False).to_numpy(dtype=bool)],['sem exposição pagante','sem registro','zero explícito','atividade positiva'],default='valor inválido')
     for c in cols:
         a[c+'_2m']=a[[c+'_jul',c+'_ago']].sum(axis=1,min_count=2)
     total=a.atividades_2m
@@ -186,6 +187,7 @@ def executar():
     OUT.mkdir(parents=True,exist_ok=True)
     a,mod=treinos(uso(onboarding(coorte())))
     assert a.user_id.is_unique
+    if len(a)!=14319: raise ValueError(f'Coorte divergente: {len(a)}; conferir antes de publicar')
     prof=perfil(a)
     prof.to_csv(OUT/'perfil.csv',index=False)
     mod.to_csv(OUT/'modalidades.csv',index=False)
