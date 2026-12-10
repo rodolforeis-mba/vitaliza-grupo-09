@@ -81,3 +81,74 @@ def perfil(a):
     for k,n in a.objetivos.explode().value_counts().items():
         linhas.append(('objetivo_multirresposta',k,int(n),len(a),100*n/len(a)))
     return pd.DataFrame(linhas,columns=['dimensao','categoria','n','denominador','pct'])
+
+def uso(a):
+    m=ler('uso_mensal.csv')
+    cols=['atividades','atividades_ar_livre','atividades_video','minutos','dias_ativos','sessoes_app']
+    for mes,lab,ini,fim in [('2026-07','jul','2026-07-01','2026-08-01'),('2026-08','ago','2026-08-01','2026-09-01')]:
+        x=m.loc[m.mes.eq(mes),['user_id']+cols].copy()
+        x[cols]=x[cols].apply(pd.to_numeric,errors='coerce').where(lambda z:z>=0)
+        x=x.rename(columns={c:c+'_'+lab for c in cols})
+        x['registro_'+lab]=True
+        a=juntar(a,x)
+        a['registro_'+lab]=a['registro_'+lab].eq(True)
+        a['mes_completo_'+lab]=a.inicio_dt.le(pd.Timestamp(ini))
+        a['dias_expostos_'+lab]=(pd.Timestamp(fim)-a.inicio_dt.clip(lower=pd.Timestamp(ini))).dt.days.clip(lower=0)
+        # BI agrega a conta, inclusive uso potencial anterior à assinatura.
+        a['estado_'+lab]=np.select([a['dias_expostos_'+lab].eq(0),~a['registro_'+lab],a['atividades_'+lab].eq(0).fillna(False),a['atividades_'+lab].gt(0).fillna(False)],['sem exposição pagante','sem registro','zero explícito','atividade positiva'],default='valor inválido')
+    for c in cols:
+        a[c+'_2m']=a[[c+'_jul',c+'_ago']].sum(axis=1,min_count=2)
+    total=a.atividades_2m
+    a['fracao_ar_livre_bi']=a.atividades_ar_livre_2m.div(total.where(total.gt(0))).where(a.atividades_ar_livre_2m.le(total))
+    a['tendencia_comparavel']=((a.atividades_ago-a.atividades_jul)/(a.atividades_ago+a.atividades_jul+2)).where(a.mes_completo_jul&a.mes_completo_ago)
+    return a
+TIPO={'run':'corrida','walk':'caminhada','ride':'pedal','strength':'forca','força':'forca'}
+def marcar_copias(t):
+    """Pareamento 1:1 em janela de 5 min, mesma conta/tipo/duração, fontes distintas.
+    Distância quando presente em ambos: tolerância max(0,1 km; 2%).
+    Conserva primeira ocorrência, não encadeia cópias.
+    """
+    marcados=set()
+    pares=0
+    for _,g in t.groupby(['user_id','tipo_n','duracao_min'],sort=False):
+        anteriores=[]
+        for i,dt,origem,dist in g[['inicio_dt','origem','distancia_km']].itertuples():
+            anteriores=[x for x in anteriores if (dt-x[1]).total_seconds()<=300]
+            match=next((x for x in anteriores if x[2]!=origem and (pd.isna(dist) or pd.isna(x[3]) or abs(dist-x[3])<=max(.1,.02*max(dist,x[3])))),None)
+            if match is not None:
+                marcados.add(i); pares+=1
+                anteriores.remove(match)
+            else:
+                anteriores.append((i,dt,origem,dist))
+    return t.index.isin(marcados)
+def treinos(a):
+    t=pd.read_parquet(RAW/'atividades.parquet',columns=['user_id','inicio','tipo','duracao_min','distancia_km','origem'])
+    print('treinos brutos:',len(t))
+    t['inicio_dt']=pd.to_datetime(t.inicio,errors='coerce')
+    t.loc[t.origem.eq('garmin'),'inicio_dt']-=pd.Timedelta(hours=3)
+    t=t[t.user_id.isin(a.user_id)&t.inicio_dt.ge(INI-pd.Timedelta(minutes=5))&t.inicio_dt.lt(OBS+pd.Timedelta(minutes=5))].copy()
+    t['tipo_n']=t.tipo.astype('string').str.strip().str.lower().replace(TIPO)
+    t['duracao_min']=pd.to_numeric(t.duracao_min,errors='coerce')
+    t['distancia_km']=pd.to_numeric(t.distancia_km,errors='coerce')
+    t=t.sort_values('inicio_dt',kind='stable').reset_index(drop=True)
+    t['copia']=False
+    eleg=t[t.duracao_min.gt(0)&t.tipo_n.notna()&t.origem.notna()]
+    t.loc[eleg.index,'copia']=marcar_copias(eleg)
+    t=t[t.inicio_dt.ge(INI)&t.inicio_dt.lt(OBS)].copy()
+    v=t[~t.copia&t.duracao_min.gt(0)].copy()
+    print('treinos janela:',len(t),'cópias:',int(t.copia.sum()),'válidos:',len(v))
+    v['ar_livre']=v.tipo_n.isin(['corrida','caminhada','pedal'])
+    v['sincronizado']=v.origem.isin(['garmin','apple_health'])
+    # A origem de uma cópia removida não elimina a evidência de sincronização.
+    sincron=t[t.origem.isin(['garmin','apple_health'])&t.duracao_min.gt(0)].groupby('user_id').size()
+    ag=v.groupby('user_id').agg(treinos_validos=('tipo_n','size'),minutos_validos=('duracao_min','sum'),treinos_ar_livre=('ar_livre','sum'),treinos_relogio_retidos=('sincronizado','sum')).reset_index()
+    a=juntar(a,ag)
+    for c in ag.columns.drop('user_id'):a[c]=a[c].fillna(0)
+    a['registros_relogio']=a.user_id.map(sincron).fillna(0)
+    a['usa_relogio_observado']=np.where(a.registros_relogio.gt(0),'sim','não observado')
+    a['fracao_ar_livre_validos']=a.treinos_ar_livre.div(a.treinos_validos.where(a.treinos_validos.gt(0)))
+    a['estado_treino']=np.select([a.treinos_validos.eq(0),a.treinos_ar_livre.eq(0)],['sem treino válido registrado','treinou sem outdoor'],default='treinou outdoor')
+    mod=v.groupby('tipo_n',dropna=False).agg(treinos=('user_id','size'),assinantes=('user_id','nunique')).reset_index()
+    mod['pct_assinantes']=100*mod.assinantes/len(a)
+    mod['pct_treinos']=100*mod.treinos/len(v) if len(v) else np.nan
+    return a,mod
