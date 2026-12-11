@@ -209,19 +209,92 @@ def estatistica(a):
             if pd.notna(corr.loc[c,d]) and abs(corr.loc[c,d])>=.85:
                 pares.append((c,d,corr.loc[c,d],n.loc[c,d]))
     return x,desc,corr,n,pd.DataFrame(pares,columns=['variavel_1','variavel_2','spearman','n_pares'])
-def executar():
+def resumo_grupos(a):
+    """Atividade de cada grupo: quantos não treinaram, mediana de treinos e de fração ao ar livre."""
+    b=a.assign(sem_treino=a.treinos_validos.eq(0).map({True:100.0,False:0.0}),anual=a.plano_historico.map({'anual':100.0,'mensal':0.0}))
+    partes=[]
+    for c in ['plano_historico','tema_objetivo','dias_pretendidos','nivel','relogio_conectado','faixa_idade','sexo','regiao','canal_aquisicao','canal_historico','faixa_tempo','sistema']:
+        g=b.groupby(b[c].astype('string').fillna('não informado')).agg(n=('user_id','size'),pct_sem_treino=('sem_treino','mean'),mediana_treinos=('treinos_validos','median'),mediana_fracao_ar_livre=('fracao_ar_livre_validos','median'),mediana_tempo_dias=('tempo_assinatura_dias','median'),pct_anual=('anual','mean'))
+        partes.append(g.reset_index(names='categoria').assign(dimensao=c))
+    r=pd.concat(partes,ignore_index=True)
+    return r[['dimensao','categoria']+[c for c in r if c not in ('dimensao','categoria')]]
+AZUL,LARANJA,CINZA,TEXTO,SUAVE='#257de0','#f47230','#b8b8b8','#191919','#666666'
+NOMES={'saude':'Saúde','performance':'Performance','estetica':'Estética','social':'Social','mente':'Mente','evento pessoal':'Evento pessoal','sem resposta útil':'Sem resposta útil','não informado':'Não informado','feminino':'Feminino','masculino':'Masculino','sudeste':'Sudeste','sul':'Sul','nordeste':'Nordeste','centro-oeste':'Centro-Oeste','anual':'Anual','mensal':'Mensal','organico':'Orgânico','meta_ads':'Meta Ads','google_ads':'Google Ads','influenciador':'Influenciador','indicacao':'Indicação','parceria_corporativa':'Parceria corporativa','nenhum':'Sem relógio','garmin':'Garmin','apple_watch':'Apple Watch'}
+def graficos(a,prof,res,inat,fontes,x,corr):
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
+    plt.rcParams.update({'font.size':10,'text.color':TEXTO,'axes.labelcolor':SUAVE,'xtick.color':SUAVE,'ytick.color':TEXTO,'axes.edgecolor':'#d0d0d0','axes.spines.top':False,'axes.spines.right':False,'axes.titlelocation':'left','axes.titlesize':11,'axes.titleweight':'bold'})
+    br=lambda v,d=0:f'{v:.{d}f}'.replace('.',',')
+    def barras(ax,nomes,valores,fmt,cores=AZUL):
+        b=ax.barh(nomes,valores,color=cores,height=.62)
+        ax.bar_label(b,[fmt(v) for v in valores],padding=3,color=SUAVE,fontsize=9)
+        ax.margins(x=.16);ax.xaxis.set_visible(False);ax.spines['bottom'].set_visible(False);ax.tick_params(axis='y',length=0)
+    def pares(ax,cats,series,fmt):
+        y=np.arange(len(cats))
+        for i,(nome,vals,cor) in enumerate(series):
+            b=ax.barh(y+(i-.5)*.36,vals,height=.33,color=cor,label=nome)
+            ax.bar_label(b,[fmt(v) for v in vals],padding=3,color=SUAVE,fontsize=9)
+        ax.set_yticks(y,cats);ax.invert_yaxis();ax.margins(x=.14);ax.xaxis.set_visible(False);ax.spines['bottom'].set_visible(False);ax.tick_params(axis='y',length=0)
+        ax.legend(frameon=False,loc='lower right',bbox_to_anchor=(1,1),ncol=2,fontsize=9)
+    def salvar(fig,nome,titulo,nota=f'Base: {len(a):,} assinantes pagantes em 01/09/2026'.replace(',','.')):
+        fig.suptitle(titulo,x=.02,ha='left',fontsize=13,fontweight='bold')
+        fig.text(.02,.012,nota,fontsize=8,color=SUAVE)
+        fig.tight_layout(rect=(0,.045,1,.98));fig.savefig(OUT/nome,dpi=150,facecolor='white');plt.close(fig)
+    n=lambda c:NOMES.get(c,c)
+    fig,axs=plt.subplots(2,3,figsize=(12,6.2))
+    for ax,(c,t) in zip(axs.flat,[('faixa_idade','Idade'),('sexo','Sexo'),('regiao','Região'),('plano_historico','Plano'),('canal_aquisicao','Canal de aquisição'),('relogio_conectado','Relógio cadastrado')]):
+        v=prof[prof.dimensao.eq(c)]
+        v=v.sort_values('categoria',ascending=False) if c=='faixa_idade' else v.sort_values('pct')
+        v=pd.concat([v[v.categoria.eq('não informado')],v[v.categoria.ne('não informado')]])
+        barras(ax,[n(k) for k in v.categoria],v.pct.to_list(),lambda p:br(p,1)+'%',[CINZA if k=='não informado' else AZUL for k in v.categoria]);ax.set_title(t)
+    salvar(fig,'perfil.png','O assinante típico tem de 35 a 54 anos, mora no Sudeste, paga o plano anual e não usa relógio')
+    v=prof[prof.dimensao.eq('tema_objetivo')].sort_values('pct')
+    fig,ax=plt.subplots(figsize=(8,4));barras(ax,[n(k) for k in v.categoria],v.pct.to_list(),lambda p:br(p,1)+'%',[CINZA if k=='sem resposta útil' else AZUL for k in v.categoria])
+    salvar(fig,'objetivo.png','Saúde e performance lideram os objetivos declarados')
+    v=res[res.dimensao.eq('tema_objetivo')].sort_values('mediana_fracao_ar_livre')
+    fig,ax=plt.subplots(figsize=(8,4));barras(ax,[n(k) for k in v.categoria],(100*v.mediana_fracao_ar_livre).to_list(),lambda p:br(p)+'%',[CINZA if k=='sem resposta útil' else AZUL for k in v.categoria])
+    salvar(fig,'objetivo_ar_livre.png','O objetivo declarado muda o lugar do treino','Mediana da parcela de treinos ao ar livre, entre quem treinou em julho e agosto')
+    v=res[res.dimensao.eq('dias_pretendidos')&res.categoria.ne('não informado')].sort_values('categoria',ascending=False)
+    fig,ax=plt.subplots(figsize=(8,4));barras(ax,[f'{k} por semana' for k in v.categoria],v.mediana_treinos.to_list(),lambda p:br(p))
+    salvar(fig,'meta_treinos.png','Quem declara uma meta maior treina mais','Mediana de treinos válidos em julho e agosto, por dias por semana que a pessoa pretendia treinar')
+    fig,ax=plt.subplots(figsize=(8,4.6))
+    p=inat.pivot(index='faixa_tempo',columns='plano',values='pct_sem_treino').reindex(a.faixa_tempo.cat.categories)
+    pares(ax,[str(k) for k in p.index],[('Anual',p.anual.to_list(),AZUL),('Mensal',p.mensal.to_list(),LARANJA)],lambda q:br(q,1)+'%')
+    salvar(fig,'inatividade.png','Quem para de treinar e continua assinando está no plano anual','% sem treino em julho e agosto, por plano e tempo de assinatura')
+    fig,ax=plt.subplots(figsize=(8,3.8))
+    pares(ax,[n(k) for k in fontes.relogio],[('Painel do BI',fontes.mediana_bi.to_list(),LARANJA),('Registro de treinos',fontes.mediana_registros.to_list(),AZUL)],lambda q:br(q))
+    salvar(fig,'fontes_treino.png','O painel do BI não conta os treinos do relógio','Mediana de treinos em julho e agosto, entre quem tem os dois meses no BI')
+    fig,axs=plt.subplots(1,3,figsize=(12,3.8))
+    for ax,(c,t,e) in zip(axs,[('treinos_validos','Treinos em 2 meses','treinos'),('fracao_ar_livre_validos','Parcela ao ar livre','0 = só em ambiente fechado; 1 = só ao ar livre'),('tempo_assinatura_dias','Tempo de assinatura','dias')]):
+        ax.hist(x[c].dropna(),bins=30,color=AZUL,edgecolor='white',linewidth=.6);ax.set_title(t);ax.set_xlabel(e);ax.tick_params(axis='y',colors=SUAVE)
+    axs[0].set_ylabel('assinantes')
+    salvar(fig,'distribuicoes.png','As três medidas escolhidas têm formatos diferentes')
+    rot={'idade':'Idade','tempo_assinatura_dias':'Tempo de assinatura','atividades_2m':'Treinos (BI)','dias_ativos_2m':'Dias ativos (BI)','sessoes_app_2m':'Sessões no app (BI)','minutos_2m':'Minutos (BI)','treinos_validos':'Treinos válidos','minutos_validos':'Minutos válidos','fracao_ar_livre_validos':'Parcela ao ar livre','tendencia_comparavel':'Tendência','dias_pretendidos':'Meta de dias'}
+    m=corr.loc[list(rot),list(rot)]
+    fig,ax=plt.subplots(figsize=(9,7.4));ax.imshow(m,vmin=-1,vmax=1,cmap='RdBu_r')
+    ax.set_xticks(range(len(m)),rot.values(),rotation=45,ha='right');ax.set_yticks(range(len(m)),rot.values());ax.tick_params(length=0)
+    for i in range(len(m)):
+        for j in range(len(m)):
+            ax.text(j,i,br(m.iloc[i,j],2).replace('-0,00','0,00'),ha='center',va='center',fontsize=8,color='white' if abs(m.iloc[i,j])>.6 else TEXTO)
+    salvar(fig,'correlacao.png','As medidas de frequência repetem a mesma informação','Correlação de Spearman; cada par usa quem tem as duas medidas')
+def publicar(a,mod):
     OUT.mkdir(parents=True,exist_ok=True)
-    a,mod=treinos(uso(onboarding(coorte())))
     assert a.user_id.is_unique
     if len(a)!=14319: raise ValueError(f'Coorte divergente: {len(a)}; conferir antes de publicar')
     prof=perfil(a)
     prof.to_csv(OUT/'perfil.csv',index=False)
     mod.to_csv(OUT/'modalidades.csv',index=False)
-    cruz=pd.concat([cruzar(a,x,y) for x,y in [('faixa_idade','estado_treino'),('regiao','plano_historico'),('plano_historico','estado_treino'),('canal_aquisicao','estado_treino'),('relogio_conectado','usa_relogio_observado'),('relogio_conectado','estado_treino'),('faixa_tempo','estado_jul'),('faixa_tempo','estado_ago'),('nivel','estado_treino')]],ignore_index=True)
+    cruz=pd.concat([cruzar(a,x,y) for x,y in [('faixa_idade','estado_treino'),('regiao','plano_historico'),('plano_historico','estado_treino'),('canal_aquisicao','plano_historico'),('canal_aquisicao','estado_treino'),('relogio_conectado','usa_relogio_observado'),('relogio_conectado','estado_treino'),('faixa_tempo','estado_jul'),('faixa_tempo','estado_ago'),('nivel','estado_treino'),('tema_objetivo','estado_treino'),('tema_objetivo','plano_historico')]],ignore_index=True)
     cruz.to_csv(OUT/'cruzamentos.csv',index=False)
+    res=resumo_grupos(a)
+    res.to_csv(OUT/'resumo_grupos.csv',index=False)
+    inat=a.assign(sem_treino=a.treinos_validos.eq(0).map({True:100.0,False:0.0})).groupby(['faixa_tempo','plano_historico'],observed=True).agg(n=('user_id','size'),pct_sem_treino=('sem_treino','mean')).reset_index().rename(columns={'plano_historico':'plano'})
+    inat.to_csv(OUT/'inatividade_plano_tempo.csv',index=False)
+    # Comparar as fontes só em quem tem os dois meses no BI.
+    c=a[a.atividades_2m.notna()]
+    fontes=c.assign(diferenca=c.treinos_validos-c.atividades_2m).groupby('relogio_conectado').agg(n=('user_id','size'),mediana_bi=('atividades_2m','median'),mediana_registros=('treinos_validos','median'),mediana_diferenca=('diferenca','median')).reset_index(names='relogio')
+    fontes.to_csv(OUT/'comparacao_fontes.csv',index=False)
     x,desc,corr,n,pares=estatistica(a)
     desc.to_csv(OUT/'distribuicoes.csv')
     corr.to_csv(OUT/'correlacao_spearman.csv')
@@ -230,32 +303,12 @@ def executar():
     estados=pd.concat([a[c].value_counts().rename('n').to_frame().assign(dimensao=c) for c in ['estado_jul','estado_ago','estado_treino','usa_relogio_observado']]).reset_index(names='categoria')
     estados['pct']=100*estados.n/len(a)
     estados.to_csv(OUT/'estados_atividade.csv',index=False)
-    # Comparar fontes só quando ambas as observações mensais estão disponíveis.
-    comp=a.assign(diferenca=a.treinos_validos-a.atividades_2m).groupby('usa_relogio_observado').agg(n=('user_id','size'),n_comparaveis=('diferenca','count'),mediana_diferenca=('diferenca','median'),mediana_treinos=('treinos_validos','median'))
-    comp.to_csv(OUT/'comparacao_fontes.csv')
     # Exposição: distinguir assinantes novos de quem esteve elegível nos dois meses.
     exp=a.groupby(['mes_completo_jul','mes_completo_ago']).agg(n=('user_id','size'),n_tendencia=('tendencia_comparavel','count'),mediana_tendencia=('tendencia_comparavel','median'))
     exp.to_csv(OUT/'exposicao.csv')
-    for c in ['faixa_idade','regiao','plano_historico','canal_aquisicao','tema_objetivo','relogio_conectado']:
-        v=prof[prof.dimensao.eq(c)].sort_values('pct')
-        fig,ax=plt.subplots(figsize=(9,max(3,len(v)*.38)))
-        ax.barh(v.categoria,v.pct);ax.set_xlabel('% de todos os assinantes');ax.set_title(c.replace('_',' ').capitalize())
-        fig.tight_layout();fig.savefig(OUT/(c+'.png'),dpi=150);plt.close(fig)
-    for c in ['treinos_validos','minutos_validos','tempo_assinatura_dias','fracao_ar_livre_validos','tendencia_comparavel']:
-        fig,ax=plt.subplots(figsize=(8,4));ax.hist(x[c].dropna(),bins=30);ax.set_title(c.replace('_',' '));ax.set_ylabel('assinantes')
-        fig.tight_layout();fig.savefig(OUT/(c+'.png'),dpi=150);plt.close(fig)
-    fig,ax=plt.subplots(figsize=(11,9));im=ax.imshow(corr,vmin=-1,vmax=1,cmap='coolwarm');ax.set_xticks(range(len(corr)),corr.columns,rotation=90);ax.set_yticks(range(len(corr)),corr.index);fig.colorbar(im,ax=ax);fig.tight_layout();fig.savefig(OUT/'correlacao.png',dpi=150);plt.close(fig)
-    print('coorte final:',len(a),'esperado: 14319; divergência:',len(a)-14319)
-    print(desc.to_string());print(pares.to_string(index=False))
-    # Leitura baseada em resultados calculados, sem afirmações antecipadas.
-    linhas=['# Resultados da EDA de assinantes','',f'Base: {len(a)} assinantes.','']
-    for c in ['faixa_idade','regiao','plano_historico','canal_aquisicao','tema_objetivo','relogio_conectado']:
-        v=prof[prof.dimensao.eq(c)].sort_values('pct',ascending=False)
-        if len(v):
-            z=v.iloc[0];linhas += [f'![{c}]({c}.png)',f'Categoria mais frequente: {z.categoria} ({z.pct:.1f}% da coorte). Inclui ausências.','']
-    for c in ['treinos_validos','minutos_validos','tempo_assinatura_dias','fracao_ar_livre_validos','tendencia_comparavel']:
-        z=desc.loc[c];linhas += [f'![{c}]({c}.png)',f'Mediana {z["50%"]:.2f}; p95 {z["95%"]:.2f}; ausentes {int(z.ausentes)}. Interpretar apenas a população observada.','']
-    linhas += ['![Correlação](correlacao.png)',f'{len(pares)} pares com |Spearman| >= 0,85; consultar redundancias.csv e n de pares antes de selecionar variáveis.','']
-    (OUT/'resultados.md').write_text('\n'.join(linhas),encoding='utf-8')
+    graficos(a,prof,res,inat,fontes,x,corr)
+    print('coorte final:',len(a),'esperado: 14319')
+def executar():
+    publicar(*treinos(uso(onboarding(coorte()))))
 if __name__=='__main__':
     executar()
