@@ -27,6 +27,6 @@ Leva cerca de quatro minutos. As saídas são agregadas; dados individuais não 
 - [x] Treinos válidos iguais aos da etapa 1 (243.580). Há uma cópia a menos (1.888 contra 1.889), sem efeito nesse total.
 - [x] Gráficos conferidos e resultados interpretados no relatório.
 - [x] Somente tabelas agregadas, sem textos originais nem identificadores.
-- [ ] Uma pessoa do grupo lê 200 objetivos classificados.
+- [x] Gabriel leu 200 objetivos classificados em 10/12 e não apontou correções.
 - [ ] O grupo aprova as três medidas propostas para o item 3.3.
 - [ ] Revisão formal da Gabriela.
