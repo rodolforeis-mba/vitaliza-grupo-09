@@ -1,0 +1,170 @@
+dimensao,indicador,categoria,resultado,n,denominador,pct
+faixa_idade,estado_treino,18-24,sem treino válido registrado,0,61,0.0
+faixa_idade,estado_treino,18-24,treinou outdoor,56,61,91.80327868852459
+faixa_idade,estado_treino,18-24,treinou sem outdoor,5,61,8.19672131147541
+faixa_idade,estado_treino,25-34,sem treino válido registrado,123,1488,8.266129032258064
+faixa_idade,estado_treino,25-34,treinou outdoor,1256,1488,84.40860215053763
+faixa_idade,estado_treino,25-34,treinou sem outdoor,109,1488,7.325268817204301
+faixa_idade,estado_treino,35-44,sem treino válido registrado,349,4268,8.177132146204311
+faixa_idade,estado_treino,35-44,treinou outdoor,3639,4268,85.26241799437676
+faixa_idade,estado_treino,35-44,treinou sem outdoor,280,4268,6.560449859418932
+faixa_idade,estado_treino,45-54,sem treino válido registrado,314,4232,7.4196597353497165
+faixa_idade,estado_treino,45-54,treinou outdoor,3643,4232,86.08223062381853
+faixa_idade,estado_treino,45-54,treinou sem outdoor,275,4232,6.498109640831758
+faixa_idade,estado_treino,55-64,sem treino válido registrado,186,2286,8.136482939632545
+faixa_idade,estado_treino,55-64,treinou outdoor,1955,2286,85.52055993000874
+faixa_idade,estado_treino,55-64,treinou sem outdoor,145,2286,6.342957130358705
+faixa_idade,estado_treino,65+,sem treino válido registrado,90,1136,7.922535211267606
+faixa_idade,estado_treino,65+,treinou outdoor,964,1136,84.85915492957747
+faixa_idade,estado_treino,65+,treinou sem outdoor,82,1136,7.21830985915493
+faixa_idade,estado_treino,não informado,sem treino válido registrado,65,848,7.665094339622642
+faixa_idade,estado_treino,não informado,treinou outdoor,736,848,86.79245283018868
+faixa_idade,estado_treino,não informado,treinou sem outdoor,47,848,5.5424528301886795
+regiao,plano_historico,centro-oeste,anual,687,1191,57.68261964735516
+regiao,plano_historico,centro-oeste,mensal,504,1191,42.31738035264484
+regiao,plano_historico,nordeste,anual,766,1253,61.13328012769354
+regiao,plano_historico,nordeste,mensal,487,1253,38.86671987230646
+regiao,plano_historico,sudeste,anual,5624,9692,58.027238959966986
+regiao,plano_historico,sudeste,mensal,4068,9692,41.972761040033014
+regiao,plano_historico,sul,anual,1292,2183,59.18460833715071
+regiao,plano_historico,sul,mensal,891,2183,40.81539166284929
+plano_historico,estado_treino,anual,sem treino válido registrado,1114,8369,13.31102879674991
+plano_historico,estado_treino,anual,treinou outdoor,6614,8369,79.0297526586211
+plano_historico,estado_treino,anual,treinou sem outdoor,641,8369,7.659218544628988
+plano_historico,estado_treino,mensal,sem treino válido registrado,13,5950,0.2184873949579832
+plano_historico,estado_treino,mensal,treinou outdoor,5635,5950,94.70588235294117
+plano_historico,estado_treino,mensal,treinou sem outdoor,302,5950,5.07563025210084
+canal_aquisicao,plano_historico,google_ads,anual,914,1512,60.44973544973545
+canal_aquisicao,plano_historico,google_ads,mensal,598,1512,39.55026455026455
+canal_aquisicao,plano_historico,indicacao,anual,1284,2177,58.980248047772164
+canal_aquisicao,plano_historico,indicacao,mensal,893,2177,41.019751952227836
+canal_aquisicao,plano_historico,influenciador,anual,1099,2311,47.55517092167893
+canal_aquisicao,plano_historico,influenciador,mensal,1212,2311,52.44482907832107
+canal_aquisicao,plano_historico,meta_ads,anual,1458,2385,61.132075471698116
+canal_aquisicao,plano_historico,meta_ads,mensal,927,2385,38.867924528301884
+canal_aquisicao,plano_historico,organico,anual,2774,4530,61.23620309050773
+canal_aquisicao,plano_historico,organico,mensal,1756,4530,38.76379690949227
+canal_aquisicao,plano_historico,parceria_corporativa,anual,840,1404,59.82905982905983
+canal_aquisicao,plano_historico,parceria_corporativa,mensal,564,1404,40.17094017094017
+canal_aquisicao,estado_treino,google_ads,sem treino válido registrado,133,1512,8.796296296296296
+canal_aquisicao,estado_treino,google_ads,treinou outdoor,1289,1512,85.25132275132275
+canal_aquisicao,estado_treino,google_ads,treinou sem outdoor,90,1512,5.9523809523809526
+canal_aquisicao,estado_treino,indicacao,sem treino válido registrado,157,2177,7.2117593017914565
+canal_aquisicao,estado_treino,indicacao,treinou outdoor,1875,2177,86.1276986678916
+canal_aquisicao,estado_treino,indicacao,treinou sem outdoor,145,2177,6.66054203031695
+canal_aquisicao,estado_treino,influenciador,sem treino válido registrado,159,2311,6.880138468195586
+canal_aquisicao,estado_treino,influenciador,treinou outdoor,2004,2311,86.71570748593682
+canal_aquisicao,estado_treino,influenciador,treinou sem outdoor,148,2311,6.40415404586759
+canal_aquisicao,estado_treino,meta_ads,sem treino válido registrado,201,2385,8.427672955974844
+canal_aquisicao,estado_treino,meta_ads,treinou outdoor,2043,2385,85.66037735849056
+canal_aquisicao,estado_treino,meta_ads,treinou sem outdoor,141,2385,5.911949685534591
+canal_aquisicao,estado_treino,organico,sem treino válido registrado,366,4530,8.079470198675496
+canal_aquisicao,estado_treino,organico,treinou outdoor,3852,4530,85.03311258278146
+canal_aquisicao,estado_treino,organico,treinou sem outdoor,312,4530,6.887417218543046
+canal_aquisicao,estado_treino,parceria_corporativa,sem treino válido registrado,111,1404,7.905982905982906
+canal_aquisicao,estado_treino,parceria_corporativa,treinou outdoor,1186,1404,84.47293447293447
+canal_aquisicao,estado_treino,parceria_corporativa,treinou sem outdoor,107,1404,7.621082621082621
+relogio_conectado,usa_relogio_observado,apple_watch,não observado,232,2670,8.689138576779026
+relogio_conectado,usa_relogio_observado,apple_watch,sim,2438,2670,91.31086142322097
+relogio_conectado,usa_relogio_observado,garmin,não observado,275,2796,9.835479256080115
+relogio_conectado,usa_relogio_observado,garmin,sim,2521,2796,90.16452074391988
+relogio_conectado,usa_relogio_observado,nenhum,não observado,8853,8853,100.0
+relogio_conectado,usa_relogio_observado,nenhum,sim,0,8853,0.0
+relogio_conectado,estado_treino,apple_watch,sem treino válido registrado,174,2670,6.51685393258427
+relogio_conectado,estado_treino,apple_watch,treinou outdoor,2322,2670,86.96629213483146
+relogio_conectado,estado_treino,apple_watch,treinou sem outdoor,174,2670,6.51685393258427
+relogio_conectado,estado_treino,garmin,sem treino válido registrado,242,2796,8.6552217453505
+relogio_conectado,estado_treino,garmin,treinou outdoor,2361,2796,84.44206008583691
+relogio_conectado,estado_treino,garmin,treinou sem outdoor,193,2796,6.90271816881259
+relogio_conectado,estado_treino,nenhum,sem treino válido registrado,711,8853,8.031175872585564
+relogio_conectado,estado_treino,nenhum,treinou outdoor,7566,8853,85.46255506607929
+relogio_conectado,estado_treino,nenhum,treinou sem outdoor,576,8853,6.506269061335141
+faixa_tempo,estado_jul,1-2 anos,atividade positiva,2820,3553,79.36954686180692
+faixa_tempo,estado_jul,1-2 anos,sem exposição pagante,0,3553,0.0
+faixa_tempo,estado_jul,1-2 anos,sem registro,106,3553,2.9833943146636646
+faixa_tempo,estado_jul,1-2 anos,zero explícito,627,3553,17.647058823529413
+faixa_tempo,estado_jul,181-365d,atividade positiva,3143,4085,76.94002447980417
+faixa_tempo,estado_jul,181-365d,sem exposição pagante,0,4085,0.0
+faixa_tempo,estado_jul,181-365d,sem registro,145,4085,3.5495716034271725
+faixa_tempo,estado_jul,181-365d,zero explícito,797,4085,19.510403916768666
+faixa_tempo,estado_jul,31-90d,atividade positiva,1456,1550,93.93548387096774
+faixa_tempo,estado_jul,31-90d,sem exposição pagante,43,1550,2.774193548387097
+faixa_tempo,estado_jul,31-90d,sem registro,7,1550,0.45161290322580644
+faixa_tempo,estado_jul,31-90d,zero explícito,44,1550,2.838709677419355
+faixa_tempo,estado_jul,91-180d,atividade positiva,1986,2234,88.89883616830797
+faixa_tempo,estado_jul,91-180d,sem exposição pagante,0,2234,0.0
+faixa_tempo,estado_jul,91-180d,sem registro,31,2234,1.387645478961504
+faixa_tempo,estado_jul,91-180d,zero explícito,217,2234,9.713518352730528
+faixa_tempo,estado_jul,até 30d,atividade positiva,0,1078,0.0
+faixa_tempo,estado_jul,até 30d,sem exposição pagante,1078,1078,100.0
+faixa_tempo,estado_jul,até 30d,sem registro,0,1078,0.0
+faixa_tempo,estado_jul,até 30d,zero explícito,0,1078,0.0
+faixa_tempo,estado_jul,mais de 2 anos,atividade positiva,1509,1819,82.95766904892798
+faixa_tempo,estado_jul,mais de 2 anos,sem exposição pagante,0,1819,0.0
+faixa_tempo,estado_jul,mais de 2 anos,sem registro,55,1819,3.023639362286971
+faixa_tempo,estado_jul,mais de 2 anos,zero explícito,255,1819,14.018691588785046
+faixa_tempo,estado_ago,1-2 anos,atividade positiva,2823,3553,79.45398254995779
+faixa_tempo,estado_ago,1-2 anos,sem registro,102,3553,2.8708133971291865
+faixa_tempo,estado_ago,1-2 anos,zero explícito,628,3553,17.67520405291303
+faixa_tempo,estado_ago,181-365d,atividade positiva,3113,4085,76.20563035495717
+faixa_tempo,estado_ago,181-365d,sem registro,131,4085,3.2068543451652385
+faixa_tempo,estado_ago,181-365d,zero explícito,841,4085,20.5875152998776
+faixa_tempo,estado_ago,31-90d,atividade positiva,1478,1550,95.35483870967742
+faixa_tempo,estado_ago,31-90d,sem registro,12,1550,0.7741935483870968
+faixa_tempo,estado_ago,31-90d,zero explícito,60,1550,3.870967741935484
+faixa_tempo,estado_ago,91-180d,atividade positiva,1932,2234,86.4816472694718
+faixa_tempo,estado_ago,91-180d,sem registro,40,2234,1.7905102954341987
+faixa_tempo,estado_ago,91-180d,zero explícito,262,2234,11.727842435094002
+faixa_tempo,estado_ago,até 30d,atividade positiva,1027,1078,95.26901669758813
+faixa_tempo,estado_ago,até 30d,sem registro,9,1078,0.8348794063079777
+faixa_tempo,estado_ago,até 30d,zero explícito,42,1078,3.896103896103896
+faixa_tempo,estado_ago,mais de 2 anos,atividade positiva,1531,1819,84.16712479384277
+faixa_tempo,estado_ago,mais de 2 anos,sem registro,41,1819,2.2539857064321054
+faixa_tempo,estado_ago,mais de 2 anos,zero explícito,247,1819,13.578889499725124
+nivel,estado_treino,avancado,sem treino válido registrado,153,2343,6.530089628681178
+nivel,estado_treino,avancado,treinou outdoor,2059,2343,87.87878787878788
+nivel,estado_treino,avancado,treinou sem outdoor,131,2343,5.5911224925309435
+nivel,estado_treino,iniciante,sem treino válido registrado,434,5199,8.34775918445855
+nivel,estado_treino,iniciante,treinou outdoor,4391,5199,84.45854972110021
+nivel,estado_treino,iniciante,treinou sem outdoor,374,5199,7.193691094441239
+nivel,estado_treino,intermediario,sem treino válido registrado,473,5772,8.194733194733194
+nivel,estado_treino,intermediario,treinou outdoor,4938,5772,85.55093555093555
+nivel,estado_treino,intermediario,treinou sem outdoor,361,5772,6.254331254331254
+nivel,estado_treino,não informado,sem treino válido registrado,67,1005,6.666666666666667
+nivel,estado_treino,não informado,treinou outdoor,861,1005,85.67164179104478
+nivel,estado_treino,não informado,treinou sem outdoor,77,1005,7.661691542288557
+tema_objetivo,estado_treino,estetica,sem treino válido registrado,197,1825,10.794520547945206
+tema_objetivo,estado_treino,estetica,treinou outdoor,1479,1825,81.04109589041096
+tema_objetivo,estado_treino,estetica,treinou sem outdoor,149,1825,8.164383561643836
+tema_objetivo,estado_treino,evento pessoal,sem treino válido registrado,41,383,10.704960835509139
+tema_objetivo,estado_treino,evento pessoal,treinou outdoor,307,383,80.15665796344648
+tema_objetivo,estado_treino,evento pessoal,treinou sem outdoor,35,383,9.138381201044387
+tema_objetivo,estado_treino,mente,sem treino válido registrado,67,1488,4.502688172043011
+tema_objetivo,estado_treino,mente,treinou outdoor,1285,1488,86.35752688172043
+tema_objetivo,estado_treino,mente,treinou sem outdoor,136,1488,9.13978494623656
+tema_objetivo,estado_treino,performance,sem treino válido registrado,224,2103,10.651450309082264
+tema_objetivo,estado_treino,performance,treinou outdoor,1822,2103,86.63813599619591
+tema_objetivo,estado_treino,performance,treinou sem outdoor,57,2103,2.710413694721826
+tema_objetivo,estado_treino,saude,sem treino válido registrado,160,2573,6.218422075398368
+tema_objetivo,estado_treino,saude,treinou outdoor,2252,2573,87.52429071123203
+tema_objetivo,estado_treino,saude,treinou sem outdoor,161,2573,6.257287213369607
+tema_objetivo,estado_treino,sem resposta útil,sem treino válido registrado,335,4307,7.778035755746459
+tema_objetivo,estado_treino,sem resposta útil,treinou outdoor,3681,4307,85.46552124448571
+tema_objetivo,estado_treino,sem resposta útil,treinou sem outdoor,291,4307,6.7564429997678195
+tema_objetivo,estado_treino,social,sem treino válido registrado,103,1640,6.280487804878049
+tema_objetivo,estado_treino,social,treinou outdoor,1423,1640,86.76829268292683
+tema_objetivo,estado_treino,social,treinou sem outdoor,114,1640,6.951219512195122
+tema_objetivo,plano_historico,estetica,anual,1074,1825,58.84931506849315
+tema_objetivo,plano_historico,estetica,mensal,751,1825,41.15068493150685
+tema_objetivo,plano_historico,evento pessoal,anual,237,383,61.8798955613577
+tema_objetivo,plano_historico,evento pessoal,mensal,146,383,38.1201044386423
+tema_objetivo,plano_historico,mente,anual,729,1488,48.99193548387097
+tema_objetivo,plano_historico,mente,mensal,759,1488,51.00806451612903
+tema_objetivo,plano_historico,performance,anual,1559,2103,74.13219210651451
+tema_objetivo,plano_historico,performance,mensal,544,2103,25.867807893485498
+tema_objetivo,plano_historico,saude,anual,1370,2573,53.245239020598525
+tema_objetivo,plano_historico,saude,mensal,1203,2573,46.754760979401475
+tema_objetivo,plano_historico,sem resposta útil,anual,2485,4307,57.69677269561179
+tema_objetivo,plano_historico,sem resposta útil,mensal,1822,4307,42.30322730438821
+tema_objetivo,plano_historico,social,anual,915,1640,55.792682926829265
+tema_objetivo,plano_historico,social,mensal,725,1640,44.207317073170735

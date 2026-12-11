@@ -1,0 +1,8 @@
+variavel_1,variavel_2,spearman,n_pares
+atividades_2m,dias_ativos_2m,0.9965925146427663,12759
+atividades_2m,sessoes_app_2m,0.9908495624250339,12759
+atividades_2m,minutos_2m,0.9624920661095626,12759
+dias_ativos_2m,sessoes_app_2m,0.9874657166114269,12759
+dias_ativos_2m,minutos_2m,0.9591504005458495,12759
+sessoes_app_2m,minutos_2m,0.9532942638862582,12759
+treinos_validos,minutos_validos,0.9700725674434241,14319
