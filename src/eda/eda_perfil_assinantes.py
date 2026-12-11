@@ -50,7 +50,7 @@ def coorte():
     a['faixa_tempo']=pd.cut(a.tempo_assinatura_dias,[-1,30,90,180,365,730,np.inf],labels=['até 30d','31-90d','91-180d','181-365d','1-2 anos','mais de 2 anos'])
     for c in ['sexo','uf','canal_aquisicao','sistema','relogio_conectado']:
         a[c]=a[c].astype('string').str.strip().str.lower().replace('',pd.NA)
-    a['sexo']=a.sexo.replace({'f':'feminino','m':'masculino'})
+    a['sexo']=a.sexo.replace({'f':'feminino','fem':'feminino','m':'masculino','masc':'masculino'})
     regioes={'norte':'ac ap am pa ro rr to','nordeste':'al ba ce ma pb pe pi rn se','centro-oeste':'df go mt ms','sudeste':'es mg rj sp','sul':'pr rs sc'}
     a['regiao']=a.uf.map({uf:reg for reg,ufs in regioes.items() for uf in ufs.split()})
     return a
