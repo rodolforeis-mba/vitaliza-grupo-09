@@ -220,7 +220,7 @@ def executar():
     prof=perfil(a)
     prof.to_csv(OUT/'perfil.csv',index=False)
     mod.to_csv(OUT/'modalidades.csv',index=False)
-    cruz=pd.concat([cruzar(a,x,y) for x,y in [('faixa_idade','estado_treino'),('regiao','plano_historico'),('plano_historico','estado_treino'),('canal_aquisicao','estado_treino'),('relogio_conectado','usa_relogio_observado'),('usa_relogio_observado','estado_treino'),('faixa_tempo','estado_jul'),('faixa_tempo','estado_ago'),('nivel','estado_treino')]],ignore_index=True)
+    cruz=pd.concat([cruzar(a,x,y) for x,y in [('faixa_idade','estado_treino'),('regiao','plano_historico'),('plano_historico','estado_treino'),('canal_aquisicao','estado_treino'),('relogio_conectado','usa_relogio_observado'),('relogio_conectado','estado_treino'),('faixa_tempo','estado_jul'),('faixa_tempo','estado_ago'),('nivel','estado_treino')]],ignore_index=True)
     cruz.to_csv(OUT/'cruzamentos.csv',index=False)
     x,desc,corr,n,pares=estatistica(a)
     desc.to_csv(OUT/'distribuicoes.csv')
