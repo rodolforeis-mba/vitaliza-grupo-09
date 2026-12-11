@@ -29,7 +29,7 @@ O objetivo acompanha o lugar do treino. Quem busca performance faz 80% dos trein
 
 ![Meta e treinos](../../saidas/eda/perfil_assinantes/meta_treinos.png)
 
-A meta declarada no cadastro acompanha o treino real: a mediana vai de 9 treinos em dois meses, para quem pretendia treinar uma vez por semana, a 40, para quem pretendia treinar todos os dias. Mesmo assim, o grupo de 7 dias faz pouco mais da metade da própria meta.
+A meta declarada no cadastro acompanha o treino real: a mediana vai de 9 treinos em dois meses, para quem pretendia treinar uma vez por semana, a 40, para quem pretendia treinar todos os dias. Mesmo assim, quem pretendia treinar todos os dias (62 no período) cumpriu cerca de dois terços da meta.
 
 ## Como treinam
 
