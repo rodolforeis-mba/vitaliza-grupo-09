@@ -1,30 +1,76 @@
-# EDA — perfil dos assinantes
+# Quem são os assinantes da Vitaliza (item 3.2)
 
-## Objetivo e população
-Descrever a coorte pagante de 01/09/2026 antes de qualquer segmentação. A referência de 14.319 assinantes vem da etapa 3.1 já validada. A janela comportamental é julho e agosto. Não se usa churn, rótulo de cluster ou resultado de setembro na escolha de atributos. Plano e canal históricos são obtidos dos eventos anteriores a 01/09; o início/fim estável da assinatura delimita a coorte, conforme validação anterior. Cadastro e relógio conectado são retratos exportados em 01/10: não há histórico para confirmar seu valor em 01/09. São descritores exploratórios, não atributos históricos validados para modelagem.
+Este relatório descreve os **14.319 assinantes pagantes em 01/09/2026**, antes de formar grupos. O comportamento é o de julho e agosto. A saída de setembro não entra em nenhuma conta.
 
-## Leituras e critérios
-| Bloco | Indicadores | Denominador |
-|---|---|---|
-| Demografia | idade, sexo, UF e região | todos os assinantes, incluindo ausências |
-| Comercial | plano, canal de cobrança, aquisição, tempo de assinatura | todos |
-| Onboarding | nível, dias pretendidos, temas do objetivo | todos; temas multirresposta |
-| Comportamento | frequência, duração, modalidades, dias ativos, sessões | todos ou observações válidas, explicitados |
-| Tecnologia | sistema, relógio cadastrado e sincronização observada | todos |
-| Estatística | quantis, zeros, ausências, assimetria, Spearman e n de pares | pares válidos |
+## Em resumo
 
-Os cruzamentos usam percentuais dentro de cada categoria. Objetivos são classificados por palavras-chave em categorias não exclusivas; revisar cobertura, ambiguidades e falsos positivos antes de interpretar. Não publicar textos originais, identificadores ou cruzamentos que exponham pessoas. O BI mede uso da conta, inclusive potencial uso grátis antes de assinar; não assumir que uma linha ausente equivale a zero. A comparação de tendência exige dois meses completos como assinante e valores observados. Fração outdoor fica ausente sem treino, distinguindo falta de atividade de preferência indoor.
+- **O perfil cadastral não explica o treino.** Idade, sexo, região e canal de aquisição quase não mudam a atividade.
+- **O plano explica quem fica sem treinar.** São 13,3% no anual e 0,2% no mensal.
+- **O painel do BI não serve para medir treino de quem usa relógio.** Ele deixa de contar a maior parte.
+- **Para os grupos, recomendamos três medidas:** treinos válidos, parcela ao ar livre e tempo de assinatura.
 
-## Variáveis candidatas (hipóteses, não seleção definitiva)
-- Frequência: testar treinos válidos como medida principal, confrontando dias ativos, sessões e BI; evitar multiplicar peso de frequência.
-- Duração: minutos por treino ou total, conforme associação com frequência; examinar assimetria e extremos.
-- Tempo de assinatura: manter como dimensão candidata, testar transformação se necessário.
-- Tendência: apenas janelas comparáveis; avaliar estratégia explícita para novos assinantes.
-- Preferência de modalidade: fração outdoor entre quem treinou e estado sem treino separado; avaliar codificação na próxima etapa.
-- Relógio: descrever fontes e medir diferenças; não inferir preferência pelo dispositivo a partir da divergência de contagens.
-- Perfil comercial, demográfico e objetivos: inicialmente descritores; inclusão no modelo só com justificativa e revisão.
+## Quem são
 
-A regra de redundância |Spearman| ≥ 0,85 é uma sinalização exploratória, não exclusão automática. Conferir n de pares, distribuição e sentido de negócio. Não aplicar transformação nem escolher K nesta etapa.
+![Perfil dos assinantes](../../saidas/eda/perfil_assinantes/perfil.png)
 
-## Resultados
-Aguardam execução com dados originais. O script gera tabelas, gráficos e uma leitura automática inicial em `saidas/eda/perfil_assinantes/resultados.md`. Revisar essa leitura e complementar com interpretações humanas antes de aprovar. Não há novos números reais neste documento.
+Seis em cada dez têm entre 35 e 54 anos, e dois terços moram no Sudeste. O plano anual tem 58,4% da base. A idade falta para 848 pessoas (5,9%) e o sexo, para 680 (4,7%).
+
+Na etapa 1, os grupos foram comparados só por uso. Este retrato mostra que o cadastro serve para descrever um grupo, mas não para formá-lo: a mediana de treinos fica entre 15 e 16 em todas as regiões, e o percentual sem treino varia de 7,7% a 8,3%.
+
+## O que buscam
+
+![Objetivos declarados](../../saidas/eda/perfil_assinantes/objetivo.png)
+
+Saúde (18,0%) e performance (14,7%) são os objetivos mais citados. Três em cada dez assinantes não deram uma resposta útil, como "ok", "asdf" ou campo vazio.
+
+![Objetivo e lugar do treino](../../saidas/eda/perfil_assinantes/objetivo_ar_livre.png)
+
+O objetivo acompanha o lugar do treino. Quem busca performance faz 80% dos treinos ao ar livre; quem busca cuidar da mente, 21%. Quem citou só um evento pessoal (383 pessoas) também treina mais em ambiente fechado.
+
+![Meta e treinos](../../saidas/eda/perfil_assinantes/meta_treinos.png)
+
+A meta declarada no cadastro acompanha o treino real: a mediana vai de 9 treinos em dois meses, para quem pretendia treinar uma vez por semana, a 40, para quem pretendia treinar todos os dias. Mesmo assim, o grupo de 7 dias faz pouco mais da metade da própria meta.
+
+## Como treinam
+
+![Atividade por plano e tempo](../../saidas/eda/perfil_assinantes/inatividade.png)
+
+1.127 assinantes (7,9%) não treinaram em julho e agosto, e 1.114 deles estão no plano anual. No anual, o percentual sobe depois de três meses de assinatura e fica entre 15% e 16% a partir de seis meses. **Isto não prova que o plano cause a parada:** quem para de treinar no mensal pode já ter cancelado e saído desta base.
+
+![Comparação das fontes](../../saidas/eda/perfil_assinantes/fontes_treino.png)
+
+Sem relógio, as duas fontes concordam: mediana de 17 treinos. Com Garmin, o BI mostra 3 e o registro, 17. Com Apple Watch, 5 e 18. Usar o BI faria parecer inativo quem treina com relógio.
+
+## Quais medidas usar para formar os grupos
+
+![Correlações](../../saidas/eda/perfil_assinantes/correlacao.png)
+
+As quatro medidas do BI têm correlação de 0,95 ou mais entre si, e treinos e minutos válidos, de 0,97. Usar várias delas daria peso repetido à frequência.
+
+![Distribuições](../../saidas/eda/perfil_assinantes/distribuicoes.png)
+
+A parcela ao ar livre tem dois picos, perto de 0,15 e de 0,85: a base se divide entre quem treina fora e quem treina em ambiente fechado. Treinos e tempo de assinatura têm poucos valores muito altos, que podem distorcer os grupos.
+
+| Medida | Decisão proposta | Motivo |
+| --- | --- | --- |
+| Treinos válidos | **Usar**, com raiz quadrada | Mede a frequência com a fonte correta. A raiz reduz a assimetria de 0,97 para −0,32; o logaritmo exagera (−1,01) |
+| Parcela ao ar livre | **Usar** | Não tem correlação com a frequência (−0,06) e separa dois modos de treinar |
+| Tempo de assinatura | **Usar**, com logaritmo | Não tem correlação com o treino (0,00). A assimetria cai de 2,12 para −0,87 |
+| Minutos, dias ativos, sessões | Não usar | Repetem a frequência |
+| Tendência entre julho e agosto | Só descrever | Falta para 2.594 pessoas (18%), principalmente novos assinantes |
+| Plano, idade, sexo, região, canal | Só descrever | São descrições do grupo, não comportamento |
+| Objetivo e meta de dias | Só descrever | Faltam para 30% e 10%. Devem orientar a mensagem de cada grupo |
+| Relógio | Só descrever | Depois da correção da fonte, quase não muda a atividade |
+
+**Quem não treinou (1.127) deve formar um grupo à parte, antes do K-Means.** Essas pessoas não têm parcela ao ar livre, e preencher com zero as confundiria com quem só treina em ambiente fechado.
+
+Esta é uma recomendação para o item 3.3, ainda sem aprovação do grupo.
+
+## Limites
+
+- Cadastro e relógio são um retrato de 01/10. Não dá para saber se eram iguais em 01/09.
+- 1.966 pessoas não estiveram ativas em todos os dias de julho e agosto, então têm menos tempo para treinar. Por isso os novos parecem treinar menos.
+- O objetivo é o que a pessoa escreveu no cadastro e pode ter mudado.
+- São associações, não causas.
+
+Os números vêm das tabelas em [saidas/eda/perfil_assinantes](../../saidas/eda/perfil_assinantes/). A limpeza está em [decisoes.md](../../decisoes.md).

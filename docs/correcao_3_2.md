@@ -1,28 +1,32 @@
-# Correção 3.2 — análise exploratória
+# Correção 3.2: análise exploratória
 
-Plano aprovado por Rodolfo nesta conversa; implementação assistida por IA. Revisora solicitada: Gabriela Bueno. Sem merge até validação e aprovação.
+Implementação de Rodolfo e ajustes de Gabriel em 10/12/2026, com apoio de IA. Revisão: Gabriela Bueno.
 
-## Executar
-Da raiz, com dependências do projeto e seis arquivos originais em dados/brutos/ (usuarios.csv, assinaturas.csv, eventos_assinatura.csv, onboarding.csv, uso_mensal.csv, atividades.parquet):
+## Como executar
+Da raiz do projeto, com os arquivos originais em `dados/brutos/`:
 ```sh
 python -m unittest discover -s tests
 python src/eda/eda_perfil_assinantes.py
 ```
-Saídas agregadas em saidas/eda/perfil_assinantes/. Não versionar brutos nem tabelas individuais. O script não usa K-Means nem churn.
+Leva cerca de quatro minutos. As saídas são agregadas; dados individuais não vão para o Git.
+
+## O que mudou na revisão
+
+| Problema | Correção | Efeito |
+| --- | --- | --- |
+| "3x", "3 vezes" e "todos" viravam "não informado" | Usar o primeiro dígito; "todos" vira 7 | De 6.875 para 1.459 sem informação |
+| "Fem" e "Masc" ficavam fora das categorias | Unificar as grafias | 2.809 pessoas reclassificadas |
+| 73,9% dos objetivos ficavam sem classificação | Temas da Aula 5 e lista de respostas sem conteúdo | Todas as respostas úteis têm tema; 30,1% não têm resposta útil |
+| Relógio sincronizado cruzado com treino, uma comparação circular | Usar o relógio cadastrado | Cruzamento válido |
+| Relatório sem resultados | Executar e versionar tabelas, gráficos e leitura | Relatório completo |
 
 ## Checklist da revisão
-- [ ] Executar testes unitários e script completo com dados originais.
-- [ ] Confirmar 14.319 contas únicas e cardinalidade de cada junção.
-- [ ] Conferir plano e canal históricos, ausência de eventos e limites do cadastro de 01/10.
-- [ ] Conferir distribuição de idade, região, plano, aquisição, relógio, objetivos e nível.
-- [ ] Revisar classificação temática do onboarding em amostra local, sem divulgar textos.
-- [ ] Conferir totais, percentuais, denominadores e ausências.
-- [ ] Validar pareamento dos treinos e comparar com regra anterior, inclusive bordas de julho/agosto; diferença precisa ser explicada.
-- [ ] Conferir zeros, ausência de registro, exposição de novos assinantes e outdoor indefinido.
-- [ ] Inspecionar gráficos, correlações, assimetrias, extremos e redundâncias; justificar candidatas com números.
-- [ ] Revisar privacidade de categorias/pequenas células antes de versionar agregados.
-- [ ] Versionar somente saídas agregadas revisadas, completar relatório e registrar contagens reais em decisoes.md.
-- [ ] Registrar revisão formal no PR; não integrar se divergências estiverem abertas.
-
-## Limites
-Base original indisponível na sessão de implementação. Testes adicionados ainda precisam de execução; nenhum gráfico ou indicador novo é declarado validado. Pareamento de treinos é uma implementação candidata da regra da etapa 1, que exige reconciliação. O item 3.3 não foi iniciado.
+- [x] Testes e script executados com os dados originais.
+- [x] 14.319 contas únicas, mantidas em todas as junções.
+- [x] Plano e canal pelos eventos: nenhuma conta sem evento anterior a 01/09.
+- [x] Treinos válidos iguais aos da etapa 1 (243.580). Há uma cópia a menos (1.888 contra 1.889), sem efeito nesse total.
+- [x] Gráficos conferidos e resultados interpretados no relatório.
+- [x] Somente tabelas agregadas, sem textos originais nem identificadores.
+- [ ] Uma pessoa do grupo lê 200 objetivos classificados.
+- [ ] O grupo aprova as três medidas propostas para o item 3.3.
+- [ ] Revisão formal da Gabriela.

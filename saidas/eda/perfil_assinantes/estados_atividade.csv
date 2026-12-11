@@ -1,0 +1,13 @@
+categoria,n,dimensao,pct
+atividade positiva,10914,estado_jul,76.2204064529646
+zero explícito,1940,estado_jul,13.548432153083317
+sem exposição pagante,1121,estado_jul,7.828758991549689
+sem registro,344,estado_jul,2.4024024024024024
+atividade positiva,11904,estado_ago,83.13429708778546
+zero explícito,2080,estado_ago,14.526154061037783
+sem registro,335,estado_ago,2.339548851176758
+treinou outdoor,12249,estado_treino,85.54368321810182
+sem treino válido registrado,1127,estado_treino,7.870661359033452
+treinou sem outdoor,943,estado_treino,6.5856554228647255
+não observado,9360,usa_relogio_observado,65.36769327467002
+sim,4959,usa_relogio_observado,34.63230672532998
