@@ -61,6 +61,10 @@ def objetivo(s):
     s=unicodedata.normalize('NFKD',str(s).lower()).encode('ascii','ignore').decode().strip()
     regras={'peso':['emagrec','perder peso','perda de peso','secar','gordura'],'condicionamento':['condicionamento','resistencia','folego','performance','desempenho'],'forca_massa':['muscul','hipertrof','massa','forca'],'saude_bem_estar':['saude','bem estar','bem-estar','qualidade de vida','estresse'],'habito':['habito','rotina','constancia','sedentar','disciplina'],'modalidade':['corrid','caminh','pedal','ciclismo','yoga','pilates']}
     return [k for k,v in regras.items() if any(t in s for t in v)] or (['outro_nao_classificado'] if s else ['nao_informado'])
+def dias_semana(s):
+    """Primeiro dígito da resposta; 'todos' vira 7; vazio e o resto ficam ausentes."""
+    s=s.astype('string').str.strip().str.lower().replace('todos','7')
+    return pd.to_numeric(s.str.extract(r'([1-7])',expand=False),errors='coerce')
 def onboarding(a):
     o=ler('onboarding.csv')
     o['dt']=local(o.respondido_em)
@@ -68,8 +72,7 @@ def onboarding(a):
     o=o[['user_id','nivel','dias_por_semana','objetivo_texto']]
     a=juntar(a,o)
     a['nivel']=a.nivel.astype('string').str.strip().str.lower().replace('',pd.NA)
-    dias=a.dias_por_semana.astype('string').str.strip().str.extract(r'^([1-7])(?:\\s*(?:dias?)?)?$',expand=False)
-    a['dias_pretendidos']=pd.to_numeric(dias,errors='coerce')
+    a['dias_pretendidos']=dias_semana(a.dias_por_semana)
     a['objetivos']=a.objetivo_texto.fillna('').map(objetivo)
     return a.drop(columns=['objetivo_texto','dias_por_semana'])
 def perfil(a):
