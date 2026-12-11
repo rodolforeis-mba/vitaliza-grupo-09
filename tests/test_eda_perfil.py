@@ -4,12 +4,12 @@ from pathlib import Path
 import pandas as pd
 import numpy as np
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src/eda'))
-from eda_perfil_assinantes import objetivo, dias_semana, marcar_copias, cruzar, juntar
+from eda_perfil_assinantes import tema_objetivo, dias_semana, marcar_copias, cruzar, juntar
 
 class TestEDA(unittest.TestCase):
-    def test_objetivo_multirresposta(self):
-        self.assertEqual(set(objetivo('Emagrecer e ganhar massa')),{'peso','forca_massa'})
-        self.assertEqual(objetivo(''),['nao_informado'])
+    def test_tema_objetivo(self):
+        casos={'quero perder uns 10kg':'estetica','Cuidar da saúde mental 🙏':'mente','cuidar da saúde, tô sedentário há anos':'saude','secar ab arriga':'estetica','preciso estar pronto pra maratona':'performance','preciso estar pronta pro casamento':'evento pessoal','treinar junto com meu namorado até a maratona':'social','😂':'sem resposta útil',' OK ':'sem resposta útil','':'sem resposta útil','aprender xadrez':'outro'}
+        for texto,tema in casos.items(): self.assertEqual(tema_objetivo(texto),tema,texto)
     def test_dias_semana(self):
         s=pd.Series(['3','3x','3 vezes','todos','',None])
         self.assertEqual(dias_semana(s).astype('Float64').fillna(-1).tolist(),[3,3,3,7,-1,-1])

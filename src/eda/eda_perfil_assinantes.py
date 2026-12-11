@@ -2,7 +2,9 @@
 Executar da raiz: python src/eda/eda_perfil_assinantes.py.
 """
 from pathlib import Path
+import re
 import sys
+import unicodedata
 import numpy as np
 import pandas as pd
 ROOT=Path(__file__).resolve().parents[2]
@@ -55,12 +57,37 @@ def coorte():
     a['regiao']=a.uf.map({uf:reg for reg,ufs in regioes.items() for uf in ufs.split()})
     return a
 
-def objetivo(s):
-    """Codificação multitemática, transparente; não publica texto livre."""
-    import unicodedata
-    s=unicodedata.normalize('NFKD',str(s).lower()).encode('ascii','ignore').decode().strip()
-    regras={'peso':['emagrec','perder peso','perda de peso','secar','gordura'],'condicionamento':['condicionamento','resistencia','folego','performance','desempenho'],'forca_massa':['muscul','hipertrof','massa','forca'],'saude_bem_estar':['saude','bem estar','bem-estar','qualidade de vida','estresse'],'habito':['habito','rotina','constancia','sedentar','disciplina'],'modalidade':['corrid','caminh','pedal','ciclismo','yoga','pilates']}
-    return [k for k,v in regras.items() if any(t in s for t in v)] or (['outro_nao_classificado'] if s else ['nao_informado'])
+# Tema do objetivo declarado. As categorias são as da Aula 5 de Tecnologia. As respostas repetem
+# cerca de 40 frases, com erros de digitação e, às vezes, um prazo ou evento no fim.
+SEM_RESPOSTA={'','nada','😂','.','x','sla','asdf','kkkk','nao sei','não sei','ok','-'}
+FRASES={
+    'saude':['cuidar da saude to sedentario','baixar o colesterol','parar de sentir dor','ter mais disposicao','medico mandou eu me mexer','controlar a pressao','stay healthy','feel better'],
+    'estetica':['perder peso','secar a barriga','definir o corpo','ficar em forma','emagrecer','quero perder uns','lose weight','get fit'],
+    'performance':['correr mais rapido','subir de nivel no pedal','evoluir na corrida','baixar meu tempo','melhorar meu pace','treinar com planilha','run a half marathon'],
+    'social':['achar uma galera','treinar com o pessoal','fazer parte de um grupo','treinar junto com meu','me chamou pra gente treinar','ter companhia'],
+    'mente':['ter um momento so meu','sair um pouco do celular','dormir melhor','desligar a cabeca','aliviar a ansiedade','cuidar da saude mental'],
+}
+PROVAS=['maratona','prova de 10k','um 5k','granfondo','desafio de 100km','pedal de 60km']
+EVENTOS=['estar pronto','estar pronta']
+def simplificar(s):
+    s=unicodedata.normalize('NFKD',str(s).lower()).encode('ascii','ignore').decode()
+    return re.sub(r'[^a-z0-9]','',s)
+def grafias(frase):
+    """A frase sem espaços e com cada par de letras vizinhas trocado, que é o erro de digitação comum na base."""
+    f=simplificar(frase)
+    return {f}|{f[:i]+f[i+1]+f[i]+f[i+2:] for i in range(len(f)-1)}
+GRAFIAS={tema:set().union(*map(grafias,frases)) for tema,frases in FRASES.items()}
+GRAFIAS_PROVA=set().union(*map(grafias,PROVAS))
+GRAFIAS_EVENTO=set().union(*map(grafias,EVENTOS))
+def tema_objetivo(s):
+    """Um tema por resposta. O objetivo vale mais que a prova ou o evento citado junto."""
+    if pd.isna(s) or str(s).strip().lower() in SEM_RESPOSTA: return 'sem resposta útil'
+    t=simplificar(s)
+    for tema,gs in GRAFIAS.items():
+        if any(g in t for g in gs): return tema
+    if any(g in t for g in GRAFIAS_PROVA): return 'performance'
+    if any(g in t for g in GRAFIAS_EVENTO): return 'evento pessoal'
+    return 'outro'
 def dias_semana(s):
     """Primeiro dígito da resposta; 'todos' vira 7; vazio e o resto ficam ausentes."""
     s=s.astype('string').str.strip().str.lower().replace('todos','7')
@@ -73,17 +100,16 @@ def onboarding(a):
     a=juntar(a,o)
     a['nivel']=a.nivel.astype('string').str.strip().str.lower().replace('',pd.NA)
     a['dias_pretendidos']=dias_semana(a.dias_por_semana)
-    a['objetivos']=a.objetivo_texto.fillna('').map(objetivo)
+    temas={x:tema_objetivo(x) for x in a.objetivo_texto.fillna('').unique()}
+    a['tema_objetivo']=a.objetivo_texto.fillna('').map(temas)
     return a.drop(columns=['objetivo_texto','dias_por_semana'])
 def perfil(a):
-    cols=['faixa_idade','sexo','uf','regiao','plano_historico','canal_historico','canal_aquisicao','faixa_tempo','sistema','relogio_conectado','nivel','dias_pretendidos']
+    cols=['faixa_idade','sexo','uf','regiao','plano_historico','canal_historico','canal_aquisicao','faixa_tempo','sistema','relogio_conectado','nivel','dias_pretendidos','tema_objetivo']
     linhas=[]
     for c in cols:
         s=a[c].astype('string').fillna('não informado')
         for k,n in s.value_counts().items():
             linhas.append((c,k,int(n),len(a),100*n/len(a)))
-    for k,n in a.objetivos.explode().value_counts().items():
-        linhas.append(('objetivo_multirresposta',k,int(n),len(a),100*n/len(a)))
     return pd.DataFrame(linhas,columns=['dimensao','categoria','n','denominador','pct'])
 
 def uso(a):
@@ -210,7 +236,7 @@ def executar():
     # Exposição: distinguir assinantes novos de quem esteve elegível nos dois meses.
     exp=a.groupby(['mes_completo_jul','mes_completo_ago']).agg(n=('user_id','size'),n_tendencia=('tendencia_comparavel','count'),mediana_tendencia=('tendencia_comparavel','median'))
     exp.to_csv(OUT/'exposicao.csv')
-    for c in ['faixa_idade','regiao','plano_historico','canal_aquisicao','objetivo_multirresposta','relogio_conectado']:
+    for c in ['faixa_idade','regiao','plano_historico','canal_aquisicao','tema_objetivo','relogio_conectado']:
         v=prof[prof.dimensao.eq(c)].sort_values('pct')
         fig,ax=plt.subplots(figsize=(9,max(3,len(v)*.38)))
         ax.barh(v.categoria,v.pct);ax.set_xlabel('% de todos os assinantes');ax.set_title(c.replace('_',' ').capitalize())
@@ -223,10 +249,10 @@ def executar():
     print(desc.to_string());print(pares.to_string(index=False))
     # Leitura baseada em resultados calculados, sem afirmações antecipadas.
     linhas=['# Resultados da EDA de assinantes','',f'Base: {len(a)} assinantes.','']
-    for c in ['faixa_idade','regiao','plano_historico','canal_aquisicao','objetivo_multirresposta','relogio_conectado']:
+    for c in ['faixa_idade','regiao','plano_historico','canal_aquisicao','tema_objetivo','relogio_conectado']:
         v=prof[prof.dimensao.eq(c)].sort_values('pct',ascending=False)
         if len(v):
-            z=v.iloc[0];linhas += [f'![{c}]({c}.png)',f'Categoria mais frequente: {z.categoria} ({z.pct:.1f}% da coorte). Inclui ausências; objetivos podem ter múltiplas respostas.','']
+            z=v.iloc[0];linhas += [f'![{c}]({c}.png)',f'Categoria mais frequente: {z.categoria} ({z.pct:.1f}% da coorte). Inclui ausências.','']
     for c in ['treinos_validos','minutos_validos','tempo_assinatura_dias','fracao_ar_livre_validos','tendencia_comparavel']:
         z=desc.loc[c];linhas += [f'![{c}]({c}.png)',f'Mediana {z["50%"]:.2f}; p95 {z["95%"]:.2f}; ausentes {int(z.ausentes)}. Interpretar apenas a população observada.','']
     linhas += ['![Correlação](correlacao.png)',f'{len(pares)} pares com |Spearman| >= 0,85; consultar redundancias.csv e n de pares antes de selecionar variáveis.','']
