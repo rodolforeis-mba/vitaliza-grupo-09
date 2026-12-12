@@ -1,0 +1,7 @@
+plano,grupo,diferenca_pp,ic95_inf_pp,ic95_sup_pp,saidas_evitadas_por_1000,custo_por_contato_teto,custo_por_saida_evitada,uplift_minimo_pp
+anual,desafio,0.36,-1.17,1.88,-3.55,0.01,,0.01
+anual,cupom,0.57,-0.96,2.11,-5.74,25.01,,28.05
+anual,conteudo,-0.56,-2.04,0.91,5.65,0.01,1.77,0.01
+mensal,desafio,-3.46,-5.89,-1.02,34.57,0.01,0.29,0.01
+mensal,cupom,-5.64,-7.99,-3.29,56.4,35.92,636.91,40.29
+mensal,conteudo,-1.05,-3.58,1.48,10.5,0.01,0.95,0.01
