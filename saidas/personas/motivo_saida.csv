@@ -1,0 +1,11 @@
+grupo,motivo,saidas,pct
+Frequentes ao ar livre,decisão do assinante,108,90.75630252100841
+Frequentes ao ar livre,falha de pagamento,11,9.243697478991596
+Treino em ambiente fechado,decisão do assinante,179,95.2127659574468
+Treino em ambiente fechado,falha de pagamento,9,4.787234042553192
+Esporádicos ao ar livre,decisão do assinante,192,97.95918367346938
+Esporádicos ao ar livre,falha de pagamento,4,2.0408163265306123
+Novos,decisão do assinante,72,79.12087912087912
+Novos,falha de pagamento,19,20.87912087912088
+Sem treino,decisão do assinante,119,99.16666666666667
+Sem treino,falha de pagamento,1,0.8333333333333334
