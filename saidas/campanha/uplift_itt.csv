@@ -1,0 +1,91 @@
+desfecho,corte,segmento,grupo,n_grupo,n_controle,eventos_grupo,eventos_controle,taxa_grupo_pct,taxa_controle_pct,diferenca_pp,ic95_inf_pp,ic95_sup_pp,p_valor,p_holm_3_grupos,leitura
+saiu,geral,todos,desafio,3515,3579,306,352,8.7055,9.8351,-1.1296,-2.4788,0.2196,0.101,0.2021,confirmatória
+saiu,geral,todos,cupom,3472,3579,275,352,7.9205,9.8351,-1.9146,-3.2408,-0.5884,0.0047,0.0142,confirmatória
+saiu,geral,todos,conteudo,3554,3579,325,352,9.1446,9.8351,-0.6905,-2.0506,0.6696,0.3198,0.3198,confirmatória
+saiu,plano,anual,desafio,2059,2139,144,142,6.9937,6.6386,0.3551,-1.1703,1.8804,0.6481,1.0,exploratória
+saiu,plano,anual,cupom,2052,2139,148,142,7.2125,6.6386,0.5739,-0.9643,2.112,0.4643,1.0,exploratória
+saiu,plano,anual,conteudo,2091,2139,127,142,6.0736,6.6386,-0.565,-2.0351,0.9051,0.4516,1.0,exploratória
+saiu,plano,mensal,desafio,1456,1440,162,210,11.1264,14.5833,-3.457,-5.8926,-1.0214,0.0054,0.0109,exploratória
+saiu,plano,mensal,cupom,1420,1440,127,210,8.9437,14.5833,-5.6397,-7.9905,-3.2889,0.0,0.0,exploratória
+saiu,plano,mensal,conteudo,1463,1440,198,210,13.5338,14.5833,-1.0495,-3.5785,1.4795,0.4159,0.4159,exploratória
+saiu,canal,loja,desafio,2472,2516,203,226,8.212,8.9825,-0.7705,-2.3261,0.785,0.3318,0.6636,exploratória
+saiu,canal,loja,cupom,2449,2516,187,226,7.6358,8.9825,-1.3467,-2.8812,0.1877,0.0858,0.2574,exploratória
+saiu,canal,loja,conteudo,2455,2516,222,226,9.0428,8.9825,0.0603,-1.532,1.6525,0.9409,0.9409,exploratória
+saiu,canal,site,desafio,1043,1063,103,126,9.8754,11.8532,-1.9779,-4.6338,0.6781,0.1449,0.1449,exploratória
+saiu,canal,site,cupom,1023,1063,88,126,8.6022,11.8532,-3.2511,-5.845,-0.6572,0.0144,0.0433,exploratória
+saiu,canal,site,conteudo,1099,1063,103,126,9.3722,11.8532,-2.4811,-5.0782,0.116,0.0609,0.1218,exploratória
+saiu,plano_canal,anual · loja,desafio,1446,1512,99,95,6.8465,6.2831,0.5634,-1.2228,2.3496,0.5361,1.0,exploratória
+saiu,plano_canal,anual · loja,cupom,1459,1512,102,95,6.9911,6.2831,0.708,-1.0831,2.4992,0.4381,1.0,exploratória
+saiu,plano_canal,anual · loja,conteudo,1458,1512,95,95,6.5158,6.2831,0.2327,-1.5283,1.9937,0.7956,1.0,exploratória
+saiu,plano_canal,anual · site,desafio,613,627,45,47,7.3409,7.496,-0.1551,-3.0725,2.7623,0.917,1.0,exploratória
+saiu,plano_canal,anual · site,cupom,593,627,46,47,7.7572,7.496,0.2612,-2.7194,3.2418,0.8636,1.0,exploratória
+saiu,plano_canal,anual · site,conteudo,633,627,32,47,5.0553,7.496,-2.4407,-5.1168,0.2354,0.074,0.2219,exploratória
+saiu,plano_canal,mensal · loja,desafio,1026,1004,104,131,10.1365,13.0478,-2.9114,-5.6955,-0.1272,0.0404,0.0808,exploratória
+saiu,plano_canal,mensal · loja,cupom,990,1004,85,131,8.5859,13.0478,-4.462,-7.1798,-1.7441,0.0013,0.004,exploratória
+saiu,plano_canal,mensal · loja,conteudo,997,1004,127,131,12.7382,13.0478,-0.3096,-3.2463,2.6271,0.8363,0.8363,exploratória
+saiu,plano_canal,mensal · site,desafio,430,436,58,79,13.4884,18.1193,-4.6309,-9.4783,0.2165,0.0619,0.1238,exploratória
+saiu,plano_canal,mensal · site,cupom,430,436,42,79,9.7674,18.1193,-8.3518,-12.9285,-3.7751,0.0004,0.0012,exploratória
+saiu,plano_canal,mensal · site,conteudo,466,436,71,79,15.2361,18.1193,-2.8832,-7.7534,1.987,0.2452,0.2452,exploratória
+saiu,tempo_casa,menos de 90 dias,desafio,607,617,49,68,8.0725,11.0211,-2.9486,-6.2353,0.3381,0.0794,0.1588,exploratória
+saiu,tempo_casa,menos de 90 dias,cupom,608,617,44,68,7.2368,11.0211,-3.7842,-7.001,-0.5675,0.0216,0.0647,exploratória
+saiu,tempo_casa,menos de 90 dias,conteudo,632,617,64,68,10.1266,11.0211,-0.8945,-4.3059,2.5169,0.6072,0.6072,exploratória
+saiu,tempo_casa,90 a 364 dias,desafio,1646,1601,167,194,10.1458,12.1174,-1.9716,-4.1356,0.1924,0.074,0.1804,exploratória
+saiu,tempo_casa,90 a 364 dias,cupom,1510,1601,151,194,10.0,12.1174,-2.1174,-4.3186,0.0837,0.0601,0.1804,exploratória
+saiu,tempo_casa,90 a 364 dias,conteudo,1605,1601,192,194,11.9626,12.1174,-0.1548,-2.4078,2.0982,0.8929,0.8929,exploratória
+saiu,tempo_casa,1 ano ou mais,desafio,1262,1361,90,90,7.1315,6.6128,0.5188,-1.4201,2.4576,0.5995,0.8976,exploratória
+saiu,tempo_casa,1 ano ou mais,cupom,1354,1361,80,90,5.9084,6.6128,-0.7044,-2.5266,1.1178,0.4488,0.8976,exploratória
+saiu,tempo_casa,1 ano ou mais,conteudo,1317,1361,69,90,5.2392,6.6128,-1.3736,-3.16,0.4128,0.1326,0.3979,exploratória
+saiu,renovacao_no_envio,False,desafio,2923,2984,118,182,4.0369,6.0992,-2.0622,-3.1787,-0.9458,0.0003,0.0006,exploratória
+saiu,renovacao_no_envio,False,cupom,2898,2984,98,182,3.3816,6.0992,-2.7176,-3.7994,-1.6357,0.0,0.0,exploratória
+saiu,renovacao_no_envio,False,conteudo,2956,2984,136,182,4.6008,6.0992,-1.4984,-2.6419,-0.3548,0.0103,0.0103,exploratória
+saiu,renovacao_no_envio,True,desafio,592,595,188,170,31.7568,28.5714,3.1853,-2.0338,8.4045,0.2319,0.6956,exploratória
+saiu,renovacao_no_envio,True,cupom,574,595,177,170,30.8362,28.5714,2.2648,-2.9745,7.5041,0.3968,0.6956,exploratória
+saiu,renovacao_no_envio,True,conteudo,598,595,189,170,31.6054,28.5714,3.0339,-2.1683,8.2361,0.2533,0.6956,exploratória
+saiu,sensibilidade,sem quem expirou em 10/08,desafio,3507,3569,298,342,8.4973,9.5825,-1.0852,-2.421,0.2506,0.1115,0.2231,confirmatória
+saiu,sensibilidade,sem quem expirou em 10/08,cupom,3465,3569,268,342,7.7345,9.5825,-1.848,-3.161,-0.5351,0.0059,0.0177,confirmatória
+saiu,sensibilidade,sem quem expirou em 10/08,conteudo,3546,3569,317,342,8.9397,9.5825,-0.6429,-1.9899,0.7042,0.3497,0.3497,confirmatória
+desligou,geral,todos,desafio,3515,3579,236,326,6.7141,9.1087,-2.3946,-3.6489,-1.1403,0.0002,0.0006,confirmatória
+desligou,geral,todos,cupom,3472,3579,283,326,8.1509,9.1087,-0.9578,-2.2681,0.3526,0.1523,0.3047,confirmatória
+desligou,geral,todos,conteudo,3554,3579,313,326,8.807,9.1087,-0.3017,-1.6271,1.0237,0.6555,0.6555,confirmatória
+desligou,plano,anual,desafio,2059,2139,130,135,6.3137,6.3114,0.0024,-1.4692,1.474,0.9975,0.9975,exploratória
+desligou,plano,anual,cupom,2052,2139,201,135,9.7953,6.3114,3.484,1.8359,5.132,0.0,0.0001,exploratória
+desligou,plano,anual,conteudo,2091,2139,179,135,8.5605,6.3114,2.2491,0.668,3.8303,0.0053,0.0105,exploratória
+desligou,plano,mensal,desafio,1456,1440,106,191,7.2802,13.2639,-5.9837,-8.186,-3.7814,0.0,0.0,exploratória
+desligou,plano,mensal,cupom,1420,1440,82,191,5.7746,13.2639,-7.4892,-9.6202,-5.3582,0.0,0.0,exploratória
+desligou,plano,mensal,conteudo,1463,1440,134,191,9.1593,13.2639,-4.1046,-6.3968,-1.8125,0.0005,0.0005,exploratória
+desligou,canal,loja,desafio,2472,2516,173,220,6.9984,8.744,-1.7457,-3.2389,-0.2524,0.0221,0.0664,exploratória
+desligou,canal,loja,cupom,2449,2516,196,220,8.0033,8.744,-0.7408,-2.2813,0.7998,0.3463,0.6925,exploratória
+desligou,canal,loja,conteudo,2455,2516,218,220,8.8798,8.744,0.1358,-1.4404,1.712,0.8659,0.8659,exploratória
+desligou,canal,site,desafio,1043,1063,63,106,6.0403,9.9718,-3.9315,-6.2412,-1.6218,0.0009,0.0027,exploratória
+desligou,canal,site,cupom,1023,1063,87,106,8.5044,9.9718,-1.4674,-3.9506,1.0158,0.2476,0.4952,exploratória
+desligou,canal,site,conteudo,1099,1063,95,106,8.6442,9.9718,-1.3276,-3.778,1.1229,0.2879,0.4952,exploratória
+desligou,plano_canal,anual · loja,desafio,1446,1512,97,92,6.7082,6.0847,0.6235,-1.1413,2.3883,0.4882,0.4882,exploratória
+desligou,plano_canal,anual · loja,cupom,1459,1512,140,92,9.5956,6.0847,3.511,1.5781,5.4438,0.0004,0.0011,exploratória
+desligou,plano_canal,anual · loja,conteudo,1458,1512,123,92,8.4362,6.0847,2.3516,0.4842,4.219,0.0134,0.0268,exploratória
+desligou,plano_canal,anual · site,desafio,613,627,33,43,5.3834,6.8581,-1.4747,-4.1404,1.191,0.2791,0.3792,exploratória
+desligou,plano_canal,anual · site,cupom,593,627,61,43,10.2867,6.8581,3.4286,0.2834,6.5738,0.0321,0.0962,exploratória
+desligou,plano_canal,anual · site,conteudo,633,627,56,43,8.8468,6.8581,1.9887,-0.9791,4.9565,0.1896,0.3792,exploratória
+desligou,plano_canal,mensal · loja,desafio,1026,1004,76,128,7.4074,12.749,-5.3416,-7.9539,-2.7293,0.0001,0.0001,exploratória
+desligou,plano_canal,mensal · loja,cupom,990,1004,56,128,5.6566,12.749,-7.0924,-9.6078,-4.5771,0.0,0.0,exploratória
+desligou,plano_canal,mensal · loja,conteudo,997,1004,95,128,9.5286,12.749,-3.2204,-5.9732,-0.4676,0.0221,0.0221,exploratória
+desligou,plano_canal,mensal · site,desafio,430,436,30,63,6.9767,14.4495,-7.4728,-11.5581,-3.3875,0.0004,0.0008,exploratória
+desligou,plano_canal,mensal · site,cupom,430,436,26,63,6.0465,14.4495,-8.403,-12.3989,-4.4071,0.0,0.0001,exploratória
+desligou,plano_canal,mensal · site,conteudo,466,436,39,63,8.3691,14.4495,-6.0804,-10.2294,-1.9315,0.004,0.004,exploratória
+desligou,tempo_casa,menos de 90 dias,desafio,607,617,40,82,6.5898,13.2901,-6.7003,-10.0276,-3.3731,0.0001,0.0003,exploratória
+desligou,tempo_casa,menos de 90 dias,cupom,608,617,63,82,10.3618,13.2901,-2.9283,-6.5399,0.6833,0.1127,0.2254,exploratória
+desligou,tempo_casa,menos de 90 dias,conteudo,632,617,73,82,11.5506,13.2901,-1.7395,-5.398,1.9191,0.3512,0.3512,exploratória
+desligou,tempo_casa,90 a 364 dias,desafio,1646,1601,116,165,7.0474,10.3061,-3.2587,-5.1944,-1.323,0.001,0.0029,exploratória
+desligou,tempo_casa,90 a 364 dias,cupom,1510,1601,113,165,7.4834,10.3061,-2.8226,-4.8175,-0.8278,0.0058,0.0116,exploratória
+desligou,tempo_casa,90 a 364 dias,conteudo,1605,1601,143,165,8.9097,10.3061,-1.3964,-3.4362,0.6434,0.1797,0.1797,exploratória
+desligou,tempo_casa,1 ano ou mais,desafio,1262,1361,80,79,6.3391,5.8046,0.5346,-1.2959,2.3651,0.5665,0.5665,exploratória
+desligou,tempo_casa,1 ano ou mais,cupom,1354,1361,107,79,7.9025,5.8046,2.098,0.1984,3.9975,0.0305,0.0915,exploratória
+desligou,tempo_casa,1 ano ou mais,conteudo,1317,1361,97,79,7.3652,5.8046,1.5607,-0.3191,3.4404,0.1032,0.2064,exploratória
+desligou,renovacao_no_envio,False,desafio,2923,2984,232,324,7.9371,10.8579,-2.9209,-4.4063,-1.4355,0.0001,0.0004,exploratória
+desligou,renovacao_no_envio,False,cupom,2898,2984,280,324,9.6618,10.8579,-1.1961,-2.7463,0.3541,0.1308,0.2617,exploratória
+desligou,renovacao_no_envio,False,conteudo,2956,2984,312,324,10.5548,10.8579,-0.3031,-1.8757,1.2695,0.7056,0.7056,exploratória
+desligou,renovacao_no_envio,True,desafio,592,595,4,2,0.6757,0.3361,0.3395,-0.4678,1.1469,0.4095,1.0,exploratória
+desligou,renovacao_no_envio,True,cupom,574,595,3,2,0.5226,0.3361,0.1865,-0.5647,0.9377,0.6252,1.0,exploratória
+desligou,renovacao_no_envio,True,conteudo,598,595,1,2,0.1672,0.3361,-0.1689,-0.7377,0.3999,0.5603,1.0,exploratória
+desligou,sensibilidade,sem quem expirou em 10/08,desafio,3507,3569,235,326,6.7009,9.1342,-2.4333,-3.6896,-1.1771,0.0002,0.0005,confirmatória
+desligou,sensibilidade,sem quem expirou em 10/08,cupom,3465,3569,283,326,8.1674,9.1342,-0.9668,-2.2802,0.3465,0.1494,0.2989,confirmatória
+desligou,sensibilidade,sem quem expirou em 10/08,conteudo,3546,3569,313,326,8.8268,9.1342,-0.3074,-1.636,1.0213,0.6503,0.6503,confirmatória

@@ -1,0 +1,14 @@
+etapa,linhas,obs
+campanha_ago26.csv,14120,
+  grupo controle,3579,
+  grupo conteudo,3554,
+  grupo desafio,3515,
+  grupo cupom,3472,
+eventos_assinatura.csv,275565,
+eventos dos sorteados,98760,"(14,120 contas)"
+assinaturas dos sorteados,14120,(uma por conta)
+sorteados × último início/renovação antes do envio,14120,(sem evento antes do envio: 41)
+saídas efetivas de 10/08 a 30/09,1258,(33 no próprio 10/08)
+desligaram a renovação depois do envio e até 30/09,1158,
+saídas pelo retrato (data_fim no intervalo),1258,(diferenças com os eventos: 0)
+cobranças aprovadas do grupo cupom de 10/08 a 30/09,2435,"(com 30% de desconto: 0; valores: ['239.90', '299.90', '39.90'])"
