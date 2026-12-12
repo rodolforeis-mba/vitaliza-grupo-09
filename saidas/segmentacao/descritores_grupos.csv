@@ -1,0 +1,220 @@
+dimensao,grupo,categoria,n,pct
+plano_historico,Frequentes ao ar livre,anual,2128,51.63795195340936
+plano_historico,Frequentes ao ar livre,mensal,1993,48.36204804659064
+plano_historico,Treino em ambiente fechado,anual,2524,53.69070410550947
+plano_historico,Treino em ambiente fechado,mensal,2177,46.30929589449053
+plano_historico,Esporádicos ao ar livre,anual,1966,74.95234464353793
+plano_historico,Esporádicos ao ar livre,mensal,657,25.047655356462066
+plano_historico,Novos,anual,637,36.46250715512307
+plano_historico,Novos,mensal,1110,63.53749284487693
+plano_historico,Sem treino,anual,1114,98.84649511978705
+plano_historico,Sem treino,mensal,13,1.1535048802129548
+tema_objetivo,Frequentes ao ar livre,estetica,458,11.11380732831837
+tema_objetivo,Frequentes ao ar livre,evento pessoal,57,1.383159427323465
+tema_objetivo,Frequentes ao ar livre,mente,289,7.0128609560786215
+tema_objetivo,Frequentes ao ar livre,performance,842,20.431933996602766
+tema_objetivo,Frequentes ao ar livre,saude,800,19.41276389225916
+tema_objetivo,Frequentes ao ar livre,sem resposta útil,1211,29.386071341907304
+tema_objetivo,Frequentes ao ar livre,social,464,11.259403057510314
+tema_objetivo,Treino em ambiente fechado,estetica,563,11.976175281854925
+tema_objetivo,Treino em ambiente fechado,evento pessoal,156,3.318442884492661
+tema_objetivo,Treino em ambiente fechado,mente,821,17.464369283131248
+tema_objetivo,Treino em ambiente fechado,performance,253,5.38183365241438
+tema_objetivo,Treino em ambiente fechado,saude,885,18.825781748564136
+tema_objetivo,Treino em ambiente fechado,sem resposta útil,1436,30.546692193150392
+tema_objetivo,Treino em ambiente fechado,social,587,12.486704956392257
+tema_objetivo,Esporádicos ao ar livre,estetica,306,11.666031261913838
+tema_objetivo,Esporádicos ao ar livre,evento pessoal,61,2.3255813953488373
+tema_objetivo,Esporádicos ao ar livre,mente,174,6.633625619519634
+tema_objetivo,Esporádicos ao ar livre,performance,552,21.044605413648494
+tema_objetivo,Esporádicos ao ar livre,saude,446,17.003431185665267
+tema_objetivo,Esporádicos ao ar livre,sem resposta útil,774,29.508196721311474
+tema_objetivo,Esporádicos ao ar livre,social,310,11.81852840259245
+tema_objetivo,Novos,estetica,301,17.229536348025185
+tema_objetivo,Novos,evento pessoal,68,3.8923869490555236
+tema_objetivo,Novos,mente,137,7.842014882655982
+tema_objetivo,Novos,performance,232,13.279908414424728
+tema_objetivo,Novos,saude,282,16.141957641671436
+tema_objetivo,Novos,sem resposta útil,551,31.53978248425873
+tema_objetivo,Novos,social,176,10.074413279908415
+tema_objetivo,Sem treino,estetica,197,17.48003549245785
+tema_objetivo,Sem treino,evento pessoal,41,3.6379769299023956
+tema_objetivo,Sem treino,mente,67,5.944986690328305
+tema_objetivo,Sem treino,performance,224,19.875776397515526
+tema_objetivo,Sem treino,saude,160,14.19698314108252
+tema_objetivo,Sem treino,sem resposta útil,335,29.724933451641526
+tema_objetivo,Sem treino,social,103,9.139307897071872
+faixa_idade,Frequentes ao ar livre,18-24,22,0.533851007037127
+faixa_idade,Frequentes ao ar livre,25-34,441,10.701286095607863
+faixa_idade,Frequentes ao ar livre,35-44,1209,29.337539432176655
+faixa_idade,Frequentes ao ar livre,45-54,1225,29.72579471002184
+faixa_idade,Frequentes ao ar livre,55-64,666,16.16112594030575
+faixa_idade,Frequentes ao ar livre,65+,309,7.4981800533851
+faixa_idade,Frequentes ao ar livre,não informado,249,6.042222761465664
+faixa_idade,Treino em ambiente fechado,18-24,24,0.5105296745373324
+faixa_idade,Treino em ambiente fechado,25-34,466,9.912784513933206
+faixa_idade,Treino em ambiente fechado,35-44,1373,29.206551797489897
+faixa_idade,Treino em ambiente fechado,45-54,1385,29.461816634758563
+faixa_idade,Treino em ambiente fechado,55-64,768,16.33694958519464
+faixa_idade,Treino em ambiente fechado,65+,415,8.827908955541375
+faixa_idade,Treino em ambiente fechado,não informado,270,5.74345883854499
+faixa_idade,Esporádicos ao ar livre,18-24,6,0.2287457110179184
+faixa_idade,Esporádicos ao ar livre,25-34,278,10.598551277163553
+faixa_idade,Esporádicos ao ar livre,35-44,774,29.508196721311474
+faixa_idade,Esporádicos ao ar livre,45-54,801,30.53755242089211
+faixa_idade,Esporádicos ao ar livre,55-64,411,15.669081204727412
+faixa_idade,Esporádicos ao ar livre,65+,186,7.091117041555471
+faixa_idade,Esporádicos ao ar livre,não informado,167,6.366755623332063
+faixa_idade,Novos,18-24,9,0.5151688609044076
+faixa_idade,Novos,25-34,180,10.303377218088151
+faixa_idade,Novos,35-44,563,32.22667429879794
+faixa_idade,Novos,45-54,507,29.021179164281627
+faixa_idade,Novos,55-64,255,14.596451058958214
+faixa_idade,Novos,65+,136,7.784773898111047
+faixa_idade,Novos,não informado,97,5.552375500858615
+faixa_idade,Sem treino,25-34,123,10.913930789707187
+faixa_idade,Sem treino,35-44,349,30.967169476486248
+faixa_idade,Sem treino,45-54,314,27.861579414374447
+faixa_idade,Sem treino,55-64,186,16.50399290150843
+faixa_idade,Sem treino,65+,90,7.985803016858918
+faixa_idade,Sem treino,não informado,65,5.767524401064774
+sexo,Frequentes ao ar livre,feminino,2089,50.69157971366173
+sexo,Frequentes ao ar livre,masculino,1834,44.503761223004126
+sexo,Frequentes ao ar livre,não informado,198,4.804659063334142
+sexo,Treino em ambiente fechado,feminino,2311,49.15975324399064
+sexo,Treino em ambiente fechado,masculino,2181,46.394384173580086
+sexo,Treino em ambiente fechado,não informado,209,4.44586258242927
+sexo,Esporádicos ao ar livre,feminino,1297,49.44719786504003
+sexo,Esporádicos ao ar livre,masculino,1205,45.93976362943195
+sexo,Esporádicos ao ar livre,não informado,121,4.613038505528022
+sexo,Novos,feminino,868,49.68517458500286
+sexo,Novos,masculino,788,45.105895821408126
+sexo,Novos,não informado,91,5.208929593589009
+sexo,Sem treino,feminino,556,49.33451641526176
+sexo,Sem treino,masculino,510,45.25288376220053
+sexo,Sem treino,não informado,61,5.412599822537711
+regiao,Frequentes ao ar livre,centro-oeste,348,8.444552293132734
+regiao,Frequentes ao ar livre,nordeste,377,9.14826498422713
+regiao,Frequentes ao ar livre,sudeste,2767,67.14389711235137
+regiao,Frequentes ao ar livre,sul,629,15.263285610288765
+regiao,Treino em ambiente fechado,centro-oeste,387,8.232291001914486
+regiao,Treino em ambiente fechado,nordeste,398,8.466283769410763
+regiao,Treino em ambiente fechado,sudeste,3203,68.1344394809615
+regiao,Treino em ambiente fechado,sul,713,15.166985747713252
+regiao,Esporádicos ao ar livre,centro-oeste,217,8.272969881814715
+regiao,Esporádicos ao ar livre,nordeste,233,8.882958444529166
+regiao,Esporádicos ao ar livre,sudeste,1764,67.25123903926801
+regiao,Esporádicos ao ar livre,sul,409,15.592832634388106
+regiao,Novos,centro-oeste,143,8.185460789925587
+regiao,Novos,nordeste,141,8.070978820835718
+regiao,Novos,sudeste,1213,69.43331425300515
+regiao,Novos,sul,250,14.310246136233543
+regiao,Sem treino,centro-oeste,96,8.518189884649512
+regiao,Sem treino,nordeste,104,9.228039041703639
+regiao,Sem treino,sudeste,745,66.10470275066548
+regiao,Sem treino,sul,182,16.149068322981368
+canal_aquisicao,Frequentes ao ar livre,google_ads,453,10.99247755399175
+canal_aquisicao,Frequentes ao ar livre,indicacao,659,15.991264256248483
+canal_aquisicao,Frequentes ao ar livre,influenciador,626,15.190487745692794
+canal_aquisicao,Frequentes ao ar livre,meta_ads,691,16.76777481193885
+canal_aquisicao,Frequentes ao ar livre,organico,1296,31.44867750545984
+canal_aquisicao,Frequentes ao ar livre,parceria_corporativa,396,9.609318126668285
+canal_aquisicao,Treino em ambiente fechado,google_ads,487,10.359497979153371
+canal_aquisicao,Treino em ambiente fechado,indicacao,718,15.273346096575196
+canal_aquisicao,Treino em ambiente fechado,influenciador,695,14.784088491810254
+canal_aquisicao,Treino em ambiente fechado,meta_ads,776,16.50712614337375
+canal_aquisicao,Treino em ambiente fechado,organico,1521,32.35481812380345
+canal_aquisicao,Treino em ambiente fechado,parceria_corporativa,504,10.721123165283982
+canal_aquisicao,Esporádicos ao ar livre,google_ads,294,11.208539839878002
+canal_aquisicao,Esporádicos ao ar livre,indicacao,409,15.592832634388106
+canal_aquisicao,Esporádicos ao ar livre,influenciador,345,13.15287838353031
+canal_aquisicao,Esporádicos ao ar livre,meta_ads,475,18.109035455585207
+canal_aquisicao,Esporádicos ao ar livre,organico,858,32.710636675562334
+canal_aquisicao,Esporádicos ao ar livre,parceria_corporativa,242,9.226077011056043
+canal_aquisicao,Novos,google_ads,145,8.299942759015455
+canal_aquisicao,Novos,indicacao,234,13.394390383514596
+canal_aquisicao,Novos,influenciador,486,27.819118488838008
+canal_aquisicao,Novos,meta_ads,242,13.85231825987407
+canal_aquisicao,Novos,organico,489,27.99084144247281
+canal_aquisicao,Novos,parceria_corporativa,151,8.64338866628506
+canal_aquisicao,Sem treino,google_ads,133,11.801242236024844
+canal_aquisicao,Sem treino,indicacao,157,13.930789707187223
+canal_aquisicao,Sem treino,influenciador,159,14.108251996450754
+canal_aquisicao,Sem treino,meta_ads,201,17.834960070984916
+canal_aquisicao,Sem treino,organico,366,32.475598935226266
+canal_aquisicao,Sem treino,parceria_corporativa,111,9.849157054125998
+relogio_conectado,Frequentes ao ar livre,apple_watch,833,20.21354040281485
+relogio_conectado,Frequentes ao ar livre,garmin,740,17.956806600339725
+relogio_conectado,Frequentes ao ar livre,nenhum,2548,61.829652996845425
+relogio_conectado,Treino em ambiente fechado,apple_watch,834,17.740906190172304
+relogio_conectado,Treino em ambiente fechado,garmin,943,20.05956179536269
+relogio_conectado,Treino em ambiente fechado,nenhum,2924,62.19953201446501
+relogio_conectado,Esporádicos ao ar livre,apple_watch,480,18.299656881433474
+relogio_conectado,Esporádicos ao ar livre,garmin,536,20.434616850934045
+relogio_conectado,Esporádicos ao ar livre,nenhum,1607,61.26572626763248
+relogio_conectado,Novos,apple_watch,349,19.977103606182027
+relogio_conectado,Novos,garmin,335,19.17572982255295
+relogio_conectado,Novos,nenhum,1063,60.84716657126503
+relogio_conectado,Sem treino,apple_watch,174,15.439219165927241
+relogio_conectado,Sem treino,garmin,242,21.47293700088731
+relogio_conectado,Sem treino,nenhum,711,63.087843833185445
+nivel,Frequentes ao ar livre,avancado,773,18.757583110895414
+nivel,Frequentes ao ar livre,iniciante,1361,33.0259645717059
+nivel,Frequentes ao ar livre,intermediario,1703,41.32492113564669
+nivel,Frequentes ao ar livre,não informado,284,6.8915311817520015
+nivel,Treino em ambiente fechado,avancado,796,16.932567538821527
+nivel,Treino em ambiente fechado,iniciante,1816,38.63007870665816
+nivel,Treino em ambiente fechado,intermediario,1746,37.14103382259094
+nivel,Treino em ambiente fechado,não informado,343,7.296319931929377
+nivel,Esporádicos ao ar livre,avancado,347,13.229126953869615
+nivel,Esporádicos ao ar livre,iniciante,961,36.6374380480366
+nivel,Esporádicos ao ar livre,intermediario,1126,42.92794510102936
+nivel,Esporádicos ao ar livre,não informado,189,7.20548989706443
+nivel,Novos,avancado,274,15.684029765311964
+nivel,Novos,iniciante,627,35.89009730967373
+nivel,Novos,intermediario,724,41.442472810532344
+nivel,Novos,não informado,122,6.983400114481969
+nivel,Sem treino,avancado,153,13.57586512866016
+nivel,Sem treino,iniciante,434,38.50931677018634
+nivel,Sem treino,intermediario,473,41.9698314108252
+nivel,Sem treino,não informado,67,5.944986690328305
+dias_pretendidos,Frequentes ao ar livre,1,79,1.917010434360592
+dias_pretendidos,Frequentes ao ar livre,2,454,11.016743508857074
+dias_pretendidos,Frequentes ao ar livre,3,975,23.65930599369085
+dias_pretendidos,Frequentes ao ar livre,4,981,23.804901722882796
+dias_pretendidos,Frequentes ao ar livre,5,637,15.457413249211356
+dias_pretendidos,Frequentes ao ar livre,6,254,6.163552535792284
+dias_pretendidos,Frequentes ao ar livre,7,324,7.86216937636496
+dias_pretendidos,Frequentes ao ar livre,não informado,417,10.118903178840087
+dias_pretendidos,Treino em ambiente fechado,1,260,5.530738140821102
+dias_pretendidos,Treino em ambiente fechado,2,853,18.145075515847694
+dias_pretendidos,Treino em ambiente fechado,3,1207,25.675388215273347
+dias_pretendidos,Treino em ambiente fechado,4,1007,21.420974260795575
+dias_pretendidos,Treino em ambiente fechado,5,523,11.125292490959371
+dias_pretendidos,Treino em ambiente fechado,6,175,3.7226122101680494
+dias_pretendidos,Treino em ambiente fechado,7,209,4.44586258242927
+dias_pretendidos,Treino em ambiente fechado,não informado,467,9.934056583705594
+dias_pretendidos,Esporádicos ao ar livre,1,231,8.80670987418986
+dias_pretendidos,Esporádicos ao ar livre,2,641,24.437666793747617
+dias_pretendidos,Esporádicos ao ar livre,3,713,27.182615325962637
+dias_pretendidos,Esporádicos ao ar livre,4,423,16.12657262676325
+dias_pretendidos,Esporádicos ao ar livre,5,203,7.739229889439573
+dias_pretendidos,Esporádicos ao ar livre,6,68,2.5924513915364087
+dias_pretendidos,Esporádicos ao ar livre,7,84,3.202439954250858
+dias_pretendidos,Esporádicos ao ar livre,não informado,260,9.912314144109798
+dias_pretendidos,Novos,1,133,7.613050944476245
+dias_pretendidos,Novos,2,331,18.94676588437321
+dias_pretendidos,Novos,3,506,28.96393817973669
+dias_pretendidos,Novos,4,327,18.717801946193475
+dias_pretendidos,Novos,5,158,9.0440755580996
+dias_pretendidos,Novos,6,46,2.633085289066972
+dias_pretendidos,Novos,7,60,3.4344590726960504
+dias_pretendidos,Novos,não informado,186,10.646823125357756
+dias_pretendidos,Sem treino,1,92,8.16326530612245
+dias_pretendidos,Sem treino,2,228,20.23070097604259
+dias_pretendidos,Sem treino,3,298,26.441881100266194
+dias_pretendidos,Sem treino,4,225,19.964507542147295
+dias_pretendidos,Sem treino,5,95,8.429458740017747
+dias_pretendidos,Sem treino,6,35,3.1055900621118013
+dias_pretendidos,Sem treino,7,25,2.218278615794144
+dias_pretendidos,Sem treino,não informado,129,11.446317657497781
