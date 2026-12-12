@@ -29,7 +29,7 @@ Este relatório refaz a segmentação da etapa 1 depois da análise exploratóri
 | 7 | 0,313 | 0,48 | 6,7% |
 | 8 | 0,314 | 0,92 | 6,7% |
 
-**Escolhemos K = 4.** Ele tem a maior silhueta. O resultado se repete quando o K-Means é treinado em 80% da base (estabilidade mínima de 0,98 em 10 sorteios). O menor grupo tem 13% de quem treinou, e cada grupo leva a uma ação diferente. A inércia cai sem um "cotovelo" claro, então ela não decidiu o K.
+**Escolhemos K = 4.** A silhueta quase não muda entre os K (de 0,31 a 0,34, sinal de uma estrutura fraca), então ela não diferencia bem as opções, e a inércia cai sem um "cotovelo" claro. O que decidiu foi a estabilidade e a utilidade: o resultado se repete quando o K-Means é treinado em 80% da base (estabilidade mínima de 0,98 em 10 sorteios), o menor grupo tem 13% de quem treinou e cada grupo leva a uma ação diferente. Com K = 3, a maior parte dos Esporádicos ao ar livre se junta aos Novos, públicos que pedem ações opostas (renovação e onboarding).
 
 ## Os cinco grupos
 
@@ -83,7 +83,7 @@ São associações, não causas. O modelo de saída (próxima etapa) vai medir o
 O que mudou em relação à etapa 1:
 - **Moderados guiados** viraram Treino em ambiente fechado (95%).
 - **Novos em aceleração** viraram Novos (92%).
-- **Pouco ativos** se dividiram: 54% não treinaram, 25% são Esporádicos ao ar livre e 18% treinam em ambiente fechado. Na etapa 1, o painel do BI não contava os treinos do relógio, e parte dessas pessoas treinava.
+- **Pouco ativos** se dividiram: 54% não treinaram, 25% são Esporádicos ao ar livre e 18% treinam em ambiente fechado. Na etapa 1, o painel do BI não contava os treinos do relógio, e parte dessas pessoas treinava: entre os antigos Pouco ativos que agora aparecem treinando, 72% têm relógio cadastrado, contra 38% na base toda.
 - **Frequentes** se dividiram entre quem treina fora e quem treina em ambiente fechado.
 
 ## Limites
