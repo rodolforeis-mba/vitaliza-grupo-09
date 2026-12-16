@@ -1,4 +1,6 @@
-# Vitaliza | Etapa 2 concluída: segmentação por K-Means
+# HISTÓRICO — modelo substituído | Vitaliza Etapa 2: K-Means original com sete variáveis
+
+> Este documento registra a primeira versão, avaliada pelo professor e substituída. Não é a metodologia vigente. Consulte [Segmentacao_KMeans_3_3.md](Segmentacao_KMeans_3_3.md).
 
 **Data-base:** 01/09/2026 (atributos até 31/08/2026). **Coorte:** 14.319 assinaturas pagantes, 14.319 contas distintas. **Situação:** modelagem e segmentação executadas, sem gerar o HTML final. **Fontes:** base processada da Etapa 1; aula 3 Inteli, especialmente avaliação por inércia, silhueta, estabilidade e leitura de negócio (páginas 80–92). Nenhum dado bruto ou arquivo GitHub foi alterado.
 
