@@ -29,7 +29,7 @@ Este relatório refaz a segmentação da etapa 1 depois da análise exploratóri
 | 7 | 0,313 | 0,48 | 6,7% |
 | 8 | 0,314 | 0,92 | 6,7% |
 
-**Escolhemos K = 4.** A silhueta quase não muda entre os K (de 0,31 a 0,34, sinal de uma estrutura fraca), então ela não diferencia bem as opções, e a inércia cai sem um "cotovelo" claro. O que decidiu foi a estabilidade e a utilidade: o resultado se repete quando o K-Means é treinado em 80% da base (estabilidade mínima de 0,98 em 10 sorteios), o menor grupo tem 13% de quem treinou e cada grupo leva a uma ação diferente. Com K = 3, a maior parte dos Esporádicos ao ar livre se junta aos Novos, públicos que pedem ações opostas (renovação e onboarding).
+**Escolhemos K = 4.** A silhueta de 0,337 é modesta e quase não muda entre os K (de 0,31 a 0,34). Isso indica separação limitada: os grupos são perfis operacionais úteis dentro de um comportamento que também é contínuo, não tipos naturais com fronteiras rígidas. A silhueta, portanto, não diferencia bem as opções, e a inércia cai sem um "cotovelo" claro. O que decidiu foi a estabilidade e a utilidade: o resultado se repete quando o K-Means é treinado em 80% da base (estabilidade mínima de 0,98 em 10 sorteios), o menor grupo tem 13% de quem treinou e cada grupo leva a uma ação diferente. Com K = 3, a maior parte dos Esporádicos ao ar livre se junta aos Novos, públicos que pedem ações opostas (renovação e onboarding).
 
 ## Os cinco grupos
 
@@ -88,6 +88,7 @@ O que mudou em relação à etapa 1:
 
 ## Limites
 
+- A silhueta de 0,337 sugere separação fraca a moderada; diferenças perto das fronteiras não devem ser tratadas como categorias absolutas.
 - Os grupos descrevem julho e agosto; uma pessoa pode mudar de grupo nos meses seguintes.
 - Cadastro e relógio são um retrato de 01/10.
 - A renovação desligada vem dos eventos da assinatura; vale o último evento antes de 01/09.
