@@ -86,6 +86,8 @@ def classificar_ativos_3009(assinaturas, usuarios, eventos, grupos):
 
     elegiveis = candidatos - teste_ids
     base = a[a["user_id"].isin(elegiveis)].copy()
+    if base["inicio_dt"].ge(CORTE).any():
+        raise ValueError("Há conta ativa pelos eventos com início posterior ao corte; revisar o histórico.")
     if base["user_id"].duplicated().any():
         raise ValueError("A população elegível contém user_id duplicado.")
 
