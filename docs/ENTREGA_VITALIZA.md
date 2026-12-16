@@ -17,7 +17,8 @@ O relatório é autônomo e pode ser aberto localmente no navegador após baixar
 
 ## Complementos de 11/11/2026
 
-- **Mini deck de 15/11:** [`saidas/apresentacao/Vitaliza_Grupo8_mini_deck_EDA.pptx`](saidas/apresentacao/Vitaliza_Grupo8_mini_deck_EDA.pptx) é um artefato histórico baseado no modelo antigo K=5 e centrado em churn. Não deve ser usado como documento executivo final desta correção. O resumo atualizado está em [`docs/Resumo_Executivo_Assinantes.md`](Resumo_Executivo_Assinantes.md).
+- **Mini deck de 15/11:** [`saidas/apresentacao/Vitaliza_Grupo8_mini_deck_EDA.pptx`](saidas/apresentacao/Vitaliza_Grupo8_mini_deck_EDA.pptx) é um artefato histórico baseado no modelo antigo K=5 e centrado em churn. Não deve ser usado como documento executivo final desta correção.
+- **Novo gerador executivo:** `src/apresentacao/mini_deck_perfil_assinantes.py` cria uma apresentação curta a partir dos agregados atuais, começando pelo perfil dos assinantes. Execute `python src/apresentacao/mini_deck_perfil_assinantes.py`. O resumo atualizado está em [`docs/Resumo_Executivo_Assinantes.md`](Resumo_Executivo_Assinantes.md).
 - **Distribuições e correlação com o churn:** `saidas/eda/` (7 gráficos e `eda_correlacao.md` com a pergunta que cada gráfico responde), gerados por `src/eda/eda_correlacao.py`.
 - **Reprodução da segmentação revisada:** `src/segmentacao/kmeans_3_3.py` usa três medidas (treinos válidos, parcela ao ar livre e tempo de assinatura), quatro clusters e o grupo separado Sem treino. A revisão formal está no PR #4.
 - **Decisões técnicas:** registradas no `decisoes.md` (11/11/2026).
@@ -28,7 +29,7 @@ O relatório é autônomo e pode ser aberto localmente no navegador após baixar
 - **Receita líquida de setembro:** R$ 436.442,35, com as taxas da seção 03 do enunciado.
 - **Reprodução:** K-Means e aniversariantes rodados de novo; o resultado é idêntico ao publicado.
 
-Ordem para reproduzir: `python src/validacao/recalculo_valores.py`, `python src/etapa2/kmeans_reproducao.py`, depois `python src/eda/eda_correlacao.py` e `python src/apresentacao/mini_deck.py`.
+Ordem para reproduzir a versão atual: `python -m unittest discover -s tests`, `python src/eda/eda_perfil_assinantes.py`, `python src/segmentacao/kmeans_3_3.py`, `python src/personas/personas_3_4.py`, `python src/segmentacao/classificar_ativos_3009.py` e `python src/apresentacao/mini_deck_perfil_assinantes.py`. A etapa de classificação 30/09 deve ser executada depois de gerar os grupos do modelo.
 
 ## Metodologia
 
