@@ -14,11 +14,22 @@ O app abre sem chave e sem os dados brutos. A chave (`ANTHROPIC_API_KEY`, no arq
 
 ## O que acontece na tela
 
-1. **Escolha:** filtros de decisão e risco, e a lista de assinantes da amostra.
-2. **Risco:** o modelo roda na hora. Ao lado do score aparece a saída real de pessoas parecidas no teste.
-3. **Decisão:** a regra de `src/modelo/regra_contato.json` diz se há contato, por qual canal, com qual oferta e por quê.
-4. **Simulação:** mudar treinos, uso do app, renovação ou cobrança refaz o score e a decisão. A simulação mostra associação, não causa.
-5. **Mensagem:** duas variantes, conferidas pelo código e editáveis. O app não envia nada.
+**Aba Assinantes**
+
+1. **Lista:** pessoas da amostra, do maior para o menor risco, com filtros de decisão e risco.
+2. **Decisão:** o que fazer, com qual oferta e por quê. Vem da regra em `src/modelo/regra_contato.json`.
+3. **Risco e motivos:** o modelo roda na hora. Junto do score aparece quantas pessoas parecidas saíram no teste.
+4. **Simulação:** mudar treinos, uso do app, renovação ou cobrança refaz o risco e a decisão. Mostra associação, não causa.
+5. **Mensagem:** aparece como o cliente veria. O texto pode ser editado, e a conferência acompanha a digitação. O app não envia nada.
+
+**Aba Plano do mês:** contatos, custo e saídas esperadas na base inteira.
+
+## Desenho da tela
+
+- A decisão vem primeiro; simulador, edição e dados enviados à IA ficam recolhidos até serem necessários.
+- Uma cor de destaque. O nível de risco sempre tem ícone e texto, além da cor.
+- Contraste dos textos acima de 4,5:1 nos temas claro e escuro. No celular, a lista fica acima do detalhe.
+- Para trocar as cores, basta mudar as variáveis no início de `src/app/estilo.css`.
 
 ## Mensagem com IA
 
@@ -42,6 +53,7 @@ São 135 assinantes, sem ID nem datas e com valores arredondados. Cada um perten
 | Arquivo | Função |
 |---|---|
 | `src/app/app.py` | Tela |
+| `src/app/estilo.css` | Cores e espaços |
 | `src/app/nucleo.py` | Score, regra e simulação |
 | `src/app/mensagem.py` | Prompt, chamada à IA e conferência |
 | `src/app/briefing.json` | Conteúdo do briefing, editável por Negócios |

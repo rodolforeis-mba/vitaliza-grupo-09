@@ -2,17 +2,19 @@
 # [tool.marimo.display]
 # theme = "system"
 # ///
-"""T6 · App de retenção da Vitaliza. Executar da raiz: python -m marimo run src/app/app.py"""
+"""T6 · App de retenção da Vitaliza. Executar da raiz: python -m marimo run src/app/app.py
+
+Cada bloco da tela é montado numa célula própria; as duas últimas só os colocam no lugar. Cores em estilo.css.
+"""
 import marimo
 
 __generated_with = "0.26.1"
-app = marimo.App(width="medium", app_title="Vitaliza · Retenção de assinantes")
+app = marimo.App(width="medium", app_title="Vitaliza · Retenção", css_file="estilo.css")
 
 
 @app.cell(hide_code=True)
 def _():
     import html
-    import json
     import sys
     from pathlib import Path
 
@@ -23,217 +25,263 @@ def _():
     import mensagem as M
     import nucleo as N
 
-    return M, N, html, json, mo, pd
+    return M, N, html, mo, pd
 
 
 @app.cell(hide_code=True)
-def _(mo):
-    mo.Html("""<style>
-    .vt{--ink:#191919;--ink2:#666;--linha:#e3e3e3;--barra:#2a78d6;--trilho:#dbe8f8}
-    .dark .vt{--ink:#efefef;--ink2:#9c9c9c;--linha:#3a3a3a;--barra:#5a9bea;--trilho:#26384d}
-    .vt{color:var(--ink);line-height:1.5}
-    .vt .cartoes{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
-    .vt .cartao{border:1px solid var(--linha);border-radius:10px;padding:16px 18px}
-    .vt .rot{color:var(--ink2);font-size:.85rem;margin:0 0 4px}
-    .vt .num{font-size:2.5rem;font-weight:650;line-height:1.1}
-    .vt .dec{font-size:1.35rem;font-weight:650;line-height:1.25;margin-bottom:6px}
-    .vt .nota{color:var(--ink2);font-size:.875rem;margin-top:8px}
-    .vt ul{margin:4px 0 0;padding-left:18px;list-style:disc}
-    .vt .rolagem{overflow-x:auto}
-    .vt table{border-collapse:collapse;width:100%}
-    .vt th,.vt td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--linha);font-weight:400}
-    .vt th{color:var(--ink2);font-size:.85rem}
-    .vt .n{text-align:right;font-variant-numeric:tabular-nums}
-    .vt .medidor{position:relative;height:10px;border-radius:5px;background:var(--trilho);margin:14px 0 22px}
-    .vt .medidor i{position:absolute;inset:0 auto 0 0;border-radius:5px;background:var(--barra)}
-    .vt .medidor b{position:absolute;top:-3px;height:16px;width:2px;background:var(--ink2)}
-    .vt .medidor span{position:absolute;top:15px;font-size:.75rem;color:var(--ink2);transform:translateX(-50%)}
-    .vt .faixa{display:inline-block;margin-left:10px;font-size:1rem;font-weight:600;vertical-align:middle}
-    .vt .faixa em{font-style:normal;margin-right:5px}
-    </style>""")
+def _():
+    # Ícones no próprio código (Lucide, licença ISC), para o app não depender da internet
+    _tracos = {
+        "pulso": '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
+        "WhatsApp": '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
+        "push e e-mail": '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>',
+        "CS": '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',
+        "parar": '<circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/>',
+        "alto": '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/>',
+        "médio": '<circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/>',
+        "baixo": '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+    }
+
+    def icone(nome, tamanho=20):
+        return (f'<svg width="{tamanho}" height="{tamanho}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
+                f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{_tracos[nome]}</svg>')
+
+    def pct(v):
+        return "menos de 1%" if v < 0.01 else "mais de 99%" if v > 0.99 else f"{100 * v:.0f}%"
+
+    def milhar(v):
+        return f"{v:,.0f}".replace(",", ".")
+
+    return icone, milhar, pct
+
+
+@app.cell(hide_code=True)
+def _(icone, mo):
+    mo.Html(f"""<div class="vt vt-topo"><h1>{icone('pulso', 24)}Vitaliza · Retenção de assinantes</h1>
+      <span class="apoio">Dados de 30/09/2026 · amostra sem identificação, com valores arredondados</span></div>""")
     return
 
 
 @app.cell(hide_code=True)
 def _(mo):
-    mo.md("""
-    # Quem contatar, por quê e com qual mensagem
-
-    Escolha um assinante. O app calcula a chance de a pessoa sair em 60 dias, mostra a decisão de contato e prepara a mensagem.
-    Os dados são uma amostra de 30/09/2026, sem identificação e com valores arredondados.
-    """)
-    return
+    aba = mo.ui.tabs({"Assinantes": "", "Plano do mês": ""})
+    aba
+    return (aba,)
 
 
 @app.cell(hide_code=True)
-def _(N):
-    amostra = N.carregar_amostra()
+def _(N, mo):
+    amostra = N.carregar_amostra().sort_values("score", ascending=False)
     prontas = N.mensagens_prontas()
-    return amostra, prontas
+    escolhida, escolher = mo.state(None)
+    desfeitas, desfazer = mo.state(0)
+    return amostra, desfazer, desfeitas, escolher, escolhida, prontas
 
 
 @app.cell(hide_code=True)
 def _(amostra, mo):
-    f_decisao = mo.ui.dropdown(["todas"] + sorted(amostra.decisao.unique()), value="contatar", label="Decisão", allow_select_none=False)
-    f_faixa = mo.ui.dropdown(["todos", "alto", "médio", "baixo"], value="todos", label="Risco", allow_select_none=False)
+    _n = amostra.decisao.value_counts()
+    _op = {f"{d[0].upper()}{d[1:]} ({_n[d]})": d for d in ["contatar", "contatar (piloto)", "controle (sem contato)", "não contatar"]}
+    f_decisao = mo.ui.dropdown({**_op, f"Todas ({len(amostra)})": "todas"}, value=next(iter(_op)), label="Decisão", allow_select_none=False, full_width=True)
+    f_faixa = mo.ui.dropdown({"Todos": "todos", "Alto": "alto", "Médio": "médio", "Baixo": "baixo"}, value="Todos", label="Risco", allow_select_none=False, full_width=True)
     return f_decisao, f_faixa
 
 
 @app.cell(hide_code=True)
-def _(amostra, f_decisao, f_faixa, mo):
+def _(amostra, f_decisao, f_faixa):
     _x = amostra[(f_decisao.value == "todas") | amostra.decisao.eq(f_decisao.value)]
-    _x = _x[(f_faixa.value == "todos") | _x.faixa.eq(f_faixa.value)].sort_values("score", ascending=False)
-    _op = {f"{l.codigo} · {l.plano} · risco {l.faixa}": l.codigo for l in _x.itertuples()}
-    pessoa = mo.ui.dropdown(_op, value=next(iter(_op), None), label="Assinante", searchable=True, allow_select_none=not _op)
-    mo.hstack([f_decisao, f_faixa, pessoa], justify="start", gap=1.5, wrap=True)
-    return (pessoa,)
+    visiveis = _x[(f_faixa.value == "todos") | _x.faixa.eq(f_faixa.value)]
+    return (visiveis,)
 
 
 @app.cell(hide_code=True)
-def _(amostra, mo, pessoa):
-    mo.stop(pessoa.value is None, mo.callout("Nenhum assinante da amostra atende aos dois filtros. Mude a decisão ou o risco.", kind="neutral"))
-    original = amostra[amostra.codigo.eq(pessoa.value)].iloc[0].to_dict()
+def _(escolher, mo, pct, visiveis):
+    # O CSS da página não entra nos botões do Marimo; por isso o estilo vai no rótulo e as cores vêm de variáveis
+    _estilo = """<style>button{height:auto!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
+      button:hover .li{background:var(--vt-fundo2)} button:focus-visible{outline:2px solid var(--vt-destaque)!important;outline-offset:1px}
+      .markdown{display:block!important;width:100%} .paragraph{display:block!important;width:100%;margin:0!important}
+      .li{display:block;box-sizing:border-box;width:100%;text-align:left;padding:9px 12px;border-radius:8px;font-size:14px;font-weight:400;line-height:1.4}
+      .li b{font-weight:600;color:inherit} .li .l1{display:flex;justify-content:space-between;gap:8px}
+      .li .tr{display:block;height:5px;border-radius:3px;margin-top:6px;background:var(--vt-trilho);overflow:hidden}
+      .li .tr span{display:block;height:100%;background:var(--vt-destaque)}</style>"""
+
+    def _item(l):
+        _v = f"--sel-{l.codigo}"
+        _p = pct(l.score).replace("menos de ", "&lt;").replace("mais de ", "&gt;")
+        return (f'{_estilo}<span class="li" style="background:var({_v});color:var({_v}-tinta, var(--vt-tinta))"><span class="l1"><span><b>{l.codigo}</b> · {l.plano}</span>'
+                f'<b>{_p}</b></span><span class="tr"><span style="width:{max(1, 100 * l.score):.0f}%"></span></span></span>')
+
+    botoes = mo.ui.array([
+        mo.ui.button(label=_item(l), kind="neutral", full_width=True, on_click=lambda _, c=l.codigo: escolher(c),
+                     tooltip=f"Ver {l.codigo}: {l.persona}, risco {l.faixa}") for l in visiveis.itertuples()])
+    return (botoes,)
+
+
+@app.cell(hide_code=True)
+def _(amostra, escolhida, visiveis):
+    _c = escolhida()
+    codigo = _c if _c in set(visiveis.codigo) else (visiveis.codigo.iloc[0] if len(visiveis) else None)
+    original = amostra[amostra.codigo.eq(codigo)].iloc[0].to_dict() if codigo else None
+    return codigo, original
+
+
+@app.cell(hide_code=True)
+def _(desfeitas, mo, original):
+    mo.stop(original is None)
+    desfeitas()  # o botão Desfazer recria os controles com os valores da pessoa
     s_treinos = mo.ui.slider(0, 30, value=int(original["treinos_30d"]), label="Treinos nos últimos 30 dias", show_value=True)
     s_app = mo.ui.slider(0, 60, value=min(60, int(original["sessoes_app_mes"])), label="Aberturas do app no mês", show_value=True)
     s_renova = mo.ui.switch(value=bool(original["renovacao_desligada"]), label="Desligou a renovação automática")
     s_recusa = mo.ui.switch(value=bool(original["recusas_90d"]), label="Teve cobrança recusada em 90 dias")
-    return original, s_app, s_recusa, s_renova, s_treinos
+    return s_app, s_recusa, s_renova, s_treinos
 
 
 @app.cell(hide_code=True)
 def _(N, original, s_app, s_recusa, s_renova, s_treinos):
-    _mudou = (s_treinos.value != int(original["treinos_30d"]) or s_app.value != min(60, int(original["sessoes_app_mes"]))
-              or s_renova.value != bool(original["renovacao_desligada"]) or s_recusa.value != bool(original["recusas_90d"]))
-    simulado = _mudou
-    atual = N.simular(original, s_treinos.value, s_app.value, s_renova.value, s_recusa.value) if _mudou else original
+    simulado = (s_treinos.value != int(original["treinos_30d"]) or s_app.value != min(60, int(original["sessoes_app_mes"]))
+                or s_renova.value != bool(original["renovacao_desligada"]) or s_recusa.value != bool(original["recusas_90d"]))
+    atual = N.simular(original, s_treinos.value, s_app.value, s_renova.value, s_recusa.value) if simulado else original
     return atual, simulado
 
 
 @app.cell(hide_code=True)
-def _(N, atual, html, mo, original, simulado):
-    def _pct(v):
-        return "menos de 1%" if v < 0.01 else "mais de 99%" if v > 0.99 else f"{100 * v:.0f}%"
+def _(atual, html, icone, mo, simulado):
+    _canal, _controle = atual["canal_contato"], atual["grupo_teste"] == "controle"
+    _acao = ({"WhatsApp": "Contatar por WhatsApp", "push e e-mail": "Contatar por push e e-mail", "CS": "Ligar: piloto do CS"}.get(_canal)
+             or ("Não contatar: grupo de controle" if _controle else "Não contatar"))
+    _oferta = f"<p>Oferta: {html.escape(atual['oferta'])}.</p>" if _canal else ""
+    b_decisao = mo.Html(f"""<div class="vt vt-decisao {'agir' if _canal else ''}">{icone(_canal or 'parar', 26)}<div>
+      <p class="acao">{_acao}{' (simulação)' if simulado else ''}</p>{_oferta}<p>{html.escape(atual['porque'])}</p></div></div>""")
+    return (b_decisao,)
 
-    _icone = {"alto": ("▲", "#dc3c3d"), "médio": ("◆", "#d98a00"), "baixo": ("●", "#0a9a20")}[atual["faixa"]]
+
+@app.cell(hide_code=True)
+def _(N, atual, html, icone, mo, original, pct, simulado):
     _t = N.taxa_observada(atual)
-    _obs = (f"No teste com dados reais, {100 * _t[0]:.0f} de cada 100 pessoas nesta mesma situação e faixa saíram."
-            if _t else "Há poucas pessoas nesta situação e faixa no teste para comparar.")
+    _obs = f"No teste com dados reais, {100 * _t[0]:.0f} de cada 100 pessoas parecidas saíram." if _t else "Há poucas pessoas parecidas no teste para comparar."
     if _t and atual["score"] > 1.5 * _t[0]:
-        _obs += " O modelo exagera o risco aqui: use o número para decidir quem vem primeiro, não para prever quantos saem."
-    _antes = f"<div class='nota'>Simulação: antes era {_pct(original['score'])}.</div>" if simulado else ""
-    _canal = f"{atual['canal_contato']} · {atual['oferta']}" if atual["canal_contato"] else "Sem mensagem"
+        _obs += " O modelo exagera aqui: use o número para ordenar, não para prever."
+    _antes = f'<p class="forte">Antes da simulação: {pct(original["score"])}</p>' if simulado else ""
+    _f = atual["faixa"]
     _motivos = "".join(f"<li>{html.escape(m)}</li>" for m in atual["motivos"].split(" · "))
-    mo.Html(f"""<div class="vt"><div class="cartoes">
-      <div class="cartao"><p class="rot">Chance de sair em 60 dias</p>
-        <div><span class="num">{_pct(atual['score'])}</span><span class="faixa"><em style="color:{_icone[1]}">{_icone[0]}</em>risco {atual['faixa']}</span></div>
-        <div class="medidor" role="img" aria-label="Chance de sair: {_pct(atual['score'])}"><i style="width:{max(1, 100 * atual['score']):.1f}%"></i>
-          <b style="left:10%"></b><span style="left:10%">10%</span><b style="left:20%"></b><span style="left:20%">20%</span></div>
-        <div class="nota">{_obs}</div>{_antes}</div>
-      <div class="cartao"><p class="rot">O que mais pesa no risco</p><ul>{_motivos}</ul>
-        <div class="nota">{html.escape(atual['situacao'].capitalize())}. Persona: {html.escape(atual['persona'])}.</div></div>
-      <div class="cartao"><p class="rot">Decisão</p><div class="dec">{html.escape(atual['decisao'].capitalize())}</div>
-        <div>{html.escape(_canal)}</div><div class="nota">{html.escape(atual['porque'])}</div></div>
-    </div></div>""")
-    return
+    b_risco = mo.Html(f"""<div class="vt vt-dupla">
+      <div class="vt-cartao"><p class="apoio">Chance de sair em 60 dias</p>
+        <div class="vt-linha"><span class="vt-num">{pct(atual['score'])}</span><span class="vt-nivel {_f.replace('é', 'e')}">{icone(_f, 18)}risco {_f}</span></div>
+        <div class="vt-barra"><i style="width:{max(1, 100 * atual['score']):.1f}%"></i></div>{_antes}<p class="apoio">{_obs}</p></div>
+      <div class="vt-cartao"><p class="apoio">O que mais pesa neste risco</p><ul class="vt-motivos">{_motivos}</ul>
+        <p class="apoio">{html.escape(atual['persona'])} · {html.escape(atual['situacao'])}</p></div></div>""")
+    return (b_risco,)
 
 
 @app.cell(hide_code=True)
-def _(mo, s_app, s_recusa, s_renova, s_treinos):
-    mo.accordion({"E se o comportamento mudasse? Simule": mo.vstack([
-        mo.hstack([s_treinos, s_app], justify="start", gap=2, wrap=True),
-        mo.hstack([s_renova, s_recusa], justify="start", gap=2, wrap=True),
-        mo.md("O modelo roda de novo a cada mudança. Ele mostra o que anda junto com a saída; não prova que fazer a pessoa treinar mais evita o cancelamento."),
-    ])})
-    return
-
-
-@app.cell(hide_code=True)
-def _(M, atual, mo):
-    _com_contato = bool(atual["canal_contato"])
-    gerar = mo.ui.run_button(label="Gerar mensagem com IA", kind="success", disabled=not (_com_contato and M.tem_chave()))
-    _itens = [mo.md("## Mensagem")]
-    if not _com_contato:
-        _itens.append(mo.callout(f"{atual['porque']} Por isso, não há mensagem para esta pessoa.", kind="neutral"))
-    else:
-        _itens.append(gerar)
-        if not M.tem_chave():
-            _itens.append(mo.md("O botão precisa da chave da API no arquivo `.env`. Sem ela, o app mostra um texto pronto."))
-    mo.vstack(_itens)
+def _(codigo, mo, simulado):
+    codigo, simulado  # outra pessoa ou outra simulação: o botão volta ao estado inicial
+    gerar = mo.ui.run_button(label="""<style>.paragraph{display:block!important;width:100%;margin:0!important} button{height:auto!important;padding:9px 16px!important;border:0!important;border-radius:8px!important;background:var(--vt-destaque)!important;box-shadow:none!important}
+      button:hover{filter:brightness(1.1)} button:focus-visible{outline:2px solid var(--vt-tinta)!important;outline-offset:2px}</style><span style="color:var(--vt-sobre-destaque);font-size:14px;font-weight:600">Gerar com IA</span>""")
     return (gerar,)
 
 
 @app.cell(hide_code=True)
 def _(M, atual, gerar, mo, prontas, simulado):
-    mo.stop(not atual["canal_contato"])
-    _aviso = None
-    if gerar.value:
-        try:
-            with mo.status.spinner("Escrevendo as duas variantes"):
-                resultado = M.gerar(atual)
-            origem = f"Gerada agora pela IA ({resultado['modelo']}). Custo: R$ {resultado['custo_rs']:.4f}.".replace("0.", "0,")
-        except M.SemMensagem as _e:
-            _aviso = mo.callout(f"Não foi possível gerar. {_e}", kind="danger")
-            resultado, origem = M.texto_modelo(atual), "Texto fixo escrito pelo grupo, sem IA."
-    elif atual["codigo"] in prontas and not simulado:
-        resultado, origem = prontas[atual["codigo"]], "Gerada antes pela IA e salva para a demonstração."
-    else:
-        resultado, origem = M.texto_modelo(atual), "Texto fixo escrito pelo grupo, sem IA."
-    _titulo = M.BRIEFING["3_canal"][atual["canal_contato"]]["titulo_max"] > 0
+    aviso, resultado, origem = None, None, ""
+    if atual["canal_contato"]:
+        resultado, origem = M.texto_modelo(atual), "Texto fixo do grupo, sem IA"
+        if atual["codigo"] in prontas and not simulado:
+            resultado, origem = prontas[atual["codigo"]], "Gerada antes pela IA"
+        if gerar.value:
+            try:
+                with mo.status.spinner("Escrevendo as duas variantes"):
+                    resultado = M.gerar(atual)
+                origem = f"Gerada agora pela IA · R$ {resultado['custo_rs']:.4f}".replace(".", ",")
+            except M.SemMensagem as _e:
+                aviso = mo.callout(f"Não foi possível gerar. {_e}", kind="warn")
+    _titulo = bool(resultado) and M.BRIEFING["3_canal"][atual["canal_contato"]]["titulo_max"] > 0
     campos = mo.ui.dictionary({
-        f"{v}_{c}": (mo.ui.text if c == "titulo" else mo.ui.text_area)(value=resultado[v][c], full_width=True, label="Título" if c == "titulo" else "Texto")
-        for v in ("variante_a", "variante_b") if v in resultado for c in (("titulo", "texto") if _titulo else ("texto",))})
-    _aviso
-    return campos, origem
+        f"{v}_{c}": (mo.ui.text if c == "titulo" else mo.ui.text_area)(
+            value=resultado[v][c], full_width=True, debounce=400, label=f"{'Título' if c == 'titulo' else 'Texto'}{' da variante ' + v[-1].upper() if 'variante_b' in resultado else ''}")
+        for v in ("variante_a", "variante_b") if v in (resultado or {}) for c in (("titulo", "texto") if _titulo else ("texto",))})
+    return aviso, campos, origem
 
 
 @app.cell(hide_code=True)
-def _(M, atual, campos, mo, origem):
+def _(M, atual, aviso, campos, gerar, html, mo, origem):
     _canal = atual["canal_contato"]
-    _rodape = M.BRIEFING["rodape"][_canal]
 
-    def _bloco(v, nome):
-        _val = M.Variante(titulo=campos.value.get(f"{v}_titulo", ""), texto=campos.value[f"{v}_texto"])
-        _erros = M.validar(_val, _canal)
-        _lim = M.BRIEFING["3_canal"][_canal]["texto_max"]
-        _status = (mo.callout("Precisa de ajuste: " + "; ".join(_erros) + ".", kind="warn") if _erros
-                   else mo.md(f"✓ Dentro das regras · {len(_val.texto)} de {_lim} caracteres"))
-        _itens = [mo.md(f"**{nome}**")] + [campos[k] for k in (f"{v}_titulo", f"{v}_texto") if k in campos.value]
-        return mo.vstack(_itens + [_status])
+    def _balao(v, nome):
+        _m = M.Variante(titulo=campos.value.get(f"{v}_titulo", ""), texto=campos.value[f"{v}_texto"])
+        _erros = M.validar(_m, _canal)
+        _rodape = M.BRIEFING["rodape"][_canal]
+        _tit = f'<p class="forte">{html.escape(_m.titulo)}</p>' if _m.titulo else ""
+        _rod = f'<p class="apoio">{_rodape}</p>' if _rodape else ""
+        _status = (f'<p class="vt-ajuste">Ajustar: {html.escape("; ".join(_erros))}</p>' if _erros else
+                   f'<p class="apoio">✓ Dentro das regras · {len(_m.texto)} de {M.BRIEFING["3_canal"][_canal]["texto_max"]} caracteres</p>')
+        return f'<div><p class="apoio">{nome}</p><div class="vt-balao">{_tit}<p>{html.escape(_m.texto)}</p>{_rod}</div>{_status}</div>'
 
-    _v = [(v, n) for v, n in (("variante_a", "Variante A"), ("variante_b", "Variante B")) if f"{v}_texto" in campos.value]
-    _nomes = _v if len(_v) > 1 else [("variante_a", "Roteiro para o atendente" if _canal == "CS" else "Mensagem")]
-    mo.vstack([mo.md(origem), mo.hstack([_bloco(*v) for v in _nomes], widths="equal", gap=2, wrap=True),
-               mo.md((f"Acrescentado no fim de toda mensagem: *{_rodape}*  \n" if _rodape else "")
-                     + "Revise e edite antes de usar. O app não envia nada.")])
+    if _canal:
+        _vs = [v for v in ("variante_a", "variante_b") if f"{v}_texto" in campos.value]
+        _nomes = ["Variante A", "Variante B"] if len(_vs) > 1 else ["Para o atendente ler antes da ligação" if _canal == "CS" else "Como o cliente vai ver"]
+        _editar = mo.accordion({"Editar o texto": mo.vstack(list(campos.elements.values()))})
+        _ia = mo.accordion({"Ver o que a IA recebe": mo.vstack([
+            mo.md("Só o que está abaixo. Nome, e-mail, ID, idade e contagens exatas não são enviados."),
+            mo.md(f"**Muda a cada pessoa**\n\n```text\n{M.pedido(atual)}\n```"), mo.md(f"**Igual para todos**\n\n```text\n{M.instrucao()}\n```")])})
+        b_mensagem = mo.Html(f"""<div class="vt vt-cartao"><div class="vt-linha" style="justify-content:space-between;align-items:center">
+          <div><p class="forte">{'Roteiro da ligação' if _canal == 'CS' else 'Mensagem'}</p><p class="apoio">{origem}</p></div>{gerar}</div>
+          {aviso if aviso is not None else ''}<div class="vt-conversa">{''.join(_balao(v, n) for v, n in zip(_vs, _nomes))}</div>
+          <p class="apoio">Revise antes de usar. O app não envia nada.</p>{_editar}{_ia}</div>""")
+    else:
+        b_mensagem = mo.Html("")
+    return (b_mensagem,)
+
+
+@app.cell(hide_code=True)
+def _(desfazer, mo, s_app, s_recusa, s_renova, s_treinos):
+    _voltar = mo.ui.button(label="Desfazer simulação", on_click=lambda _: desfazer(lambda n: n + 1))
+    b_simular = mo.accordion({"Simular uma mudança de comportamento": mo.vstack([
+        s_treinos, s_app, mo.hstack([s_renova, s_recusa], justify="start", gap=2, wrap=True), _voltar,
+        mo.md("O risco e a decisão são recalculados. A simulação mostra o que anda junto com a saída; não prova que mudar o comportamento evita o cancelamento."),
+    ])})
+    return (b_simular,)
+
+
+@app.cell(hide_code=True)
+def _(codigo, mo):
+    mo.Html(f"<style>:root{{--sel-{codigo}:var(--vt-suave);--sel-{codigo}-tinta:var(--vt-sobre-suave)}}.dark{{--sel-{codigo}:var(--vt-suave);--sel-{codigo}-tinta:var(--vt-sobre-suave)}}</style>")
     return
 
 
 @app.cell(hide_code=True)
-def _(M, atual, mo):
-    mo.stop(not atual["canal_contato"])
-    mo.accordion({"O que a IA recebe": mo.vstack([
-        mo.md("Só o que está abaixo. Nome, e-mail, ID, idade e contagens exatas não são enviados."),
-        mo.md(f"**Parte que muda a cada pessoa**\n\n```text\n{M.pedido(atual)}\n```"),
-        mo.md(f"**Parte fixa**\n\n```text\n{M.instrucao()}\n```")])})
+def _(aba, botoes, f_decisao, f_faixa, mo, visiveis):
+    mo.stop(aba.value != "Assinantes")
+    coluna = (f'<div class="vt-filtros">{f_decisao}{f_faixa}</div><p class="apoio" style="margin:0 0 6px">'
+              f'{len(visiveis)} {"pessoa" if len(visiveis) == 1 else "pessoas"}, maior risco primeiro</p><div class="vt-lista">{"".join(str(mo.as_html(b).text) for b in botoes)}</div>')
+    mo.Html(f'<div class="vt vt-grade"><div>{coluna}</div><p>Ninguém da amostra atende aos dois filtros. Mude a decisão ou o risco.</p></div>') if visiveis.empty else None
+    return (coluna,)
+
+
+@app.cell(hide_code=True)
+def _(aba, b_decisao, b_mensagem, b_risco, b_simular, coluna, mo):
+    mo.stop(aba.value != "Assinantes")
+    mo.Html(f'<div class="vt vt-grade"><div>{coluna}</div><div class="vt-detalhe">{b_decisao}{b_risco}{b_simular}{b_mensagem}</div></div>')
     return
 
 
 @app.cell(hide_code=True)
-def _(N, mo, pd):
-    _p = pd.read_csv(N.ROOT / "saidas/modelo/plano_contato.csv").fillna("")
-    _milhar = lambda v: f"{v:,.0f}".replace(",", ".")
-    _num = lambda v: f'<td class="n">{v}</td>'
+def _(N, aba, milhar, mo, pd):
+    mo.stop(aba.value != "Plano do mês")
+    _p = pd.read_csv(N.ROOT / "saidas/modelo/plano_contato.csv").fillna("").sort_values("assinantes", ascending=False)
+    _contato = _p.canal_contato.ne("")
+    _kpi = lambda rot, v, nota: f'<div class="vt-cartao"><p class="apoio">{rot}</p><p class="vt-num" style="font-size:1.8rem">{v}</p><p class="apoio">{nota}</p></div>'
+    _nomes = {"WhatsApp": "WhatsApp", "push e e-mail": "Push e e-mail", "CS": "Ligação do CS (piloto)"}
     _linhas = "".join(
-        f"<tr><td>{l.decisao.capitalize()}</td><td>{l.canal_contato or '–'}</td><td>{l.oferta or '–'}</td>"
-        + _num(_milhar(l.assinantes)) + _num(_milhar(l.saidas_esperadas_60d)) + _num(f"R$ {_milhar(l.custo_contato_rs)}") + "</tr>"
-        for l in _p.itertuples())
-    mo.vstack([
-        mo.md("## Plano do mês, com a base inteira"),
-        mo.md(f"São {_milhar(_p.assinantes.sum())} assinantes em 30/09/2026 e R$ {_milhar(_p.custo_contato_rs.sum())} em contatos, sem contar o custo das ofertas. "
-              "A regra ainda é provisória e aguarda a validação de Negócios."),
-        mo.Html(f"""<div class="vt rolagem"><table><thead><tr><th>Decisão</th><th>Canal</th><th>Oferta</th><th class="n">Assinantes</th>
-          <th class="n">Saídas esperadas em 60 dias</th><th class="n">Custo do contato</th></tr></thead><tbody>{_linhas}</tbody></table></div>"""),
-    ])
+        f'<div><span>{_nomes.get(l.canal_contato) or ("Grupo de controle" if l.decisao.startswith("controle") else "Não contatar")}</span>'
+        f'<div class="vt-barra"><i style="width:{100 * l.assinantes / _p.assinantes.max():.1f}%"></i></div>'
+        f'<span class="n forte">{milhar(l.assinantes)}</span><span class="n apoio">{f"R$ {milhar(l.custo_contato_rs)}" if l.canal_contato else "sem custo"}</span></div>' for l in _p.itertuples())
+    mo.Html(f"""<div class="vt"><div class="vt-kpis">
+      {_kpi("Contatos no mês", milhar(_p[_contato].assinantes.sum()), f"de {milhar(_p.assinantes.sum())} assinantes")}
+      {_kpi("Custo dos contatos", f"R$ {milhar(_p.custo_contato_rs.sum())}", "sem contar o custo das ofertas")}
+      {_kpi("Saídas esperadas em 60 dias", milhar(_p.saidas_esperadas_60d.sum()), "pela taxa observada no teste")}</div>
+      <div class="vt-cartao"><p class="forte">Para onde vai cada assinante</p><div class="vt-plano">{_linhas}</div></div>
+      <p class="apoio" style="margin-top:12px">A regra de contato é provisória e aguarda a validação de Negócios.</p></div>""")
     return
 
 
