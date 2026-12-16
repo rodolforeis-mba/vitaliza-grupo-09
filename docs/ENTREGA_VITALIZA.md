@@ -9,17 +9,18 @@ O relatório é autônomo e pode ser aberto localmente no navegador após baixar
 ## Estrutura publicada
 
 - `docs/relatorios/`: relatórios técnicos das etapas 1, 2 e 3.
-- `saidas/dashboard/`: HTML final e agregados do relatório.
+- `saidas/dashboard/`: HTML final atualizado; `dados_agregados_para_html_final.json` é um agregado histórico do modelo antigo e não alimenta o HTML atual.
+- `saidas/segmentacao/`: métricas, perfis e cruzamentos da segmentação revisada; preferir estes arquivos aos agregados antigos de `saidas/etapa2/`.
 - `saidas/etapa2/`: métricas de seleção de K e perfis médios dos cinco clusters.
 - `saidas/etapa3/`: indicadores agregados de churn, plano, canal, tempo de assinatura, renovação, campanha e demais análises.
 - `src/etapa1/`, `src/eda/`, `src/segmentacao/` e `src/personas/`: scripts versionados de preparação, exploração, segmentação e caracterização.
 - `docs/`: enunciado e dicionário de dados originais, já existentes no repositório.
 
-## Complementos de 11/11/2026
+## Materiais complementares e histórico
 
 - **Mini deck de 15/11:** [`saidas/apresentacao/Vitaliza_Grupo8_mini_deck_EDA.pptx`](saidas/apresentacao/Vitaliza_Grupo8_mini_deck_EDA.pptx) é um artefato histórico baseado no modelo antigo K=5 e centrado em churn. Não deve ser usado como documento executivo final desta correção.
 - **Novo gerador executivo:** `src/apresentacao/mini_deck_perfil_assinantes.py` cria uma apresentação curta a partir dos agregados atuais, começando pelo perfil dos assinantes. Execute `python src/apresentacao/mini_deck_perfil_assinantes.py`. O resumo atualizado está em [`docs/Resumo_Executivo_Assinantes.md`](Resumo_Executivo_Assinantes.md).
-- **Distribuições e correlação com o churn:** `saidas/eda/` (7 gráficos e `eda_correlacao.md` com a pergunta que cada gráfico responde), gerados por `src/eda/eda_correlacao.py`.
+- **EDA do perfil dos assinantes:** `saidas/eda/perfil_assinantes/` contém distribuições, cruzamentos, objetivos, modalidade, relógio e estados de atividade, gerados por `src/eda/eda_perfil_assinantes.py`. `saidas/eda/` também mantém gráficos da exploração antiga, que não devem ser usados como narrativa principal.
 - **Reprodução da segmentação revisada:** `src/segmentacao/kmeans_3_3.py` usa três medidas (treinos válidos, parcela ao ar livre e tempo de assinatura), quatro clusters e o grupo separado Sem treino. A revisão formal está no PR #4.
 - **Decisões técnicas:** registradas no `decisoes.md` (11/11/2026).
 
@@ -27,7 +28,7 @@ O relatório é autônomo e pode ser aberto localmente no navegador após baixar
 
 - **Números recalculados e conferidos:** [`saidas/validacao/validacao.md`](saidas/validacao/validacao.md), gerado por `src/validacao/recalculo_valores.py`. O script recalcula dos dados brutos a base de 30/09 (14.753), o churn mensal de 2025 e 2026, as saídas de junho a setembro, a campanha e a receita de setembro, e confere cada número com o enunciado e o dicionário. Resultado: 37 de 38 conferem exatamente, e o restante é uma ressalva explicada. As 21 verificações de chaves e relações estão ok.
 - **Receita líquida de setembro:** R$ 436.442,35, com as taxas da seção 03 do enunciado.
-- **Reprodução:** K-Means e aniversariantes rodados de novo; o resultado é idêntico ao publicado.
+- **Reprodução histórica:** a validação de 28/11 documenta a conferência da base, churn, campanha e receita. A versão vigente do K-Means (três medidas, K=4) foi revisada separadamente no PR #4 em 12/12.
 
 Ordem para reproduzir a versão atual: `python -m unittest discover -s tests`, `python src/eda/eda_perfil_assinantes.py`, `python src/segmentacao/kmeans_3_3.py`, `python src/personas/personas_3_4.py`, `python src/segmentacao/classificar_ativos_3009.py` e `python src/apresentacao/mini_deck_perfil_assinantes.py`. A etapa de classificação 30/09 deve ser executada depois de gerar os grupos do modelo.
 
