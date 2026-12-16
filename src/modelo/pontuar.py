@@ -40,16 +40,19 @@ def sorteio(ids, semente):
     return np.array([int(hashlib.sha256(f'{semente}:{i}'.encode()).hexdigest()[:12], 16) / 16 ** 12 for i in ids])
 
 
-def decidir(x, regra=REGRA):
-    """Aplica a regra de contato. Recebe score, situação e dias até a renovação; devolve decisão, canal, oferta e grupo."""
+def decidir(x, regra=REGRA, corte_whatsapp=None):
+    """Aplica a regra de contato. Recebe score, situação e dias até a renovação; devolve decisão, canal, oferta e grupo.
+
+    Na base inteira, o WhatsApp vai para os maiores scores até o limite do mês. No app, que vê uma pessoa por vez,
+    corte_whatsapp é o score do último contatado por WhatsApp, e o sorteio já vem pronto na coluna sorteio."""
     r = x.sort_values(['score', 'user_id'], ascending=[False, True]).copy()
     r['decisao'], r['canal_contato'], r['oferta'], r['grupo_teste'] = 'não contatar', '', '', ''
-    u = sorteio(r.user_id, regra['semente'])
+    u = r.sorteio.to_numpy() if 'sorteio' in r else sorteio(r.user_id, regra['semente'])
 
     m = r.situacao.eq('mensal, renovação ligada').to_numpy()
     controle = m & (u < regra['controle_mensal'])
     tratado = m & ~controle
-    zap = tratado & (np.cumsum(tratado) <= regra['whatsapp_por_mes'])
+    zap = tratado & (np.cumsum(tratado) <= regra['whatsapp_por_mes'] if corte_whatsapp is None else r.score.ge(corte_whatsapp).to_numpy())
     r.loc[tratado, ['decisao', 'canal_contato', 'oferta', 'grupo_teste']] = ['contatar', 'push e e-mail', regra['oferta_mensal'], 'tratado']
     r.loc[zap, 'canal_contato'] = 'WhatsApp'
     r.loc[controle, ['decisao', 'grupo_teste']] = ['controle (sem contato)', 'controle']

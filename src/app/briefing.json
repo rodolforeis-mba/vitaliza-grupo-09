@@ -1,0 +1,43 @@
+{
+  "_leia": "Briefing de GenAI (os sete campos da Aula 9). Negócios edita este arquivo; o código monta o prompt a partir dele.",
+  "status": "RASCUNHO: aguarda validação de Negócios",
+  "1_segmento": {
+    "Treino em ambiente fechado": "Treina com regularidade em academia ou em casa. Valorize a constância e a variedade dos treinos indoor.",
+    "Frequentes ao ar livre": "Corre, pedala ou caminha ao ar livre com frequência. Fale de evoluir no próprio ritmo.",
+    "Esporádicos ao ar livre": "Treina ao ar livre de vez em quando. Convide para um passo pequeno, sem comentar a baixa frequência.",
+    "Novos": "Assina há pouco tempo. Ajude a criar a rotina dos primeiros meses.",
+    "Novo em setembro": "Acabou de assinar. O tom é de boas-vindas e primeiros passos.",
+    "Sem treino": "Não registra treinos recentes. Ofereça um começo leve, sem cobrar nem citar a ausência."
+  },
+  "2_objetivo": {
+    "desafio de 6 semanas": "Levar a pessoa a abrir o app e entrar no desafio de 6 semanas.",
+    "plano de treino personalizado ou pausa de até 60 dias": "Orientar o atendente a entender o momento da pessoa e oferecer um plano de treino personalizado ou uma pausa de até 60 dias."
+  },
+  "3_canal": {
+    "WhatsApp": {"formato": "mensagem curta de WhatsApp", "titulo_max": 0, "texto_max": 300},
+    "push e e-mail": {"formato": "título e texto que servem tanto para o push quanto para a abertura do e-mail", "titulo_max": 40, "texto_max": 140},
+    "CS": {"formato": "roteiro curto para o atendente do CS conduzir a conversa; não é texto para enviar ao cliente", "titulo_max": 60, "texto_max": 500}
+  },
+  "4_tom": {
+    "descricao": "Próximo, leve e direto, em português do Brasil, tratando a pessoa por você. No máximo um emoji.",
+    "soa_certo": "Que tal um desafio novo? São 6 semanas, no seu ritmo. Abra o app e escolha por onde começar.",
+    "soa_errado": "Sentimos sua falta! Não perca a última chance de conquistar o corpo dos sonhos."
+  },
+  "5_dados_permitidos": ["persona", "faixa de risco", "plano", "uso", "objetivo declarado"],
+  "6_nunca_dizer": [
+    "promessa de resultado físico ou de saúde",
+    "pressão ou urgência",
+    "culpa por ter treinado pouco ou sumido",
+    "menção a saúde, peso, corpo, doença ou idade",
+    "menção a risco, score, cancelamento, renovação ou monitoramento do uso",
+    "desconto, brinde, preço, prêmio ou qualquer oferta além da indicada",
+    "nome da pessoa ou campo a preencher"
+  ],
+  "termos_proibidos": ["cancel", "renova", "churn", "score", "\\brisco", "monitor", "percebemos", "\\bnotamos", "sentimos sua falta", "saudade", "sumi(u|do|da)", "última chance", "não perca", "últimos dias", "só hoje", "\\bcorra (e|para o|antes|que)\\b", "emagre", "\\bpeso\\b", "\\bcorpo\\b", "doença", "saúde", "garant", "grátis", "gratuit", "desconto", "cupom", "brinde", "prêmio", "R\\$", "%", "\\[[^\\]]*\\]", "\\{[^}]*\\}"],
+  "7_metrica_e_teste": "Duas variantes por pessoa, grupo de controle sem contato e revisão humana antes do envio. Métrica: saída em 60 dias, tratado contra controle.",
+  "rodape": {
+    "WhatsApp": "Mensagem automática da Vitaliza. Para não receber mais, responda SAIR.",
+    "push e e-mail": "Mensagem automática da Vitaliza. Para não receber mais, ajuste em Preferências no app.",
+    "CS": ""
+  }
+}

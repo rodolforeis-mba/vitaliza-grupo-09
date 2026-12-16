@@ -49,6 +49,10 @@ O plano de trabalho, as fontes, as regras de tratamento e as pendências estão 
 
 Modelo de saída em 60 dias, comparação, erros e regra de contato em [docs/relatorios/Modelo_Preditivo.md](docs/relatorios/Modelo_Preditivo.md). Para reproduzir: `python src/modelo/base.py`, `python src/modelo/treinar.py` e `python src/modelo/pontuar.py`, nessa ordem.
 
+## App de retenção
+
+Risco, decisão de contato e mensagem por assinante: `python -m marimo run src/app/app.py`. Abre sem chave e sem os dados brutos. Detalhes em [docs/relatorios/App_Mensagens.md](docs/relatorios/App_Mensagens.md).
+
 ## Identificação atual do grupo
 
 **MBA Inteli · Grupo 8**
