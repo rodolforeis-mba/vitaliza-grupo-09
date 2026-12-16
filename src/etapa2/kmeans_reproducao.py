@@ -8,6 +8,9 @@ Confere os tamanhos, o churn e a inércia contra o publicado em saidas/etapa2/ e
 Saída por assinante em dados/processados/ (fora do Git). Não altera dados/brutos/.
 Execução: python src/etapa2/kmeans_reproducao.py
 """
+if __name__ == "__main__":
+    raise SystemExit("Script histórico do modelo K=5. Use src/segmentacao/kmeans_3_3.py para a segmentação vigente.")
+
 from pathlib import Path
 import numpy as np
 import pandas as pd
