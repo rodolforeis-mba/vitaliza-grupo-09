@@ -48,6 +48,28 @@ class TestClassificarAtivos3009(unittest.TestCase):
         )
         self.assertEqual(set(resultado.user_id), {"antigo", "novo"})
 
+    def test_converte_utc_para_brasilia_antes_do_corte(self):
+        assinaturas = pd.DataFrame({
+            "user_id": ["fim_23h", "fim_01h"],
+            "inicio": ["2026-02-01", "2026-02-01"],
+        })
+        usuarios = pd.DataFrame({
+            "user_id": ["fim_23h", "fim_01h"],
+            "email": ["a@example.com", "b@example.com"],
+        })
+        eventos = pd.DataFrame([
+            ["fim_23h", "assinatura_iniciada", "2026-02-01T10:00:00Z", "mensal"],
+            ["fim_23h", "assinatura_expirada", "2026-10-01T02:00:00Z", ""],
+            ["fim_01h", "assinatura_iniciada", "2026-02-01T10:00:00Z", "mensal"],
+            ["fim_01h", "assinatura_expirada", "2026-10-01T04:00:00Z", ""],
+        ], columns=self.eventos.columns)
+        grupos = pd.DataFrame({
+            "user_id": ["fim_23h", "fim_01h"],
+            "grupo": ["Frequentes ao ar livre", "Frequentes ao ar livre"],
+        })
+        resultado = classificar_ativos_3009(assinaturas, usuarios, eventos, grupos)
+        self.assertEqual(set(resultado.user_id), {"fim_01h"})
+
     def test_nao_imputa_grupo_para_reativacao_sem_historico(self):
         assinaturas = pd.concat([
             self.assinaturas,
