@@ -43,7 +43,9 @@ Corte de negócio: **30/09/2026**. Coorte de treinamento: **14.319 assinantes pa
 
 ## Reprodução
 
-Os scripts analíticos estão versionados no repositório e leem `dados/brutos/`; os dados originais, tabelas por assinante e saídas processadas com identificadores permanecem no data room privado e não são publicados por privacidade. A reprodução integral exige que o integrante autorizado copie os arquivos originais para `dados/brutos/`. A classificação da população ativa em 30/09 é gerada por `src/segmentacao/classificar_ativos_3009.py`; assinantes que começaram em setembro recebem a categoria explícita **Novo em setembro · sem janela comparável**, pois não têm observação prévia de julho/agosto. A execução com o data room original ainda precisa ser feita para confirmar contagens e reconciliar os 14.753 registros.
+O registro de evidências disponíveis sobre uso de IA e revisão humana está em [`docs/registro_uso_ia.md`](registro_uso_ia.md). A matriz dos 11 critérios e das pendências está em [`docs/matriz_aderencia_professor.md`](matriz_aderencia_professor.md).
+
+Os scripts atuais de EDA, segmentação, personas e classificação estão versionados no repositório e leem `dados/brutos/`; os dados originais, tabelas por assinante e saídas processadas com identificadores permanecem no data room privado e não são publicados por privacidade. A reprodução integral exige que o integrante autorizado copie os arquivos originais para `dados/brutos/`. A classificação da população ativa em 30/09 pode ser gerada por `src/segmentacao/classificar_ativos_3009.py`; assinantes que começaram em setembro recebem a categoria explícita **Novo em setembro · sem janela comparável**, pois não têm observação prévia de julho/agosto. A execução com o data room original ainda precisa ser feita para confirmar contagens e reconciliar os 14.753 registros.
 
 Esta publicação preserva os arquivos já presentes na branch main, sem alterar os originais.
 
