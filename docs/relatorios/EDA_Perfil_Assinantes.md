@@ -64,7 +64,7 @@ A parcela ao ar livre tem dois picos, perto de 0,15 e de 0,85: a base se divide 
 
 **Quem não treinou (1.127) deve formar um grupo à parte, antes do K-Means.** Essas pessoas não têm parcela ao ar livre, e preencher com zero as confundiria com quem só treina em ambiente fechado.
 
-Esta é uma recomendação para o item 3.3, ainda sem aprovação do grupo.
+As três medidas foram adotadas na revisão do item 3.3 e aprovadas pela Gabriela Bueno no PR #4. O K-Means usa treinos válidos, parcela ao ar livre e tempo de assinatura; quem não treinou permanece em grupo separado.
 
 ## Limites
 
