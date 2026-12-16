@@ -11,8 +11,8 @@ O relatório é autônomo e pode ser aberto localmente no navegador após baixar
 - `docs/relatorios/`: relatórios técnicos das etapas 1, 2 e 3.
 - `saidas/dashboard/`: HTML final atualizado; `dados_agregados_para_html_final.json` é um agregado histórico do modelo antigo e não alimenta o HTML atual.
 - `saidas/segmentacao/`: métricas, perfis e cruzamentos da segmentação revisada; preferir estes arquivos aos agregados antigos de `saidas/etapa2/`.
-- `saidas/etapa2/`: métricas de seleção de K e perfis médios dos cinco clusters.
-- `saidas/etapa3/`: indicadores agregados de churn, plano, canal, tempo de assinatura, renovação, campanha e demais análises.
+- `saidas/segmentacao/`, `saidas/personas/` e `saidas/campanha/`: agregados vigentes da segmentação revisada, personas e experimento.
+- `saidas/etapa2/` e parte de `saidas/etapa3/`: artefatos históricos do modelo antigo K=5; não usar seus nomes ou tamanhos de cluster como resultado atual.
 - `src/etapa1/`, `src/eda/`, `src/segmentacao/` e `src/personas/`: scripts versionados de preparação, exploração, segmentação e caracterização.
 - `docs/`: enunciado e dicionário de dados originais, já existentes no repositório.
 
