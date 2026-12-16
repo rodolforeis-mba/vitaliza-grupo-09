@@ -6,6 +6,9 @@ Números lidos dos agregados publicados (saidas/dashboard/dados_agregados_para_h
  saidas/etapa3/churn_por_oportunidade_renovacao.csv) e gráficos de saidas/eda/.
 Execução: python src/apresentacao/mini_deck.py  ->  saidas/apresentacao/Vitaliza_Grupo8_mini_deck_EDA.pptx
 """
+if __name__ == "__main__":
+    raise SystemExit("Gerador histórico baseado em K=5. Use src/apresentacao/mini_deck_perfil_assinantes.py.")
+
 from pathlib import Path
 import json
 import pandas as pd
