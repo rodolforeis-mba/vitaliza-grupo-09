@@ -1,4 +1,6 @@
-"""Mini deck executivo da EDA e da segmentação (entrega de 15/11/2026, Grupo 8).
+"""LEGADO: mini deck da entrega de 15/11/2026, baseado no K-Means antigo K=5 e em churn.
+
+Não regenerar nem usar na entrega final. Use src/apresentacao/mini_deck_perfil_assinantes.py.
 
 Números lidos dos agregados publicados (saidas/dashboard/dados_agregados_para_html_final.json, saidas/etapa2/comparacao_k_2a8.csv,
  saidas/etapa3/churn_por_oportunidade_renovacao.csv) e gráficos de saidas/eda/.
