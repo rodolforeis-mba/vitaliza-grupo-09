@@ -69,6 +69,9 @@ def classificar_ativos_3009(assinaturas, usuarios, eventos, grupos):
         .drop_duplicates("user_id", keep="last")
     )
     pagantes_ids = set(ultimo_plano.loc[ultimo_plano["plano"].isin(["mensal", "anual"]), "user_id"])
+    sem_status = pagantes_ids - status_ids
+    if sem_status:
+        raise ValueError(f"{len(sem_status)} contas com plano pago não têm evento de status até o corte.")
 
     ids_contas = set(a["user_id"])
     ids_usuarios = set(usuarios["user_id"])
