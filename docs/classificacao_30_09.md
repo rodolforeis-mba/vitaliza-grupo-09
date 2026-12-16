@@ -2,12 +2,12 @@
 
 ## Regra de aplicação
 
-O modelo do item 3.3 foi ajustado na coorte pagante de 01/09/2026, com julho e agosto como janela comportamental. Para a fotografia de 30/09:
+O modelo do item 3.3 foi ajustado na coorte pagante de 01/09/2026, com julho e agosto como janela comportamental. O status e o plano em 30/09 são reconstruídos pelo último evento de início, renovação ou expiração anterior a 01/10/2026, com horários convertidos para Brasília. `assinaturas.csv` fornece a data histórica de início e a lista de contas; `status_atual` e `data_fim` do retrato de 01/10 não definem o status histórico. Para a fotografia de 30/09:
 
 1. Assinantes ainda ativos no corte e presentes na coorte de 01/09 mantêm o grupo atribuído pelo modelo revisado. Não se retreina nem se recalculam centroides nesta etapa de aplicação.
 2. Assinantes cuja assinatura começou entre 01/09 e 30/09 recebem a categoria **Novo em setembro · sem janela comparável**. Julho e agosto antecedem a assinatura; imputar zero criaria uma falsa evidência de inatividade.
 3. Assinantes ativos com início anterior a setembro e sem grupo na coorte de 01/09 interrompem a execução para investigação. O script não inventa uma classe para reativações ou inconsistências.
-4. Contas internas são excluídas pelo domínio `@vitaliza.com.br`, e apenas planos mensal/anual entram na população pagante, conforme `src/etapa1/regras.py`.
+4. Contas internas são excluídas pelo domínio `@vitaliza.com.br`; o plano vigente é o último evento com plano preenchido e apenas mensal/anual entram na população pagante.
 
 ## Execução
 
