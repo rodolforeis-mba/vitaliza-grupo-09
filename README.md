@@ -45,6 +45,10 @@ Enunciado e dicionário estão em `docs/` (PDFs e `docs/dicionario_dados.md`); a
 O plano de trabalho, as fontes, as regras de tratamento e as pendências estão em [docs/TRATATIVA_CASE.md](docs/TRATATIVA_CASE.md). Consulte esse arquivo ao continuar o case.
 
 
+## Modelo preditivo
+
+Modelo de saída em 60 dias, comparação, erros e regra de contato em [docs/relatorios/Modelo_Preditivo.md](docs/relatorios/Modelo_Preditivo.md). Para reproduzir: `python src/modelo/base.py`, `python src/modelo/treinar.py` e `python src/modelo/pontuar.py`, nessa ordem.
+
 ## Identificação atual do grupo
 
 **MBA Inteli · Grupo 8**

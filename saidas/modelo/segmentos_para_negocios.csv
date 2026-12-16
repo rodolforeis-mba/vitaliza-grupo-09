@@ -1,0 +1,88 @@
+persona,plano,situacao,decisao,canal_contato,oferta,grupo_teste,faixa,assinantes,score_medio,saidas_esperadas_60d
+Esporádicos ao ar livre,anual,"anual, renova depois de 60 dias",não contatar,,,,baixo,715,0.0,0.6651
+Esporádicos ao ar livre,anual,"anual, renova em 60 dias",contatar (piloto),CS,plano de treino personalizado ou pausa de até 60 dias,tratado,alto,8,0.4433,3.1858
+Esporádicos ao ar livre,anual,"anual, renova em 60 dias",contatar (piloto),CS,plano de treino personalizado ou pausa de até 60 dias,tratado,médio,9,0.156,1.0615
+Esporádicos ao ar livre,anual,"anual, renova em 60 dias",controle (sem contato),,,controle,alto,4,0.3786,1.5929
+Esporádicos ao ar livre,anual,"anual, renova em 60 dias",controle (sem contato),,,controle,médio,11,0.1406,1.2974
+Esporádicos ao ar livre,anual,"anual, renova em 60 dias",não contatar,,,,alto,5,0.3162,1.9912
+Esporádicos ao ar livre,anual,"anual, renova em 60 dias",não contatar,,,,baixo,95,0.0487,4.6341
+Esporádicos ao ar livre,anual,"anual, renova em 60 dias",não contatar,,,,médio,4,0.1452,0.4718
+Esporádicos ao ar livre,anual,"renovação desligada, vence depois de 60 dias",não contatar,,,,baixo,719,0.0014,0.4609
+Esporádicos ao ar livre,anual,"renovação desligada, vence em 60 dias",não contatar,,,,alto,261,0.978,252.9795
+Esporádicos ao ar livre,mensal,"mensal, renovação ligada",contatar,WhatsApp,desafio de 6 semanas,tratado,alto,121,0.2972,22.607
+Esporádicos ao ar livre,mensal,"mensal, renovação ligada",contatar,WhatsApp,desafio de 6 semanas,tratado,médio,14,0.1972,1.4112
+Esporádicos ao ar livre,mensal,"mensal, renovação ligada",contatar,push e e-mail,desafio de 6 semanas,tratado,baixo,142,0.0697,7.3988
+Esporádicos ao ar livre,mensal,"mensal, renovação ligada",contatar,push e e-mail,desafio de 6 semanas,tratado,médio,242,0.1441,24.3928
+Esporádicos ao ar livre,mensal,"mensal, renovação ligada",controle (sem contato),,,controle,alto,21,0.2663,3.9235
+Esporádicos ao ar livre,mensal,"mensal, renovação ligada",controle (sem contato),,,controle,baixo,14,0.0631,0.7295
+Esporádicos ao ar livre,mensal,"mensal, renovação ligada",controle (sem contato),,,controle,médio,31,0.1414,3.1247
+Esporádicos ao ar livre,mensal,"renovação desligada, vence em 60 dias",não contatar,,,,alto,11,0.9863,10.662
+Frequentes ao ar livre,anual,"anual, renova depois de 60 dias",não contatar,,,,baixo,1703,0.0,1.5842
+Frequentes ao ar livre,anual,"anual, renova em 60 dias",contatar (piloto),CS,plano de treino personalizado ou pausa de até 60 dias,tratado,alto,6,0.2666,2.3894
+Frequentes ao ar livre,anual,"anual, renova em 60 dias",contatar (piloto),CS,plano de treino personalizado ou pausa de até 60 dias,tratado,médio,37,0.1343,4.3641
+Frequentes ao ar livre,anual,"anual, renova em 60 dias",controle (sem contato),,,controle,alto,13,0.2369,5.177
+Frequentes ao ar livre,anual,"anual, renova em 60 dias",controle (sem contato),,,controle,médio,38,0.1378,4.4821
+Frequentes ao ar livre,anual,"anual, renova em 60 dias",não contatar,,,,baixo,168,0.0536,8.1951
+Frequentes ao ar livre,anual,"anual, renova em 60 dias",não contatar,,,,médio,12,0.1165,1.4154
+Frequentes ao ar livre,anual,"renovação desligada, vence depois de 60 dias",não contatar,,,,baixo,128,0.0032,0.0821
+Frequentes ao ar livre,anual,"renovação desligada, vence em 60 dias",não contatar,,,,alto,17,0.9674,16.4776
+Frequentes ao ar livre,mensal,"mensal, renovação ligada",contatar,WhatsApp,desafio de 6 semanas,tratado,alto,519,0.276,96.9674
+Frequentes ao ar livre,mensal,"mensal, renovação ligada",contatar,WhatsApp,desafio de 6 semanas,tratado,médio,28,0.1973,2.8223
+Frequentes ao ar livre,mensal,"mensal, renovação ligada",contatar,push e e-mail,desafio de 6 semanas,tratado,baixo,351,0.0727,18.2886
+Frequentes ao ar livre,mensal,"mensal, renovação ligada",contatar,push e e-mail,desafio de 6 semanas,tratado,médio,757,0.1468,76.3032
+Frequentes ao ar livre,mensal,"mensal, renovação ligada",controle (sem contato),,,controle,alto,52,0.2818,9.7154
+Frequentes ao ar livre,mensal,"mensal, renovação ligada",controle (sem contato),,,controle,baixo,40,0.0735,2.0842
+Frequentes ao ar livre,mensal,"mensal, renovação ligada",controle (sem contato),,,controle,médio,93,0.1477,9.3741
+Frequentes ao ar livre,mensal,"renovação desligada, vence em 60 dias",não contatar,,,,alto,40,0.9884,38.7708
+Novo em setembro,anual,"anual, renova depois de 60 dias",não contatar,,,,baixo,439,0.0001,0.4084
+Novo em setembro,anual,"renovação desligada, vence depois de 60 dias",não contatar,,,,baixo,4,0.0197,0.0026
+Novo em setembro,mensal,"mensal, renovação ligada",contatar,WhatsApp,desafio de 6 semanas,tratado,alto,263,0.2717,49.1376
+Novo em setembro,mensal,"mensal, renovação ligada",contatar,WhatsApp,desafio de 6 semanas,tratado,médio,8,0.1975,0.8064
+Novo em setembro,mensal,"mensal, renovação ligada",contatar,push e e-mail,desafio de 6 semanas,tratado,baixo,67,0.0838,3.491
+Novo em setembro,mensal,"mensal, renovação ligada",contatar,push e e-mail,desafio de 6 semanas,tratado,médio,287,0.1505,28.9287
+Novo em setembro,mensal,"mensal, renovação ligada",controle (sem contato),,,controle,alto,26,0.2945,4.8577
+Novo em setembro,mensal,"mensal, renovação ligada",controle (sem contato),,,controle,baixo,7,0.0653,0.3647
+Novo em setembro,mensal,"mensal, renovação ligada",controle (sem contato),,,controle,médio,32,0.146,3.2255
+Novo em setembro,mensal,"renovação desligada, vence em 60 dias",não contatar,,,,alto,15,0.9887,14.5391
+Novos,anual,"anual, renova depois de 60 dias",não contatar,,,,baixo,560,0.0,0.5209
+Novos,anual,"renovação desligada, vence depois de 60 dias",não contatar,,,,baixo,74,0.0154,0.0474
+Novos,mensal,"mensal, renovação ligada",contatar,WhatsApp,desafio de 6 semanas,tratado,alto,369,0.2987,68.9422
+Novos,mensal,"mensal, renovação ligada",contatar,WhatsApp,desafio de 6 semanas,tratado,médio,25,0.1974,2.5199
+Novos,mensal,"mensal, renovação ligada",contatar,push e e-mail,desafio de 6 semanas,tratado,baixo,92,0.0835,4.7936
+Novos,mensal,"mensal, renovação ligada",contatar,push e e-mail,desafio de 6 semanas,tratado,médio,399,0.1477,40.2179
+Novos,mensal,"mensal, renovação ligada",controle (sem contato),,,controle,alto,41,0.2664,7.6602
+Novos,mensal,"mensal, renovação ligada",controle (sem contato),,,controle,baixo,8,0.0746,0.4168
+Novos,mensal,"mensal, renovação ligada",controle (sem contato),,,controle,médio,43,0.1501,4.3343
+Novos,mensal,"renovação desligada, vence em 60 dias",não contatar,,,,alto,45,0.9879,43.6172
+Sem treino,anual,"anual, renova depois de 60 dias",não contatar,,,,alto,2,1.0,2.0
+Sem treino,anual,"anual, renova depois de 60 dias",não contatar,,,,baixo,452,0.0,0.4205
+Sem treino,anual,"anual, renova em 60 dias",contatar (piloto),CS,plano de treino personalizado ou pausa de até 60 dias,tratado,alto,18,0.3163,7.1681
+Sem treino,anual,"anual, renova em 60 dias",contatar (piloto),CS,plano de treino personalizado ou pausa de até 60 dias,tratado,médio,10,0.1447,1.1795
+Sem treino,anual,"anual, renova em 60 dias",controle (sem contato),,,controle,alto,23,0.3358,9.1593
+Sem treino,anual,"anual, renova em 60 dias",controle (sem contato),,,controle,médio,4,0.1532,0.4718
+Sem treino,anual,"anual, renova em 60 dias",não contatar,,,,alto,7,0.245,2.7876
+Sem treino,anual,"anual, renova em 60 dias",não contatar,,,,baixo,12,0.0729,0.5854
+Sem treino,anual,"anual, renova em 60 dias",não contatar,,,,médio,19,0.1598,2.241
+Sem treino,anual,"renovação desligada, vence depois de 60 dias",não contatar,,,,baixo,301,0.0008,0.1929
+Sem treino,anual,"renovação desligada, vence em 60 dias",não contatar,,,,alto,148,0.9773,143.452
+Sem treino,mensal,"mensal, renovação ligada",contatar,WhatsApp,desafio de 6 semanas,tratado,alto,7,0.3325,1.3078
+Sem treino,mensal,"mensal, renovação ligada",contatar,push e e-mail,desafio de 6 semanas,tratado,baixo,1,0.0628,0.0521
+Sem treino,mensal,"mensal, renovação ligada",contatar,push e e-mail,desafio de 6 semanas,tratado,médio,2,0.154,0.2016
+Sem treino,mensal,"mensal, renovação ligada",controle (sem contato),,,controle,alto,1,0.2343,0.1868
+Treino em ambiente fechado,anual,"anual, renova depois de 60 dias",não contatar,,,,baixo,1706,0.0,1.587
+Treino em ambiente fechado,anual,"anual, renova em 60 dias",contatar (piloto),CS,plano de treino personalizado ou pausa de até 60 dias,tratado,alto,2,0.3655,0.7965
+Treino em ambiente fechado,anual,"anual, renova em 60 dias",contatar (piloto),CS,plano de treino personalizado ou pausa de até 60 dias,tratado,médio,18,0.1239,2.1231
+Treino em ambiente fechado,anual,"anual, renova em 60 dias",controle (sem contato),,,controle,alto,1,0.3427,0.3982
+Treino em ambiente fechado,anual,"anual, renova em 60 dias",controle (sem contato),,,controle,médio,14,0.1218,1.6513
+Treino em ambiente fechado,anual,"anual, renova em 60 dias",não contatar,,,,baixo,279,0.0457,13.6098
+Treino em ambiente fechado,anual,"anual, renova em 60 dias",não contatar,,,,médio,2,0.1229,0.2359
+Treino em ambiente fechado,anual,"renovação desligada, vence depois de 60 dias",não contatar,,,,baixo,323,0.0012,0.2071
+Treino em ambiente fechado,anual,"renovação desligada, vence em 60 dias",não contatar,,,,alto,107,0.958,103.7119
+Treino em ambiente fechado,mensal,"mensal, renovação ligada",contatar,WhatsApp,desafio de 6 semanas,tratado,alto,137,0.2903,25.5964
+Treino em ambiente fechado,mensal,"mensal, renovação ligada",contatar,WhatsApp,desafio de 6 semanas,tratado,médio,9,0.1974,0.9072
+Treino em ambiente fechado,mensal,"mensal, renovação ligada",contatar,push e e-mail,desafio de 6 semanas,tratado,baixo,940,0.067,48.978
+Treino em ambiente fechado,mensal,"mensal, renovação ligada",contatar,push e e-mail,desafio de 6 semanas,tratado,médio,733,0.1371,73.8841
+Treino em ambiente fechado,mensal,"mensal, renovação ligada",controle (sem contato),,,controle,alto,13,0.3199,2.4289
+Treino em ambiente fechado,mensal,"mensal, renovação ligada",controle (sem contato),,,controle,baixo,85,0.0644,4.4289
+Treino em ambiente fechado,mensal,"mensal, renovação ligada",controle (sem contato),,,controle,médio,87,0.138,8.7693
+Treino em ambiente fechado,mensal,"renovação desligada, vence em 60 dias",não contatar,,,,alto,57,0.9739,55.2484

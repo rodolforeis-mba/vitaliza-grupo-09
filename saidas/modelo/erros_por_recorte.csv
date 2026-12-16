@@ -1,0 +1,11 @@
+recorte,assinantes,saidas,pct_saida,score_medio,auc_roc,auc_sem_renovacao_desligada,contatados,acertos,perdidos
+todos,14032,1469,10.4689,12.6009,0.9264,0.9032,1800,1001,468
+renovação ligada,11688,711,6.0832,8.5303,0.831,0.8255,1019,244,467
+renovação desligada,2344,758,32.3379,32.898,0.992,0.9921,781,757,1
+mensal,5746,844,14.6885,19.7709,0.7517,0.7132,1168,435,409
+mensal com renovação ligada,5511,612,11.1051,16.4064,0.6581,0.6612,933,203,409
+anual que renova em 60 dias,1346,617,45.8395,46.4044,0.9507,0.8389,630,564,53
+"anual que renova em 60 dias, renovação ligada",800,92,11.5,11.3488,0.7627,0.7521,84,39,53
+anual fora da renovação,6940,8,0.1153,0.1083,0.8221,0.7607,2,2,6
+controle da campanha de 10/08,3497,339,9.694,10.8711,0.9022,0.8903,386,191,148
+recebeu mensagem em 10/08,10281,876,8.5206,11.3345,0.9226,0.9012,1185,581,295

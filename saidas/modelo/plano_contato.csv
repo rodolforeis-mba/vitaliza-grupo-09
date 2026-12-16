@@ -1,0 +1,6 @@
+decisao,canal_contato,oferta,assinantes,score_medio,saidas_esperadas_60d,custo_contato_rs
+contatar,WhatsApp,desafio de 6 semanas,1500,0.2797,273.0254,600.0
+contatar,push e e-mail,desafio de 6 semanas,4013,0.1148,326.9303,40.13
+contatar (piloto),CS,plano de treino personalizado ou pausa de até 60 dias,108,0.2002,22.268,1944.0
+controle (sem contato),,,702,0.1661,89.8545,0.0
+não contatar,,,8430,0.086,723.8046,0.0
