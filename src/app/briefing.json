@@ -23,7 +23,7 @@
     "soa_certo": "Que tal um desafio novo? São 6 semanas, no seu ritmo. Abra o app e escolha por onde começar.",
     "soa_errado": "Sentimos sua falta! Não perca a última chance de conquistar o corpo dos sonhos."
   },
-  "5_dados_permitidos": ["persona", "faixa de risco", "plano", "uso", "objetivo declarado"],
+  "5_dados_permitidos": ["persona", "faixa de risco", "score de risco", "plano", "uso", "objetivo declarado"],
   "6_nunca_dizer": [
     "promessa de resultado físico ou de saúde",
     "pressão ou urgência",

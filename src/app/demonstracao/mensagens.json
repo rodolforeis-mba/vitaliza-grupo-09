@@ -1,0 +1,722 @@
+{
+ "A-004": {
+  "variante_a": {
+   "titulo": "",
+   "texto": "Um passo pequeno já é um começo. O desafio de 6 semanas está no app, para fazer do seu jeito. Vamos?"
+  },
+  "variante_b": {
+   "titulo": "",
+   "texto": "Que tal separar um momento só seu? Abra o app, conheça o desafio de 6 semanas e comece pelo mais simples."
+  },
+  "prompt": "cefeb3fba574",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-005": {
+  "variante_a": {
+   "titulo": "Escutar antes de propor",
+   "texto": "Pergunte se é um bom momento e o que a pessoa espera dos próximos meses. Se houver um objetivo, ofereça o plano de treino personalizado com uma primeira etapa fácil. Se a rotina mudou, ofereça a pausa de até 60 dias."
+  },
+  "variante_b": {
+   "titulo": "Rever o objetivo junto",
+   "texto": "Pergunte se o objetivo de antes ainda faz sentido. Se mudou, ofereça um plano de treino personalizado para o novo. Se a pessoa quiser respirar um pouco, explique a pausa de até 60 dias."
+  },
+  "prompt": "a66106de9363",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-009": {
+  "variante_a": {
+   "titulo": "",
+   "texto": "Boas-vindas! Se quiser uma ideia de por onde começar, o desafio de 6 semanas está no app. Vá no seu ritmo."
+  },
+  "variante_b": {
+   "titulo": "",
+   "texto": "Primeiros passos na Vitaliza: abra o app, entre no desafio de 6 semanas e comece pelo treino que mais combina com você."
+  },
+  "prompt": "a15e159fbcd6",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-012": {
+  "variante_a": {
+   "titulo": "Treinar do jeito que gosta",
+   "texto": "Pergunte qual treino deixa a pessoa mais satisfeita. Ofereça um plano de treino personalizado com mais do que ela gosta. Se ela quiser um tempo, explique a pausa de até 60 dias. Não fale de aparência nem de resultados."
+  },
+  "variante_b": {
+   "titulo": "Ouvir como está a experiência",
+   "texto": "Pergunte como tem sido usar a Vitaliza e o que poderia ser melhor. Anote a resposta. Ofereça o plano de treino personalizado se ajudar, ou a pausa de até 60 dias se a rotina pedir."
+  },
+  "prompt": "d78eee3057a9",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-013": {
+  "variante_a": {
+   "titulo": "",
+   "texto": "Boas-vindas à Vitaliza! Começar com companhia é mais gostoso. Chame alguém e entrem no desafio de 6 semanas pelo app."
+  },
+  "variante_b": {
+   "titulo": "",
+   "texto": "Que tal começar com um passo pequeno? Abra o app, conheça o desafio de 6 semanas e, se quiser, convide alguém para ir junto."
+  },
+  "prompt": "373c572702fd",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-016": {
+  "variante_a": {
+   "titulo": "",
+   "texto": "Que tal um desafio novo? São 6 semanas para evoluir no seu ritmo. Abra o app e entre."
+  },
+  "variante_b": {
+   "titulo": "",
+   "texto": "Seu próximo objetivo pode começar com um toque: abra o app e entre no desafio de 6 semanas."
+  },
+  "prompt": "7c88835bde40",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-019": {
+  "variante_a": {
+   "titulo": "Comece pelo mais simples",
+   "texto": "O desafio de 6 semanas vai no seu ritmo. Abra o app e dê o primeiro passo."
+  },
+  "variante_b": {
+   "titulo": "Um momento só seu",
+   "texto": "Em casa ou na academia, o desafio de 6 semanas cabe no seu dia. Veja no app."
+  },
+  "prompt": "48c92b7639e4",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-020": {
+  "variante_a": {
+   "titulo": "Treino bom é com companhia",
+   "texto": "Chame alguém e entrem no desafio de 6 semanas pelo app."
+  },
+  "variante_b": {
+   "titulo": "Quem vai com você?",
+   "texto": "O desafio de 6 semanas fica mais divertido em dupla. Veja no app."
+  },
+  "prompt": "59a213377ef5",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-022": {
+  "variante_a": {
+   "titulo": "Novo desafio no app",
+   "texto": "São 6 semanas, no seu ritmo. Escolha um lugar ao ar livre e comece."
+  },
+  "variante_b": {
+   "titulo": "Para onde vai o próximo treino?",
+   "texto": "Leve o desafio de 6 semanas com você. Abra o app e entre."
+  },
+  "prompt": "8bb2b1234c5d",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-025": {
+  "variante_a": {
+   "titulo": "Que tal variar os treinos?",
+   "texto": "Entre no desafio de 6 semanas e experimente algo novo, em casa ou na academia."
+  },
+  "variante_b": {
+   "titulo": "Sua rotina, um novo desafio",
+   "texto": "São 6 semanas para treinar do jeito que faz bem a você. Veja no app."
+  },
+  "prompt": "9a5607cf879f",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-026": {
+  "variante_a": {
+   "titulo": "",
+   "texto": "Um lugar ao ar livre, o seu ritmo e 6 semanas pela frente. Topa o desafio? Abra o app e comece pelo que for mais fácil."
+  },
+  "variante_b": {
+   "titulo": "",
+   "texto": "Que tal uma novidade para os seus treinos? O desafio de 6 semanas está no app. É só abrir e dar o primeiro passo."
+  },
+  "prompt": "a0d6135b7078",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-027": {
+  "variante_a": {
+   "titulo": "",
+   "texto": "Treinar junto deixa tudo mais leve. Que tal chamar alguém e entrar no desafio de 6 semanas? Abra o app e deem o primeiro passo."
+  },
+  "variante_b": {
+   "titulo": "",
+   "texto": "Tem um desafio de 6 semanas esperando por você e pela sua turma. Escolha um lugar ao ar livre, abra o app e comece no seu ritmo."
+  },
+  "prompt": "750c8a4fdc37",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-029": {
+  "variante_a": {
+   "titulo": "Conversar sobre o próximo objetivo",
+   "texto": "Pergunte o que a pessoa gostaria de alcançar nos próximos meses. Ofereça um plano de treino personalizado para esse objetivo. Só fale da pausa de até 60 dias se ela contar que vai precisar de um intervalo."
+  },
+  "variante_b": {
+   "titulo": "Entender o que falta no app",
+   "texto": "Pergunte do que a pessoa mais gosta no app e o que faria diferença nos treinos. Use a resposta para apresentar o plano de treino personalizado. Se o momento não for bom, há a pausa de até 60 dias."
+  },
+  "prompt": "77bafcd2f1a4",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-038": {
+  "variante_a": {
+   "titulo": "Entender a semana da pessoa",
+   "texto": "Pergunte como está a rotina e o que cabe nela hoje. Se a pessoa quiser algo mais simples, ofereça um plano de treino personalizado e leve. Se a agenda estiver cheia, ofereça a pausa de até 60 dias."
+  },
+  "variante_b": {
+   "titulo": "Voltar ao que dá prazer",
+   "texto": "Pergunte em que lugar ou momento a pessoa mais gosta de treinar. Sugira um plano de treino personalizado que parta daí. Se preferir parar por um tempo, apresente a pausa de até 60 dias."
+  },
+  "prompt": "dd7508acaf97",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-041": {
+  "variante_a": {
+   "titulo": "Um respiro na rotina",
+   "texto": "Comece leve: o desafio de 6 semanas está no app e vai no seu ritmo."
+  },
+  "variante_b": {
+   "titulo": "Hora de desacelerar",
+   "texto": "Separe um momento tranquilo e conheça o desafio de 6 semanas no app."
+  },
+  "prompt": "dd5f3047f9d0",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-046": {
+  "variante_a": {
+   "titulo": "Uma pausa no seu dia",
+   "texto": "Desligue um pouco e entre no desafio de 6 semanas, no seu ritmo. Está no app."
+  },
+  "variante_b": {
+   "titulo": "Treinar para desacelerar",
+   "texto": "O desafio de 6 semanas cabe naquele momento só seu. Abra o app e comece."
+  },
+  "prompt": "b18659f1fa2a",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-048": {
+  "variante_a": {
+   "titulo": "Que bom ter você aqui!",
+   "texto": "Quer uma ideia para começar? Abra o app e conheça o desafio de 6 semanas."
+  },
+  "variante_b": {
+   "titulo": "Seus primeiros passos",
+   "texto": "O desafio de 6 semanas é um jeito simples de começar, no seu ritmo."
+  },
+  "prompt": "b58c9b968e07",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-052": {
+  "variante_a": {
+   "titulo": "Falar de treinar junto",
+   "texto": "Pergunte se a pessoa prefere treinar sozinha ou com companhia. Ofereça um plano de treino personalizado que combine com esse jeito. Se a rotina mudou, ofereça a pausa de até 60 dias."
+  },
+  "variante_b": {
+   "titulo": "Entender a rotina",
+   "texto": "Pergunte quais dias e lugares funcionam melhor. Mostre que o plano de treino personalizado pode ser pensado para essa rotina. Se não for o momento, apresente a pausa de até 60 dias."
+  },
+  "prompt": "ba66158be6b8",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-054": {
+  "variante_a": {
+   "titulo": "Começo leve, sem perguntas difíceis",
+   "texto": "Pergunte como a Vitaliza pode ser útil agora. Não comente treinos. Se a pessoa quiser começar, ofereça um plano de treino personalizado bem simples. Se não for o momento, ofereça a pausa de até 60 dias."
+  },
+  "variante_b": {
+   "titulo": "Duas opções simples",
+   "texto": "Explique que a ligação é para ajudar e apresente duas opções: um plano de treino personalizado para dar o primeiro passo ou uma pausa de até 60 dias. Pergunte qual ajudaria mais e respeite a resposta."
+  },
+  "prompt": "2e13c5e26d3a",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-055": {
+  "variante_a": {
+   "titulo": "Ar livre combina com você?",
+   "texto": "Então conheça o desafio de 6 semanas. Abra o app e vá no seu ritmo."
+  },
+  "variante_b": {
+   "titulo": "Um tempo para você",
+   "texto": "Respire fundo e comece: o desafio de 6 semanas está no app."
+  },
+  "prompt": "ee215f308bbd",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-058": {
+  "variante_a": {
+   "titulo": "Trazer variedade",
+   "texto": "Pergunte se a pessoa gostaria de variar os treinos em casa ou na academia. Ofereça um plano de treino personalizado com novidades. Se ela quiser um tempo, explique a pausa de até 60 dias. Não fale de aparência."
+  },
+  "variante_b": {
+   "titulo": "Saber do que ela mais gosta",
+   "texto": "Peça que a pessoa conte qual treino ela repetiria sempre. Parta dele para oferecer o plano de treino personalizado. Se a agenda estiver difícil, ofereça a pausa de até 60 dias."
+  },
+  "prompt": "eb1c9cadb7df",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-062": {
+  "variante_a": {
+   "titulo": "Novo desafio no app",
+   "texto": "São 6 semanas para variar os treinos, em casa ou na academia. Vamos?"
+  },
+  "variante_b": {
+   "titulo": "Que tal uma novidade?",
+   "texto": "Abra o app e escolha por onde começar o desafio de 6 semanas."
+  },
+  "prompt": "ae34e858cde0",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-063": {
+  "variante_a": {
+   "titulo": "",
+   "texto": "Um objetivo novo para os próximos treinos: o desafio de 6 semanas. Faça onde preferir, no seu ritmo. Abra o app e entre."
+  },
+  "variante_b": {
+   "titulo": "",
+   "texto": "Pronto para subir um degrau? Abra o app e comece o desafio de 6 semanas, em casa ou na academia."
+  },
+  "prompt": "b728645a7882",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-064": {
+  "variante_a": {
+   "titulo": "",
+   "texto": "Que bom ter você na Vitaliza! Que tal começar com um desafio de 6 semanas? Abra o app e siga no seu ritmo."
+  },
+  "variante_b": {
+   "titulo": "",
+   "texto": "Começo bom pede um desafio bom: são 6 semanas para você descobrir o que mais gosta de fazer. Abra o app e entre."
+  },
+  "prompt": "5bf4200ef38a",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-066": {
+  "variante_a": {
+   "titulo": "",
+   "texto": "Que tal variar o treino? O desafio de 6 semanas traz um objetivo novo para a sua rotina. Abra o app e entre."
+  },
+  "variante_b": {
+   "titulo": "",
+   "texto": "Na academia ou em casa, um desafio de 6 semanas para evoluir no seu ritmo. É só abrir o app e começar."
+  },
+  "prompt": "9bd89f2aedea",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-068": {
+  "variante_a": {
+   "titulo": "Descobrir o que a pessoa busca",
+   "texto": "Pergunte o que a pessoa mais gosta nos treinos e o que gostaria de mudar. Não suponha um objetivo. Com a resposta, ofereça o plano de treino personalizado. Se ela precisar de um intervalo, há a pausa de até 60 dias."
+  },
+  "variante_b": {
+   "titulo": "Deixar a pessoa escolher",
+   "texto": "Diga que há duas formas de ajudar: um plano de treino personalizado ou uma pausa de até 60 dias. Pergunte qual faz mais sentido agora e siga a resposta dela."
+  },
+  "prompt": "bf7218ad0e52",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-071": {
+  "variante_a": {
+   "titulo": "Um desafio do seu jeito",
+   "texto": "São 6 semanas, no seu ritmo, onde você preferir treinar. Abra o app e entre."
+  },
+  "variante_b": {
+   "titulo": "Reserve um tempo para você",
+   "texto": "O desafio de 6 semanas está no app. Comece pelo treino de que mais gosta."
+  },
+  "prompt": "03ef927b4464",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-075": {
+  "variante_a": {
+   "titulo": "Perguntar se o momento é bom",
+   "texto": "Pergunte se a pessoa pode falar e como está a rotina. Deixe que ela conte o que quiser, sem comentar treinos. Se o momento estiver difícil, comece pela pausa de até 60 dias. Se ela quiser retomar um objetivo, ofereça o plano de treino personalizado."
+  },
+  "variante_b": {
+   "titulo": "Oferecer dois caminhos",
+   "texto": "Diga que a conversa é para ajudar no que fizer sentido agora. Apresente os dois caminhos com calma: um plano de treino personalizado, com começo leve, ou uma pausa de até 60 dias. Deixe a escolha com a pessoa."
+  },
+  "prompt": "18614f57c54b",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-076": {
+  "variante_a": {
+   "titulo": "Conversa curta, sem cobrança",
+   "texto": "Pergunte se é um bom momento e vá direto ao ponto: como a Vitaliza pode ajudar agora? Escute. Se a pessoa precisar de tempo, ofereça a pausa de até 60 dias. Se quiser recomeçar, ofereça um plano de treino personalizado com um primeiro passo simples."
+  },
+  "variante_b": {
+   "titulo": "Começar pela opção mais leve",
+   "texto": "Explique em uma frase que existe a pausa de até 60 dias para quando a rotina muda. Pergunte se ajudaria. Se a pessoa preferir treinar, apresente o plano de treino personalizado. Aceite um não com naturalidade."
+  },
+  "prompt": "eb0abf794fea",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-079": {
+  "variante_a": {
+   "titulo": "Treino como momento de descanso",
+   "texto": "Pergunte em que hora do dia a pessoa consegue ter um momento só dela. Ofereça um plano de treino personalizado que caiba nele, em casa ou na academia. Se a rotina estiver pesada, ofereça a pausa de até 60 dias."
+  },
+  "variante_b": {
+   "titulo": "Perguntar o que a ajuda a relaxar",
+   "texto": "Pergunte quais treinos são mais gostosos no fim do dia. Use a resposta para propor o plano de treino personalizado. Se a pessoa preferir um intervalo, apresente a pausa de até 60 dias."
+  },
+  "prompt": "7a0a1b500422",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-082": {
+  "variante_a": {
+   "titulo": "Falar de evolução",
+   "texto": "Pergunte qual é o próximo objetivo da pessoa ao ar livre. Ofereça um plano de treino personalizado para chegar lá no ritmo dela. Se ela mencionar viagem ou agenda cheia, apresente a pausa de até 60 dias."
+  },
+  "variante_b": {
+   "titulo": "Pedir a opinião dela",
+   "texto": "Pergunte o que tornaria os treinos mais interessantes. Ligue a resposta ao plano de treino personalizado. Fale da pausa de até 60 dias só se a pessoa pedir um intervalo."
+  },
+  "prompt": "5c02a07fd500",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-085": {
+  "variante_a": {
+   "titulo": "Um passo já vale",
+   "texto": "Abra o app e conheça o desafio de 6 semanas. Comece leve, no seu ritmo."
+  },
+  "variante_b": {
+   "titulo": "Que tal algo leve hoje?",
+   "texto": "O desafio de 6 semanas começa com um treino simples, onde você quiser."
+  },
+  "prompt": "7bd8a455f58d",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-087": {
+  "variante_a": {
+   "titulo": "Boas-vindas à Vitaliza!",
+   "texto": "Comece com companhia: chame alguém para o desafio de 6 semanas. Está no app."
+  },
+  "variante_b": {
+   "titulo": "Bora começar junto?",
+   "texto": "Convide alguém e conheçam o desafio de 6 semanas no app."
+  },
+  "prompt": "525c7acf06a4",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-092": {
+  "variante_a": {
+   "titulo": "Ir direto ao que interessa",
+   "texto": "Pergunte o que mais ajudaria a pessoa a evoluir agora. Ofereça o plano de treino personalizado a partir dessa resposta. Se ela falar de viagem, trabalho ou cansaço, apresente a pausa de até 60 dias."
+  },
+  "variante_b": {
+   "titulo": "Saber o que a faria aproveitar mais",
+   "texto": "Comece perguntando o que falta no app para ela. Ouça sem se defender. Mostre como o plano de treino personalizado pode atender ao pedido. Deixe a pausa de até 60 dias como alternativa."
+  },
+  "prompt": "a983051cfdd6",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-098": {
+  "variante_a": {
+   "titulo": "Ajudar a planejar os treinos",
+   "texto": "Pergunte como a pessoa decide o treino de cada dia. Se ela quiser mais direção, ofereça o plano de treino personalizado e combine o objetivo. Se preferir um intervalo, explique a pausa de até 60 dias."
+  },
+  "variante_b": {
+   "titulo": "Ouvir a experiência com o app",
+   "texto": "Comece pedindo a opinião da pessoa: o que funciona bem e o que poderia ajudar mais. Ofereça o plano de treino personalizado ligado ao que ela disser. A pausa de até 60 dias entra só se fizer sentido."
+  },
+  "prompt": "a1ea3a91a269",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-099": {
+  "variante_a": {
+   "titulo": "",
+   "texto": "Um desafio de 6 semanas para curtir cada treino do seu jeito. Abra o app, entre e comece no seu ritmo 🙂"
+  },
+  "variante_b": {
+   "titulo": "",
+   "texto": "Ar livre, seu ritmo e um desafio de 6 semanas. Que tal reservar esse tempo para você? É só abrir o app e entrar."
+  },
+  "prompt": "3e81cccb45e5",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-100": {
+  "variante_a": {
+   "titulo": "Pronto para variar?",
+   "texto": "O desafio de 6 semanas traz um objetivo novo para os seus treinos. Veja no app."
+  },
+  "variante_b": {
+   "titulo": "6 semanas pela frente",
+   "texto": "Em casa ou na academia, entre no desafio e siga no seu ritmo."
+  },
+  "prompt": "c93170767916",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-105": {
+  "variante_a": {
+   "titulo": "",
+   "texto": "Boas-vindas à Vitaliza! Para começar do seu jeito, entre no desafio de 6 semanas. Abra o app e dê o primeiro passo."
+  },
+  "variante_b": {
+   "titulo": "",
+   "texto": "Um bom começo é aquele que combina com você. No app tem um desafio de 6 semanas para fazer no seu ritmo. Vamos?"
+  },
+  "prompt": "e1b08eda6d96",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-107": {
+  "variante_a": {
+   "titulo": "",
+   "texto": "Topa um desafio? São 6 semanas, no seu ritmo. Abra o app e comece pelo primeiro treino."
+  },
+  "variante_b": {
+   "titulo": "",
+   "texto": "Todo objetivo começa pequeno. Abra o app e dê o primeiro passo no desafio de 6 semanas."
+  },
+  "prompt": "020cdf82f752",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-118": {
+  "variante_a": {
+   "titulo": "",
+   "texto": "Criar uma rotina fica mais fácil com um bom motivo. Que tal o desafio de 6 semanas? Abra o app e entre no seu ritmo."
+  },
+  "variante_b": {
+   "titulo": "",
+   "texto": "6 semanas para encontrar o jeito de treinar que combina com o seu dia. O desafio está no app, é só entrar."
+  },
+  "prompt": "0b64b83ef1ae",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-119": {
+  "variante_a": {
+   "titulo": "Que tal um passo novo?",
+   "texto": "O desafio de 6 semanas cabe no seu ritmo. Abra o app e comece com um passo pequeno."
+  },
+  "variante_b": {
+   "titulo": "Um desafio ao ar livre",
+   "texto": "São 6 semanas para aproveitar do seu jeito. Veja o desafio no app."
+  },
+  "prompt": "70ee9384433b",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-121": {
+  "variante_a": {
+   "titulo": "Ouvir primeiro, oferecer depois",
+   "texto": "Pergunte como a pessoa gosta de treinar e o que ela quer melhorar. Escute sem corrigir. Se ela tiver um objetivo, ofereça um plano de treino personalizado que comece com um passo pequeno. Se a rotina estiver apertada, ofereça uma pausa de até 60 dias."
+  },
+  "variante_b": {
+   "titulo": "Começar pelo objetivo",
+   "texto": "Abra perguntando qual seria um bom próximo objetivo ao ar livre. A partir da resposta, apresente o plano de treino personalizado. Se a pessoa disser que precisa de um tempo, fale da pausa de até 60 dias, sem insistir."
+  },
+  "prompt": "8a0d4db0f5bc",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-122": {
+  "variante_a": {
+   "titulo": "",
+   "texto": "Que bom ter você aqui! O desafio de 6 semanas é um jeito simples de começar. Abra o app e dê o primeiro passo."
+  },
+  "variante_b": {
+   "titulo": "",
+   "texto": "Chegou agora? Comece leve: um desafio de 6 semanas, no seu ritmo e do seu jeito. É só abrir o app."
+  },
+  "prompt": "fcf45e8a5f04",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-123": {
+  "variante_a": {
+   "titulo": "Pronto para um objetivo novo?",
+   "texto": "Entre no desafio de 6 semanas e evolua no seu ritmo. É só abrir o app."
+  },
+  "variante_b": {
+   "titulo": "6 semanas, do seu jeito",
+   "texto": "O desafio está no app. Escolha por onde começar."
+  },
+  "prompt": "c13bf5ae768f",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-129": {
+  "variante_a": {
+   "titulo": "",
+   "texto": "Pronto para um novo objetivo? O desafio de 6 semanas é um bom jeito de evoluir no seu ritmo. Abra o app e comece."
+  },
+  "variante_b": {
+   "titulo": "",
+   "texto": "6 semanas, um desafio e você no comando do ritmo. Dê o primeiro passo hoje: abra o app e entre."
+  },
+  "prompt": "a7b1f9a7b199",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ }
+}

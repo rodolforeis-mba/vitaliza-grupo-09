@@ -1,9 +1,10 @@
 """T5 · Mensagem personalizada: prompt dinâmico, chamada ao Claude Haiku 5.5 e validação do texto.
 
-A IA recebe só persona, faixa de risco, plano, uso e objetivo declarado. Nome, e-mail e identificador
+A IA recebe só persona, faixa e score de risco arredondado, plano, uso e objetivo declarado. Nome, e-mail e identificador
 nunca entram: dados_permitidos() monta o que é enviado campo a campo e ignora o resto da linha.
 O conteúdo do briefing fica em briefing.json, que Negócios pode editar sem mexer no código.
 """
+import hashlib
 import json
 import os
 import re
@@ -49,7 +50,8 @@ def uso(l):
 
 def dados_permitidos(l):
     """Tudo o que sai do computador sobre a pessoa. Lista fechada: campo novo só entra se for escrito aqui."""
-    return {'persona': l['persona'], 'faixa de risco': FAIXAS[l['faixa']], 'plano': l['plano'], 'uso': uso(l),
+    return {'persona': l['persona'], 'faixa de risco': FAIXAS[l['faixa']], 'score de risco': f"{100 * l['score']:.0f}%",
+            'plano': l['plano'], 'uso': uso(l),
             'objetivo declarado': OBJETIVOS.get(l['objetivo'], 'não informado')}
 
 
@@ -85,6 +87,11 @@ Objetivo: {b['2_objetivo'][l['oferta']]}
 Oferta: {l['oferta']}
 Canal: {l['canal_contato']}, {c['formato']}
 Limites por variante: {titulo}; texto com até {c['texto_max']} caracteres."""
+
+
+def impressao(l):
+    """Identifica o prompt usado. Se o briefing ou os dados mudarem, a mensagem salva deixa de corresponder."""
+    return hashlib.sha256((instrucao() + pedido(l)).encode()).hexdigest()[:12]
 
 
 def validar(v, canal, b=BRIEFING):
@@ -151,7 +158,7 @@ def gerar(l, cliente=None):
             break
         conteudo = (f'{texto}\n\nUma versão anterior foi reprovada. Escreva outra, sem estes problemas:\n{m.model_dump_json()}\n'
                     + '\n'.join(f'- {n}: {e}' for n, es in erros.items() for e in es))
-    return {**m.model_dump(), 'erros': erros, 'tentativas': tentativa, 'tokens_entrada': entrada, 'tokens_saida': saida,
+    return {**m.model_dump(), 'prompt': impressao(l), 'erros': erros, 'tentativas': tentativa, 'tokens_entrada': entrada, 'tokens_saida': saida,
             'custo_rs': (entrada * US_ENTRADA + saida * US_SAIDA) * CAMBIO, 'modelo': MODELO}
 
 

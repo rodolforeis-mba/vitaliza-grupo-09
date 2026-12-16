@@ -10,7 +10,7 @@ Na raiz do projeto, com o ambiente ativado e as dependências instaladas:
 python -m marimo run src/app/app.py
 ```
 
-O app abre sem chave e sem os dados brutos. A chave (`ANTHROPIC_API_KEY`, no arquivo `.env`, que fica fora do Git) só é necessária para gerar mensagens novas com a IA.
+O app abre sem chave e sem os dados brutos. A chave (`ANTHROPIC_API_KEY`, no arquivo `.env`, que fica fora do Git) só é necessária para gerar mensagens novas. Sem ela, o botão "Gerar com IA" não aparece.
 
 ## O que acontece na tela
 
@@ -35,10 +35,11 @@ O app abre sem chave e sem os dados brutos. A chave (`ANTHROPIC_API_KEY`, no arq
 
 | Item | Definição |
 |---|---|
-| Modelo | Claude Haiku 5.5 |
+| Mensagens do app | 90 textos, duas variantes para cada uma das 45 pessoas com contato. Escritos pelo Claude Opus 5.5 no Claude Code, com o prompt do app, sem chamada à API |
+| Geração ao vivo (opcional) | Claude Haiku 5.5 pela API, com a chave no `.env` |
 | Briefing | `src/app/briefing.json`, com os sete campos da Aula 9. **Rascunho: aguarda validação de Negócios** |
-| Muda a cada pessoa | Persona, faixa de risco, plano, uso, objetivo declarado, oferta e canal |
-| Não é enviado | Nome, e-mail, ID, idade, score exato e contagem exata de treinos |
+| Muda a cada pessoa | Persona, faixa de risco, score arredondado, plano, uso, objetivo declarado, oferta e canal |
+| Não é enviado | Nome, e-mail, ID, idade e contagem exata de treinos |
 | Conferência | Limite de caracteres, termos proibidos e presença da oferta. Se reprovar, a IA tem uma chance de corrigir; se reprovar de novo, o problema aparece na tela |
 | Aviso | "Mensagem automática da Vitaliza", com a saída da lista, acrescentado pelo código |
 
@@ -58,12 +59,14 @@ São 135 assinantes, sem ID nem datas e com valores arredondados. Cada um perten
 | `src/app/mensagem.py` | Prompt, chamada à IA e conferência |
 | `src/app/briefing.json` | Conteúdo do briefing, editável por Negócios |
 | `src/app/amostra.py` | Gera a amostra e os pesos em `src/app/demonstracao/` |
-| `src/app/pregerar.py` | Gera e salva as mensagens da amostra (precisa da chave) |
+| `src/app/demonstracao/mensagens.json` | Mensagens já geradas |
+| `src/app/pregerar.py` | Opcional: gera pela API as mensagens da amostra |
 | `tests/test_app.py` | Testes |
 
 ## Limites
 
-- Nenhuma mensagem real foi gerada ainda: falta a chave. Até lá, o app mostra um texto fixo, identificado como "sem IA".
-- O custo por mensagem (R$ 0,0016) ainda é premissa; `pregerar.py` informa o valor medido.
+- A chamada à API está escrita e testada com respostas simuladas, mas nunca foi feita com uma chave real.
+- Cada mensagem salva vale para o prompt com que foi escrita. Na simulação, ou se o briefing mudar, o app mostra um texto fixo, identificado como tal.
+- O custo por mensagem (R$ 0,0016) é premissa para o uso da API; não foi medido.
 - O modelo exagera o risco nos planos mensais. O app avisa quando isso acontece.
 - A regra e o briefing são provisórios até a validação de Negócios.

@@ -70,5 +70,5 @@ def taxa_observada(l):
 
 
 def mensagens_prontas():
-    """Mensagens geradas antes pela IA (pregerar.py), para o app funcionar sem chave."""
+    """Mensagens já geradas pela IA, para o app funcionar sem chave."""
     return json.loads(MENSAGENS.read_text(encoding='utf-8')) if MENSAGENS.exists() else {}

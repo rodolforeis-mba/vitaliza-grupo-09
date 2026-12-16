@@ -186,8 +186,11 @@ def _(M, atual, gerar, mo, prontas, simulado):
     aviso, resultado, origem = None, None, ""
     if atual["canal_contato"]:
         resultado, origem = M.texto_modelo(atual), "Texto fixo do grupo, sem IA"
-        if atual["codigo"] in prontas and not simulado:
-            resultado, origem = prontas[atual["codigo"]], "Gerada antes pela IA"
+        _salva = prontas.get(atual["codigo"], {})
+        if _salva.get("prompt") == M.impressao(atual):  # vale só para os dados e o briefing com que foi escrita
+            resultado, origem = _salva, "Gerada antes pela IA, sem chamada à API"
+        elif simulado:
+            origem = "Texto fixo do grupo: a mensagem salva não vale para a simulação"
         if gerar.value:
             try:
                 with mo.status.spinner("Escrevendo as duas variantes"):
@@ -225,7 +228,7 @@ def _(M, atual, aviso, campos, gerar, html, mo, origem):
             mo.md("Só o que está abaixo. Nome, e-mail, ID, idade e contagens exatas não são enviados."),
             mo.md(f"**Muda a cada pessoa**\n\n```text\n{M.pedido(atual)}\n```"), mo.md(f"**Igual para todos**\n\n```text\n{M.instrucao()}\n```")])})
         b_mensagem = mo.Html(f"""<div class="vt vt-cartao"><div class="vt-linha" style="justify-content:space-between;align-items:center">
-          <div><p class="forte">{'Roteiro da ligação' if _canal == 'CS' else 'Mensagem'}</p><p class="apoio">{origem}</p></div>{gerar}</div>
+          <div><p class="forte">{'Roteiro da ligação' if _canal == 'CS' else 'Mensagem'}</p><p class="apoio">{origem}</p></div>{gerar if M.tem_chave() else ""}</div>
           {aviso if aviso is not None else ''}<div class="vt-conversa">{''.join(_balao(v, n) for v, n in zip(_vs, _nomes))}</div>
           <p class="apoio">Revise antes de usar. O app não envia nada.</p>{_editar}{_ia}</div>""")
     else:

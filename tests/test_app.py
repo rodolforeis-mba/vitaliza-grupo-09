@@ -81,7 +81,7 @@ class TestMensagem(unittest.TestCase):
     def test_prompt_muda_com_segmento_risco_e_uso(self):
         l = linha('WhatsApp')
         base = M.pedido(l)
-        for campo, valor in [('persona', 'Sem treino' if l['persona'] != 'Sem treino' else 'Novos'), ('faixa', 'baixo'), ('plano', 'anual'),
+        for campo, valor in [('persona', 'Sem treino' if l['persona'] != 'Sem treino' else 'Novos'), ('faixa', 'baixo'), ('score', 0.99), ('plano', 'anual'),
                              ('treinos_30d', 20 if l['treinos_30d'] < 13 else 0), ('objetivo', 'mente' if l['objetivo'] != 'mente' else 'social')]:
             self.assertNotEqual(base, M.pedido({**l, campo: valor}), campo)
 
@@ -91,6 +91,18 @@ class TestMensagem(unittest.TestCase):
             M.pedido(l)
             m = M.texto_modelo(l)['variante_a']
             self.assertEqual(M.validar(M.Variante(**m), l['canal_contato']), [])
+
+    def test_mensagens_salvas_valem_para_o_prompt_atual(self):
+        prontas, contatos = N.mensagens_prontas(), X[X.canal_contato.ne('')]
+        self.assertEqual(set(prontas), set(contatos.codigo))
+        textos = []
+        for l in contatos.to_dict('records'):
+            m = prontas[l['codigo']]
+            self.assertEqual(m['prompt'], M.impressao(l), l['codigo'])
+            for v in ('variante_a', 'variante_b'):
+                self.assertEqual(M.validar(M.Variante(**m[v]), l['canal_contato']), [], l['codigo'])
+                textos.append(m[v]['texto'])
+        self.assertEqual(len(textos), len(set(textos)))
 
     def test_sem_contato_nao_gera(self):
         with self.assertRaises(M.SemMensagem):
