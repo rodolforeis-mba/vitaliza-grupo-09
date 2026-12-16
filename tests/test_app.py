@@ -59,13 +59,13 @@ class TestAmostra(unittest.TestCase):
 class TestSimulacao(unittest.TestCase):
     def test_sem_mudanca_mantem_o_score(self):
         for l in X.head(30).to_dict('records'):
-            s = N.simular(l, l['treinos_30d'], l['sessoes_app_mes'], l['renovacao_desligada'], l['recusas_90d'])
+            s = N.simular(l, l['treinos_30d'], l['sessoes_app_mes'], l['renovacao_desligada'])
             self.assertAlmostEqual(s['score'], l['score'], places=3)
             self.assertEqual(s['decisao'], l['decisao'])
 
     def test_desligar_a_renovacao_tira_do_contato(self):
         l = linha('WhatsApp')
-        s = N.simular(l, l['treinos_30d'], l['sessoes_app_mes'], True, False)
+        s = N.simular(l, l['treinos_30d'], l['sessoes_app_mes'], True)
         self.assertEqual((s['decisao'], s['canal_contato']), ('não contatar', ''))
         self.assertGreater(s['score'], l['score'])
 

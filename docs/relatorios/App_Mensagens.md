@@ -19,7 +19,7 @@ O app abre sem chave e sem os dados brutos. A chave (`ANTHROPIC_API_KEY`, no arq
 1. **Lista:** pessoas da amostra, do maior para o menor risco, com filtros de decisão e risco.
 2. **Decisão:** o que fazer, com qual oferta e por quê. Vem da regra em `src/modelo/regra_contato.json`.
 3. **Risco e motivos:** o modelo roda na hora. Junto do score aparece quantas pessoas parecidas saíram no teste.
-4. **Simulação:** mudar treinos, uso do app, renovação ou cobrança refaz o risco e a decisão. Mostra associação, não causa.
+4. **Simulação:** mudar treinos, uso do app ou renovação refaz o risco e a decisão. Mostra associação, não causa. Cobrança recusada ficou de fora porque o modelo erra a direção desse efeito.
 5. **Mensagem:** aparece como o cliente veria. O texto pode ser editado, e a conferência acompanha a digitação. O app não envia nada.
 
 **Aba Plano do mês:** contatos, custo e saídas esperadas na base inteira.

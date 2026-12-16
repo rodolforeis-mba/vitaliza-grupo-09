@@ -108,6 +108,7 @@ Os valores ficam em [`regra_contato.json`](../../src/modelo/regra_contato.json) 
 - O modelo aprendeu com um único período (junho e julho). A saída do mensal caiu de 20,8% no treino para 14,7% no teste; vale treinar de novo a cada trimestre.
 - Score baixo no anual longe da renovação quer dizer "não sai em 60 dias", e não "está satisfeito". Há 1.549 anuais com a renovação já desligada que vencem depois dessa janela.
 - Os mapas de calor, os posts e o texto dos chamados não entraram. O objetivo 5 do case, que mede o ganho dessas fontes, fica em aberto. Do texto, só o objetivo declarado entrou, pela classificação do item 3.2.
+- Cobrança recusada entra no modelo com o sinal trocado: o peso reduz o risco, mas, entre os mensais com renovação ligada, quem teve recusa saiu mais (19,6% contra 10,7% no teste). Há só 238 casos no treino. Por isso, não deve ser usada para explicar o risco de ninguém nem no simulador do app. Vale rever a variável no próximo treino.
 - Idade e objetivo entram no modelo com peso pequeno, mas não aparecem como motivo nem devem ir para a mensagem.
 
 ## Como reproduzir

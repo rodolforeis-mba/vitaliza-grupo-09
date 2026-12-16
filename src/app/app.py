@@ -132,15 +132,14 @@ def _(desfeitas, mo, original):
     s_treinos = mo.ui.slider(0, 30, value=int(original["treinos_30d"]), label="Treinos nos últimos 30 dias", show_value=True)
     s_app = mo.ui.slider(0, 60, value=min(60, int(original["sessoes_app_mes"])), label="Aberturas do app no mês", show_value=True)
     s_renova = mo.ui.switch(value=bool(original["renovacao_desligada"]), label="Desligou a renovação automática")
-    s_recusa = mo.ui.switch(value=bool(original["recusas_90d"]), label="Teve cobrança recusada em 90 dias")
-    return s_app, s_recusa, s_renova, s_treinos
+    return s_app, s_renova, s_treinos
 
 
 @app.cell(hide_code=True)
-def _(N, original, s_app, s_recusa, s_renova, s_treinos):
+def _(N, original, s_app, s_renova, s_treinos):
     simulado = (s_treinos.value != int(original["treinos_30d"]) or s_app.value != min(60, int(original["sessoes_app_mes"]))
-                or s_renova.value != bool(original["renovacao_desligada"]) or s_recusa.value != bool(original["recusas_90d"]))
-    atual = N.simular(original, s_treinos.value, s_app.value, s_renova.value, s_recusa.value) if simulado else original
+                or s_renova.value != bool(original["renovacao_desligada"]))
+    atual = N.simular(original, s_treinos.value, s_app.value, s_renova.value) if simulado else original
     return atual, simulado
 
 
@@ -237,10 +236,10 @@ def _(M, atual, aviso, campos, gerar, html, mo, origem):
 
 
 @app.cell(hide_code=True)
-def _(desfazer, mo, s_app, s_recusa, s_renova, s_treinos):
+def _(desfazer, mo, s_app, s_renova, s_treinos):
     _voltar = mo.ui.button(label="Desfazer simulação", on_click=lambda _: desfazer(lambda n: n + 1))
     b_simular = mo.accordion({"Simular uma mudança de comportamento": mo.vstack([
-        s_treinos, s_app, mo.hstack([s_renova, s_recusa], justify="start", gap=2, wrap=True), _voltar,
+        s_treinos, s_app, s_renova, _voltar,
         mo.md("O risco e a decisão são recalculados. A simulação mostra o que anda junto com a saída; não prova que mudar o comportamento evita o cancelamento."),
     ])})
     return (b_simular,)

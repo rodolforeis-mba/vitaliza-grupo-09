@@ -51,13 +51,13 @@ def carregar_amostra():
     return pontuar(pd.read_csv(DEMO / 'amostra.csv'))
 
 
-def simular(pessoa, treinos_30d, sessoes_app, renovacao_desligada, recusa):
+def simular(pessoa, treinos_30d, sessoes_app, renovacao_desligada):
     """Muda o comportamento da pessoa e roda tudo de novo. Os campos que dependem dos treinos acompanham."""
     p = dict(pessoa)
     if treinos_30d != p['treinos_30d']:
         p['dias_sem_treinar'] = max(p['dias_sem_treinar'], 30) if treinos_30d == 0 else min(p['dias_sem_treinar'], round(30 / treinos_30d))
     total = treinos_30d + p['treinos_31_60d']
-    p.update(treinos_30d=treinos_30d, sessoes_app_mes=sessoes_app, renovacao_desligada=int(renovacao_desligada), recusas_90d=int(recusa),
+    p.update(treinos_30d=treinos_30d, sessoes_app_mes=sessoes_app, renovacao_desligada=int(renovacao_desligada),
              queda_treinos=(p['treinos_31_60d'] - treinos_30d) / (total + 2), sem_treino_60d=int(total == 0))
     return pontuar(pd.DataFrame([p])).iloc[0].to_dict()
 
