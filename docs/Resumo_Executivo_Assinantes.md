@@ -1,7 +1,8 @@
 # Vitaliza | Quem são os assinantes?
 
 **Resumo executivo · Grupo 8 · corte de dados: 30/09/2026**  
-**Coorte analisada para segmentação:** 14.319 assinantes pagantes em 01/09/2026.
+**Coorte analisada para segmentação:** 14.319 assinantes pagantes em 01/09/2026.  
+**Fontes agregadas:** [perfil geral](../saidas/eda/perfil_assinantes/perfil.csv), [perfil dos grupos](../saidas/segmentacao/perfil_grupos.csv), [descritores](../saidas/segmentacao/descritores_grupos.csv) e [saída por momento da renovação](../saidas/personas/saida_por_momento.csv).
 
 ## A base antes dos grupos
 
