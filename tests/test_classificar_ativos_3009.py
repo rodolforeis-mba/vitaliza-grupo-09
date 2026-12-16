@@ -20,6 +20,7 @@ class TestClassificarAtivos3009(unittest.TestCase):
         })
         self.eventos = pd.DataFrame([
             ["antigo", "assinatura_iniciada", "2026-02-01T10:00:00", "mensal"],
+            ["antigo", "renovacao_automatica_desligada", "2026-09-10T10:00:00", ""],
             ["novo", "assinatura_iniciada", "2026-09-15T10:00:00", "anual"],
             ["saiu", "assinatura_iniciada", "2026-01-01T10:00:00", "mensal"],
             ["saiu", "assinatura_expirada", "2026-09-20T10:00:00", ""],
