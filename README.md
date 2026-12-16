@@ -1,6 +1,6 @@
 # Projeto Vitaliza · grupo 8
 
-Projeto do MBA IA for Business do Inteli para estudar a saída de assinantes da Vitaliza e identificar oportunidades de retenção. Data de corte das análises: 30/09/2026.
+Projeto do MBA IA for Business do Inteli para descrever os assinantes da Vitaliza, explorar seus comportamentos, formar segmentos e traduzir os perfis em oportunidades de produto, conteúdo e comunicação. Churn e retenção entram como leitura adicional. Data de corte das análises: 30/09/2026.
 
 ## Estrutura
 
