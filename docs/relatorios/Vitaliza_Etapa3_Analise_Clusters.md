@@ -1,4 +1,6 @@
-# Vitaliza | Etapa 3: análise e interpretação dos cinco clusters
+# HISTÓRICO — análise do modelo original | Vitaliza Etapa 3: interpretação dos cinco clusters
+
+> Este documento usa os clusters antigos de K=5 e está superado pela correção do item 3.3. Não usar seus nomes, tamanhos ou taxas como resultado vigente. Consulte [Segmentacao_KMeans_3_3.md](Segmentacao_KMeans_3_3.md) e [Personas_3_4.md](Personas_3_4.md).
 **Situação: item 3 concluído em 07/11/2026.** A apresentação HTML permanece exclusiva da etapa 4. **Não houve alteração no GitHub nem nos dados brutos.**
 
 ## 1. Pergunta de negócio e método
