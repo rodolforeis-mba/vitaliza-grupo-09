@@ -1,4 +1,6 @@
-"""Etapa 2 · reprodução da coorte de 01/09/2026 e do K-Means com K=5, a partir de dados/brutos/.
+"""LEGADO: reprodução do modelo original K=5 com sete variáveis. Não usar na entrega corrigida.
+
+A versão vigente está em src/segmentacao/kmeans_3_3.py.
 
 Segue a especificação de docs/relatorios/Vitaliza_Etapa1_Concluida.md e Vitaliza_Etapa2_Modelagem_KMeans.md
 (coorte, sete variáveis, log1p com limites do p99,5, StandardScaler, KMeans k-means++, n_init=20, random_state=42).
@@ -96,8 +98,4 @@ def conferir(co):
 
 
 if __name__ == '__main__':
-    base = kmeans(treinos_validos(uso_bi(coorte())))
-    conferir(base)
-    OUT.mkdir(parents=True, exist_ok=True)
-    base.to_csv(OUT / 'coorte_setembro_clusters.csv', index=False)
-    print(f'salvo dados/processados/coorte_setembro_clusters.csv: {len(base):,} linhas')
+    raise SystemExit('Script histórico do modelo K=5. Use src/segmentacao/kmeans_3_3.py para a segmentação vigente.')
