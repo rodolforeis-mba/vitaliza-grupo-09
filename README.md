@@ -53,7 +53,7 @@ Integrantes (ordem alfabética): **Gabriel, Gabriela, Rodolfo, Tarsila e Thiago*
 
 [Relatório HTML interativo do Vitaliza](saidas/dashboard/Vitaliza_Relatorio_Final_Interativo.html).
 
-[Resumo executivo — quem são os assinantes](docs/Resumo_Executivo_Assinantes.md) · [Matriz de aderência à correção do professor](docs/matriz_aderencia_professor.md) · [Regra de classificação da base ativa em 30/09](docs/classificacao_30_09.md).
+[Resumo executivo — quem são os assinantes](docs/Resumo_Executivo_Assinantes.md) · [Matriz de aderência à correção do professor](docs/matriz_aderencia_professor.md) · [Regra de classificação da base ativa em 30/09](docs/classificacao_30_09.md) · [Registro verificável de uso de IA](docs/registro_uso_ia.md).
 
 Para gerar o novo mini deck, use `python src/apresentacao/mini_deck_perfil_assinantes.py`. O gerador antigo `src/apresentacao/mini_deck.py` e o PPTX `Vitaliza_Grupo8_mini_deck_EDA.pptx` são históricos e não devem ser usados na entrega final.
 
