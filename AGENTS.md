@@ -1,8 +1,7 @@
 # Projeto Vitaliza · grupo 8
 
 ## O case
-A Vitaliza é um app de assinatura para quem treina. O grupo estuda a saída de assinantes:
-quem sai, por quê e em quem vale a pena agir. Enunciado e dicionário de dados estão em docs/.
+A Vitaliza é um app de assinatura para quem treina. Nesta entrega, a pergunta principal é quem são os assinantes, como se comportam e o que distingue seus segmentos. Churn, renovação e retenção são leituras posteriores dos grupos, não o eixo da segmentação. Enunciado e dicionário de dados estão em docs/.
 
 ## Os dados
 - Os arquivos originais estão em dados/brutos/. Nunca altere, mova ou apague esses arquivos.
