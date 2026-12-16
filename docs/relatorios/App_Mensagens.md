@@ -35,7 +35,7 @@ No canal CS, o texto é um roteiro para o atendente, não uma mensagem para o cl
 
 ## Amostra pública
 
-São 135 assinantes, sem ID nem datas e com valores arredondados. Cada um divide plano, faixa de idade, tempo de casa, canal e persona com pelo menos 20 outros da base. A amostra foi montada para mostrar todas as situações e não representa as proporções da base; para isso, use a tabela do plano do mês.
+São 135 assinantes, sem ID nem datas e com valores arredondados. Cada um pertence a um grupo de pelo menos 20 pessoas da base com o mesmo plano, faixa de idade, tempo de casa, canal e persona. A amostra foi montada para mostrar todas as situações e não representa as proporções da base; para isso, use a tabela do plano do mês.
 
 ## Arquivos
 
