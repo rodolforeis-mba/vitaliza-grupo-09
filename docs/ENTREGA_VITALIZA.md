@@ -1,4 +1,4 @@
-# Vitaliza | Grupo 8 | Entrega de análise exploratória, K-Means e retenção
+# Vitaliza | Grupo 8 | Perfil dos assinantes, segmentação e leitura adicional de retenção
 
 ## Acesso à apresentação
 
@@ -12,14 +12,14 @@ O relatório é autônomo e pode ser aberto localmente no navegador após baixar
 - `saidas/dashboard/`: HTML final e agregados do relatório.
 - `saidas/etapa2/`: métricas de seleção de K e perfis médios dos cinco clusters.
 - `saidas/etapa3/`: indicadores agregados de churn, plano, canal, tempo de assinatura, renovação, campanha e demais análises.
-- `src/etapa1/`: scripts de auditoria e validações associados à preparação de dados.
+- `src/etapa1/`, `src/eda/`, `src/segmentacao/` e `src/personas/`: scripts versionados de preparação, exploração, segmentação e caracterização.
 - `docs/`: enunciado e dicionário de dados originais, já existentes no repositório.
 
 ## Complementos de 11/11/2026
 
-- **Mini deck executivo:** [`saidas/apresentacao/Vitaliza_Grupo8_mini_deck_EDA.pptx`](saidas/apresentacao/Vitaliza_Grupo8_mini_deck_EDA.pptx), 10 slides, gerado por `src/apresentacao/mini_deck.py`.
+- **Mini deck de 15/11:** [`saidas/apresentacao/Vitaliza_Grupo8_mini_deck_EDA.pptx`](saidas/apresentacao/Vitaliza_Grupo8_mini_deck_EDA.pptx) é um artefato histórico baseado no modelo antigo K=5 e centrado em churn. Não deve ser usado como documento executivo final desta correção. O resumo atualizado está em [`docs/Resumo_Executivo_Assinantes.md`](Resumo_Executivo_Assinantes.md).
 - **Distribuições e correlação com o churn:** `saidas/eda/` (7 gráficos e `eda_correlacao.md` com a pergunta que cada gráfico responde), gerados por `src/eda/eda_correlacao.py`.
-- **Reprodução da etapa 2:** `src/etapa2/kmeans_reproducao.py` refaz a coorte de 01/09 e o K-Means K=5 a partir de `dados/brutos/` e confere tamanhos, churn e inércia com o publicado.
+- **Reprodução da segmentação revisada:** `src/segmentacao/kmeans_3_3.py` usa três medidas (treinos válidos, parcela ao ar livre e tempo de assinatura), quatro clusters e o grupo separado Sem treino. A revisão formal está no PR #4.
 - **Decisões técnicas:** registradas no `decisoes.md` (11/11/2026).
 
 ## Validação de 28/11/2026
@@ -32,7 +32,7 @@ Ordem para reproduzir: `python src/validacao/recalculo_valores.py`, `python src/
 
 ## Metodologia
 
-Corte de negócio: **30/09/2026**. Coorte do modelo: **14.319 assinantes elegíveis em 01/09/2026**. Foram identificados cinco clusters com K-Means, a partir de atributos disponíveis antes de setembro. O desfecho posterior de churn não foi utilizado como variável de treinamento.
+Corte de negócio: **30/09/2026**. Coorte de treinamento: **14.319 assinantes pagantes em 01/09/2026**. O modelo revisado usa três medidas de comportamento e tenure, forma quatro clusters entre 13.192 pessoas que treinaram e mantém 1.127 sem treino em grupo separado. A silhueta de 0,337 indica separação limitada; os grupos são perfis operacionais, não fronteiras naturais. O desfecho posterior de churn não foi utilizado como variável de treinamento.
 
 ### Ressalvas
 
@@ -42,7 +42,7 @@ Corte de negócio: **30/09/2026**. Coorte do modelo: **14.319 assinantes elegív
 
 ## Reprodução
 
-Os scripts disponíveis em `src/etapa1/` pressupõem os arquivos do data room na pasta local `vitaliza_brutos/`. Para recomputar integralmente as etapas 2 e 3, é necessário usar os scripts e pacotes de trabalho completos preservados fora do Git. Os artefatos agregados aqui publicados permitem auditar os resultados apresentados, mas não substituem esses arquivos privados.
+Os scripts analíticos estão versionados no repositório e leem `dados/brutos/`; os dados originais, tabelas por assinante e saídas processadas com identificadores permanecem no data room privado e não são publicados por privacidade. A reprodução integral exige que o integrante autorizado copie os arquivos originais para `dados/brutos/`. A classificação da população ativa em 30/09 é gerada por `src/segmentacao/classificar_ativos_3009.py`; assinantes que começaram em setembro recebem a categoria explícita **Novo em setembro · sem janela comparável**, pois não têm observação prévia de julho/agosto. A execução com o data room original ainda precisa ser feita para confirmar contagens e reconciliar os 14.753 registros.
 
 Esta publicação preserva os arquivos já presentes na branch main, sem alterar os originais.
 
