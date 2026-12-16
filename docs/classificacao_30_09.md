@@ -23,7 +23,7 @@ O mapeamento individual fica apenas em `dados/processados/segmentacao/classifica
 ## Conferências obrigatórias
 
 - Uma linha por usuário ativo no corte, sem duplicidade.
-- Total da base reconciliado com o enunciado (referência: 14.753).
+- Total da base reconciliado com o enunciado (referência: 14.753); o script interrompe a execução se divergir.
 - Soma das categorias igual ao total ativo.
 - Nenhum novo assinante de setembro incluído no grupo Sem treino, pois não teve janela de observação prévia.
 - Nenhum assinante antigo ativo sem grupo silenciosamente descartado.
