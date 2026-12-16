@@ -1,6 +1,6 @@
 """Gera o que o app leva na entrega pública: uma amostra sem identificação e os pesos do modelo.
 
-Da amostra saem ID, datas e contagens exatas. Os valores são arredondados em faixas, e só entra quem divide
+Da amostra saem ID, datas e contagens exatas. Os valores são arredondados em faixas, e só entra quem tem
 a mesma combinação de perfil (plano, idade, tempo de casa, canal e persona) num grupo de pelo menos MIN_IGUAIS assinantes.
 O score do app é recalculado sobre os valores arredondados; só fica quem mantém a faixa e a decisão oficiais.
 
