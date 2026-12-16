@@ -28,5 +28,5 @@ Leva cerca de quatro minutos. As saídas são agregadas; dados individuais não 
 - [x] Gráficos conferidos e resultados interpretados no relatório.
 - [x] Somente tabelas agregadas, sem textos originais nem identificadores.
 - [x] Gabriel leu 200 objetivos classificados em 10/12 e não apontou correções.
-- [ ] O grupo aprova as três medidas propostas para o item 3.3.
+- [x] As três medidas foram aprovadas para o item 3.3 e implementadas no PR #4; Gabriela registrou review APPROVED.
 - [ ] Revisão formal da Gabriela.
