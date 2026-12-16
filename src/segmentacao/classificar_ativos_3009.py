@@ -21,6 +21,7 @@ OUT = ROOT / "saidas/segmentacao/classificacao_3009_resumo.csv"
 
 OBS = pd.Timestamp("2026-09-01")
 CORTE = pd.Timestamp("2026-10-01")
+N_ESPERADO = 14753
 NOVO_SEM_JANELA = "Novo em setembro · sem janela comparável"
 
 sys.path.insert(0, str(ROOT / "src/etapa1"))
@@ -82,6 +83,11 @@ def executar():
     print("grupos históricos:", len(grupos))
 
     classificados = classificar_ativos_3009(assinaturas, usuarios, grupos)
+    if len(classificados) != N_ESPERADO:
+        raise ValueError(
+            f"Base ativa divergente: {len(classificados):,}; esperado {N_ESPERADO:,} pelo enunciado. "
+            "Não publicar agregados até reconciliar a regra e as fontes."
+        )
     print("assinaturas ativas após filtros:", len(classificados))
     print("IDs únicos:", classificados["user_id"].nunique())
     print("novos de setembro sem janela comparável:",
