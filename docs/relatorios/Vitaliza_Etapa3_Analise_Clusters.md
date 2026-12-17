@@ -1,4 +1,7 @@
 # Vitaliza | Etapa 3: análise e interpretação dos cinco clusters
+
+> **Documento histórico (etapa 1, novembro de 2026).** Mantido para registro. A segmentação atual está em [Segmentacao_KMeans_3_3.md](Segmentacao_KMeans_3_3.md) e [Personas_3_4.md](Personas_3_4.md); a entrega final, no [README](../../README.md#entrega-final-20122026).
+
 **Situação: item 3 concluído em 07/11/2026.** A apresentação HTML permanece exclusiva da etapa 4. **Não houve alteração no GitHub nem nos dados brutos.**
 
 ## 1. Pergunta de negócio e método
