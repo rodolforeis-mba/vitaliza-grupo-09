@@ -40,12 +40,13 @@ class Cliente:
 class TestAmostra(unittest.TestCase):
     def test_nao_tem_identificacao_nem_valor_exato(self):
         bruto = pd.read_csv(N.DEMO / 'amostra.csv')
-        self.assertFalse({'user_id', 'assinatura_id', 'ini', 'fim', 'proxima_renovacao', 'nome', 'email'} & set(bruto.columns))
-        texto = (N.DEMO / 'amostra.csv').read_text()
-        self.assertIsNone(re.search(r'@|\b[us]_\d+', texto))
+        self.assertFalse({'user_id', 'assinatura_id', 'ini', 'fim', 'proxima_renovacao', 'nome', 'email', 'sorteio'} & set(bruto.columns))
+        self.assertTrue(bruto.origem_dados.eq('SINTÉTICO').all())
+        self.assertEqual(len(bruto), 135)
+        self.assertTrue(bruto.codigo.is_unique)
         self.assertTrue(bruto.idade.isin([25, 35, 45, 55, 65]).all())
         self.assertTrue((bruto.dias_ate_renovacao % 5).eq(0).all())
-        self.assertTrue(bruto.sorteio.eq(bruto.sorteio.round(2)).all())
+        self.assertEqual(set(bruto.persona), set(M.BRIEFING['1_segmento']))
 
     def test_modelo_remontado_confere_com_o_treinado(self):
         arq = ROOT / 'dados/processados/modelo/modelo.joblib'
@@ -90,19 +91,13 @@ class TestMensagem(unittest.TestCase):
         for l in X[X.canal_contato.ne('')].to_dict('records'):
             M.pedido(l)
             m = M.texto_modelo(l)['variante_a']
-            self.assertEqual(M.validar(M.Variante(**m), l['canal_contato']), [])
+            self.assertEqual(M.validar(M.Variante(**m), l['canal_contato'], oferta=l['oferta']), [])
 
-    def test_mensagens_salvas_valem_para_o_prompt_atual(self):
-        prontas, contatos = N.mensagens_prontas(), X[X.canal_contato.ne('')]
-        self.assertEqual(set(prontas), set(contatos.codigo))
-        textos = []
-        for l in contatos.to_dict('records'):
-            m = prontas[l['codigo']]
-            self.assertEqual(m['prompt'], M.impressao(l), l['codigo'])
-            for v in ('variante_a', 'variante_b'):
-                self.assertEqual(M.validar(M.Variante(**m[v]), l['canal_contato']), [], l['codigo'])
-                textos.append(m[v]['texto'])
-        self.assertEqual(len(textos), len(set(textos)))
+    def test_nao_reaproveita_mensagens_de_pessoas_reais_na_demo_sintetica(self):
+        self.assertEqual(N.mensagens_prontas(), {})
+        for l in X[X.canal_contato.ne('')].to_dict('records'):
+            m = M.texto_modelo(l)['variante_a']
+            self.assertEqual(M.validar(M.Variante(**m), l['canal_contato'], oferta=l['oferta']), [])
 
     def test_sem_contato_nao_gera(self):
         with self.assertRaises(M.SemMensagem):
@@ -110,11 +105,13 @@ class TestMensagem(unittest.TestCase):
 
     def test_validacao_barra_o_que_o_briefing_proibe(self):
         bom = 'Topa um desafio de 6 semanas? Abra o app e comece no seu ritmo.'
-        self.assertEqual(M.validar(variante(bom), 'WhatsApp'), [])
+        self.assertEqual(M.validar(variante(bom), 'WhatsApp', oferta='desafio de 6 semanas'), [])
         for ruim in ['Desafio com 30% de desconto', 'Última chance de entrar no desafio', 'Antes de cancelar, veja o desafio', 'Oi, [nome]! Veja o desafio',
                      'Desafio para emagrecer', 'Percebemos que você sumiu. Desafio!', 'x' * 301, 'Abra o app hoje', '']:
             self.assertTrue(M.validar(variante(ruim), 'WhatsApp'), ruim)
-        self.assertEqual(M.validar(variante('Desafio para quem corre ou pedala. Corra no seu ritmo.'), 'WhatsApp'), [])
+        self.assertEqual(M.validar(variante('Conheça o programa de boas-vindas no app.'), 'WhatsApp', oferta='programa de boas-vindas'), [])
+        self.assertTrue(M.validar(variante('Conheça um desafio novo no app.'), 'WhatsApp', oferta='programa de boas-vindas'))
+        self.assertTrue(M.validar(variante('Desafio para quem corre ou pedala. Corra no seu ritmo.'), 'WhatsApp', oferta='desafio de 6 semanas'))
 
     def test_reprovada_pede_uma_correcao_e_soma_o_custo(self):
         c = Cliente('Desafio com desconto', 'Topa um desafio de 6 semanas?')
