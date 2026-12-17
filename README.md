@@ -1,6 +1,24 @@
-# Projeto Vitaliza · grupo 8
+# Projeto Vitaliza · Grupo 8
 
-Projeto do MBA IA for Business do Inteli para estudar a saída de assinantes da Vitaliza e identificar oportunidades de retenção. Data de corte das análises: 30/09/2026.
+Projeto do MBA IA for Business do Inteli (Módulo 2) sobre a saída de assinantes da Vitaliza: quem sai, por quê e em quem vale a pena agir. Data de corte das análises: 30/09/2026.
+
+**Integrantes (ordem alfabética):** Gabriel, Gabriela, Rodolfo, Tarsila e Thiago.
+
+> O endereço do repositório (`vitaliza-grupo-09`) é um nome técnico antigo; o grupo é o 8.
+
+## Para a avaliação: onde está cada critério
+
+| Trilha · critério | Onde ver |
+| --- | --- |
+| **Negócios · Segmentação e estratégia de intervenção (40%)** | Board Deck, slides 2, 4 e 5 · [regra de contato](src/modelo/regra_contato.json) (uma oferta por persona, grupo de controle) · [Personas_3_4.md](docs/relatorios/Personas_3_4.md) · [score por persona](saidas/modelo/score_por_persona.csv) · [Uplift_Campanha_Agosto.md](docs/relatorios/Uplift_Campanha_Agosto.md) |
+| **Negócios · ROI da retenção (40%)** | [Vitaliza_ROI.xlsx](saidas/roi/Vitaliza_ROI.xlsx) (fórmulas abertas: LTV, custo por canal, tokens e servidor, três cenários, payback e KPIs) · [ROI_Plano_Retencao.md](docs/relatorios/ROI_Plano_Retencao.md) · Board Deck, slides 5 e 6 |
+| **Negócios · Alinhamento ambidestro (20%)** | O mesmo score, segmento e oferta passam por [regra_contato.json](src/modelo/regra_contato.json), [briefing.json](src/app/briefing.json) (briefing de GenAI editado por Negócios) e o app · [Diario_Decisoes.md](docs/relatorios/Diario_Decisoes.md) |
+| **Tecnologia · Modelo preditivo de churn (40%)** | [Modelo_Preditivo.md](docs/relatorios/Modelo_Preditivo.md): [comparação e AUC](docs/relatorios/Modelo_Preditivo.md#comparação-dos-modelos), matriz de confusão, [importância das variáveis](docs/relatorios/Modelo_Preditivo.md#o-que-mais-pesa), [análise de erros](docs/relatorios/Modelo_Preditivo.md#onde-o-modelo-erra) e [precisão × recall](docs/relatorios/Modelo_Preditivo.md#precisão-e-recall-qual-corte-usar) · código em `src/modelo/` · Board Deck, anexo A1 |
+| **Tecnologia · Integração preditivo-generativo (40%)** | [App_Mensagens.md](docs/relatorios/App_Mensagens.md#mensagem-com-ia): o prompt é montado em [mensagem.py](src/app/mensagem.py) com persona, faixa e score de risco, plano, uso e objetivo; validação de tom e termos proibidos · [mensagens geradas](src/app/demonstracao/mensagens.json) |
+| **Tecnologia · Adequação ao problema (20%)** | App em `src/app/` (abre sem chave e sem dados brutos, ver abaixo) · testes em `tests/` · Board Deck, anexo A2 (captura da tela) |
+| **Anexos do Board Deck** | A · [Diario_Decisoes.md](docs/relatorios/Diario_Decisoes.md) · B · [Registro_Uso_IA.md](docs/relatorios/Registro_Uso_IA.md) · planilha do ROI acima |
+
+**Sobre a API de IA:** o professor de Tecnologia dispensou a chamada à API na entrega. As mensagens da demonstração foram geradas antes, com o mesmo prompt do app, e ficam salvas em `src/app/demonstracao/mensagens.json`. Com uma chave `ANTHROPIC_API_KEY` no `.env`, o app também gera ao vivo (Diário, entrada 3).
 
 ## Entrega final (20/12/2026)
 
@@ -22,7 +40,7 @@ Os relatórios das etapas 1 a 3 (`Vitaliza_Etapa*.md`), o mini deck com K=5 e `d
 - `docs/`: enunciado, dicionário de dados e premissas.
 - `dados/brutos/`: dados originais, preservados sem alterações e fora do Git.
 - `dados/processados/`: tabelas intermediárias, fora do Git.
-- `notebooks/`: análises em Jupyter.
+- `notebooks/`: vazio. As análises estão em scripts de `src/`, que geram os arquivos de `saidas/`.
 - `src/`: código Python.
 - `saidas/`: resultados e inventário.
 - `AGENTS.md`: regras do trabalho.
@@ -34,7 +52,22 @@ Ambiente validado com Python 3.12 no Linux e, em 28/11/2026, com Python 3.15 no 
 
 Ativação no Linux/macOS: `source .venv/bin/activate`.
 Ativação no Windows PowerShell: `.venv\Scripts\Activate.ps1`.
-Abra os notebooks com `python -m jupyterlab`.
+
+## Como rodar
+
+**App (não precisa dos dados brutos nem de chave):**
+
+```bash
+python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -m marimo run src/app/app.py
+```
+
+O app usa uma amostra sintética (`src/app/demonstracao/`), porque o repositório é público e não guarda dados de assinantes. Os pesos da regressão logística ficam em `src/app/demonstracao/modelo.json`.
+
+**Testes:** `python -m unittest discover -s tests`. Sem os dados brutos, um teste é pulado.
+
+**Modelo, ROI e deck a partir dos dados:** copie o data room para `dados/brutos/` e rode, nesta ordem, `src/modelo/base.py`, `treinar.py`, `pontuar.py` e `corte_referencia.py`; depois `src/roi/planilha.py` e `src/apresentacao/board_deck.py`.
 
 ## Dados e colaboração
 
@@ -51,29 +84,8 @@ Os dados do data room devem ser copiados separadamente para `dados/brutos/`. Dad
 
 A publicação inicial usou a integração autenticada do GitHub e o navegador. Isso não configura automaticamente o Git, o GitHub CLI ou tokens no computador dos integrantes. Siga os passos 5 a 7 do roteiro se usar o fluxo com `gh` e `.env`.
 
-## Pendências do material
+## Material de referência
 
 Enunciado e dicionário estão em `docs/` (PDFs e `docs/dicionario_dados.md`); as premissas de negócio estão na seção 03 do enunciado. O data room tem 11 CSVs, o parquet e os heatmaps, como lista o dicionário: o "12 CSVs" do roteiro é divergência do roteiro. O inventário e a comparação com o dicionário estão em `saidas/inventario.md`, e as decisões em `decisoes.md`. `saidas/revisao_roteiro.md` registra a revisão de 22/10/2026, anterior a esses documentos.
 
-## Tratativa do case
-
-O plano de trabalho, as fontes, as regras de tratamento e as pendências estão em [docs/TRATATIVA_CASE.md](docs/TRATATIVA_CASE.md). Consulte esse arquivo ao continuar o case.
-
-
-## Modelo preditivo
-
-Modelo de saída em 60 dias, comparação, erros e regra de contato em [docs/relatorios/Modelo_Preditivo.md](docs/relatorios/Modelo_Preditivo.md). Para reproduzir: `python src/modelo/base.py`, `python src/modelo/treinar.py` e `python src/modelo/pontuar.py`, nessa ordem.
-
-## App de retenção
-
-Risco, decisão de contato e mensagem por assinante: `python -m marimo run src/app/app.py`. Abre sem chave e sem os dados brutos. Detalhes em [docs/relatorios/App_Mensagens.md](docs/relatorios/App_Mensagens.md).
-
-## Identificação atual do grupo
-
-**MBA Inteli · Grupo 8**
-
-Integrantes (ordem alfabética): **Gabriel, Gabriela, Rodolfo, Tarsila e Thiago**.
-
-[Relatório HTML interativo do Vitaliza](saidas/dashboard/Vitaliza_Relatorio_Final_Interativo.html).
-
-> O nome técnico antigo do repositório (`vitaliza-grupo-09`) permanece no endereço GitHub; a identificação da equipe e dos entregáveis foi atualizada para Grupo 8.
+[Relatório HTML interativo da etapa 1](saidas/dashboard/Vitaliza_Relatorio_Final_Interativo.html) · [entrega de Negócios da semana 5](docs/entregas/Vitaliza_G8_Entrega_Negocios_Semana5.pdf) · [plano de trabalho inicial](docs/TRATATIVA_CASE.md) (histórico).

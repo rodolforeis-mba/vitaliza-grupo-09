@@ -1,7 +1,7 @@
 """Board Deck do plano de retenção: 6 slides para o Conselho e anexos.
 
 Gera saidas/apresentacao/Vitaliza_Board_Deck.pptx. Os números vêm dos relatórios do grupo, citados no rodapé
-de cada slide. Campos que só o grupo pode preencher aparecem em amarelo, com [PREENCHER].
+de cada slide; as notas de cada slide dizem de qual script e arquivo sai cada número.
 Rodar da raiz: python src/apresentacao/board_deck.py
 """
 from pathlib import Path

@@ -4,7 +4,7 @@
 
 ## Acesso à apresentação
 
-**[Abrir HTML interativo](saidas/dashboard/Vitaliza_Relatorio_Final_Interativo.html)**
+**[Abrir HTML interativo](../saidas/dashboard/Vitaliza_Relatorio_Final_Interativo.html)**
 
 O relatório é autônomo e pode ser aberto localmente no navegador após baixar o arquivo. Os filtros e gráficos não dependem de serviços externos.
 
@@ -19,14 +19,14 @@ O relatório é autônomo e pode ser aberto localmente no navegador após baixar
 
 ## Complementos de 11/11/2026
 
-- **Mini deck executivo:** [`saidas/apresentacao/Vitaliza_Grupo8_mini_deck_EDA.pptx`](saidas/apresentacao/Vitaliza_Grupo8_mini_deck_EDA.pptx), 10 slides, gerado por `src/apresentacao/mini_deck.py`.
+- **Mini deck executivo:** [`saidas/apresentacao/Vitaliza_Grupo8_mini_deck_EDA.pptx`](../saidas/apresentacao/Vitaliza_Grupo8_mini_deck_EDA.pptx), 10 slides, gerado por `src/apresentacao/mini_deck.py`.
 - **Distribuições e correlação com o churn:** `saidas/eda/` (7 gráficos e `eda_correlacao.md` com a pergunta que cada gráfico responde), gerados por `src/eda/eda_correlacao.py`.
 - **Reprodução da etapa 2:** `src/etapa2/kmeans_reproducao.py` refaz a coorte de 01/09 e o K-Means K=5 a partir de `dados/brutos/` e confere tamanhos, churn e inércia com o publicado.
 - **Decisões técnicas:** registradas no `decisoes.md` (11/11/2026).
 
 ## Validação de 28/11/2026
 
-- **Números recalculados e conferidos:** [`saidas/validacao/validacao.md`](saidas/validacao/validacao.md), gerado por `src/validacao/recalculo_valores.py`. O script recalcula dos dados brutos a base de 30/09 (14.753), o churn mensal de 2025 e 2026, as saídas de junho a setembro, a campanha e a receita de setembro, e confere cada número com o enunciado e o dicionário. Resultado: 37 de 38 conferem exatamente, e o restante é uma ressalva explicada. As 21 verificações de chaves e relações estão ok.
+- **Números recalculados e conferidos:** [`saidas/validacao/validacao.md`](../saidas/validacao/validacao.md), gerado por `src/validacao/recalculo_valores.py`. O script recalcula dos dados brutos a base de 30/09 (14.753), o churn mensal de 2025 e 2026, as saídas de junho a setembro, a campanha e a receita de setembro, e confere cada número com o enunciado e o dicionário. Resultado: 37 de 38 conferem exatamente, e o restante é uma ressalva explicada. As 21 verificações de chaves e relações estão ok.
 - **Receita líquida de setembro:** R$ 436.442,35, com as taxas da seção 03 do enunciado.
 - **Reprodução:** K-Means e aniversariantes rodados de novo; o resultado é idêntico ao publicado.
 
