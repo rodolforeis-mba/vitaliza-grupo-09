@@ -37,36 +37,67 @@ class Gerador:
         return minimo + int(self.numero() * (maximo - minimo + 1))
 
 
+# situação do contrato por posição dentro de cada persona (23 posições x 6 personas >= 135 linhas):
+# ML mensal com renovação ligada, MD mensal desligada, AJ anual que renova em até 60 dias, AF anual fora da janela,
+# AD anual com renovação desligada. Cobre todas as decisões da regra com cerca de 40 contatos.
+SITUACOES = ['ML'] * 6 + ['MD'] * 2 + ['AJ'] * 3 + ['AF'] * 9 + ['AD'] * 3
+# comportamento coerente com cada persona: (treinos no mês, parcela ao ar livre, aberturas do app, dias sem treinar)
+PERFIL = {
+    'Treino em ambiente fechado': ((8, 16), (0, 0, .25), (10, 30), (0, 5)),
+    'Frequentes ao ar livre': ((8, 16), (.75, 1, 1), (10, 30), (0, 5)),
+    'Esporádicos ao ar livre': ((1, 5), (.75, 1, 1), (0, 10), (5, 25)),
+    'Novos': ((3, 10), (0, .25, .5, .75, 1), (5, 20), (0, 15)),
+    'Novo em setembro': ((0, 8), (0, .25, .5, .75, 1), (0, 20), (0, 15)),
+    'Sem treino': ((0, 0), (.5,), (0, 5), (60, 60)),
+}
+
+
 def gerar_sinteticos(n=N, semente=SEMENTE):
+    """Perfis fictícios coerentes com a persona: quem é Sem treino não treina, quem é Novo em setembro tem menos de 30 dias."""
     g, linhas = Gerador(semente), []
     for i in range(n):
-        plano = 'anual' if g.numero() < 0.42 else 'mensal'
-        dias = g.inteiro(6, 12) * 5 if plano == 'anual' else g.inteiro(13, 72) * 5
-        anual_janela = int(plano == 'anual' and 30 <= dias <= 60)
-        renovacao_desligada = int(g.numero() < 0.08)
-        atual, anterior = g.inteiro(0, 5), g.inteiro(0, 5)
+        persona, sit = PERSONAS[i % len(PERSONAS)], SITUACOES[(i // len(PERSONAS)) % len(SITUACOES)]
+        (tmin, tmax), livre, (amin, amax), (dmin, dmax) = PERFIL[persona]
+        novo = persona == 'Novo em setembro'
+        if novo:
+            tempo = g.inteiro(1, 29)
+            sit = {'AJ': 'AF'}.get(sit, sit)  # quem assinou em setembro não renova o anual em 60 dias
+        else:
+            tempo = g.inteiro(2, 8) * 30 if persona == 'Novos' else g.inteiro(9, 36) * 30
+        plano = 'mensal' if sit[0] == 'M' else 'anual'
+        if plano == 'mensal':
+            dias = g.inteiro(1, 6) * 5
+        elif sit == 'AJ':
+            dias = g.inteiro(6, 12) * 5
+        elif novo:
+            dias = (365 - tempo) // 5 * 5
+        else:
+            dias = g.inteiro(13, 72) * 5 if sit == 'AF' else g.inteiro(1, 72) * 5
+        atual = g.inteiro(tmin, tmax)
+        anterior = 0 if novo else g.inteiro(tmin, tmax)
         sem_treino = int(atual + anterior == 0)
+        if sem_treino:
+            sem_dias = 60 if not novo else tempo
+        else:
+            sem_dias = g.inteiro(dmin, dmax) if atual else max(30, g.inteiro(dmin, dmax))
         objetivo = OBJETIVOS[i % len(OBJETIVOS)]
         canal = ['canal_app_store', 'canal_google_play', 'canal_web_cartao'][i % 3]
-        idade = [25, 35, 45, 55, 65][i % 5]
-        tempo = g.inteiro(1, 36) * 30
         row = {
             'codigo': f'A-{i + 1:03d}', 'origem_dados': 'SINTÉTICO',
-            'plano': plano, 'persona': PERSONAS[i % len(PERSONAS)], 'objetivo': objetivo,
-            'plano_anual': int(plano == 'anual'), 'anual_renova_60d': anual_janela,
+            'plano': plano, 'persona': persona, 'objetivo': objetivo,
+            'plano_anual': int(plano == 'anual'), 'anual_renova_60d': int(plano == 'anual' and dias <= 60),
             'dias_ate_renovacao': dias, 'tempo_casa_dias': tempo,
             'treinos_30d': atual, 'treinos_31_60d': anterior,
             'queda_treinos': (anterior - atual) / (atual + anterior + 2),
-            'dias_sem_treinar': 60 if sem_treino else g.inteiro(0, 30),
-            'sem_treino_60d': sem_treino,
-            'parcela_ar_livre': 0.5 if sem_treino else [0, .25, .5, .75, 1][g.inteiro(0, 4)],
-            'sessoes_app_mes': g.inteiro(0, 6) * 5,
-            'renovacao_desligada': renovacao_desligada,
-            'recusas_90d': int(g.numero() < .08), 'carencia_90d': int(g.numero() < .02),
+            'dias_sem_treinar': sem_dias, 'sem_treino_60d': sem_treino,
+            'parcela_ar_livre': livre[g.inteiro(0, len(livre) - 1)],
+            'sessoes_app_mes': g.inteiro(amin // 5, amax // 5) * 5,
+            'renovacao_desligada': int(sit in ('MD', 'AD')),
+            'recusas_90d': int(g.numero() < .05), 'carencia_90d': 0,
             'canal_app_store': int(canal == 'canal_app_store'),
             'canal_google_play': int(canal == 'canal_google_play'),
             'canal_web_cartao': int(canal == 'canal_web_cartao'),
-            'tickets_90d': int(g.numero() < .12), 'idade': idade,
+            'tickets_90d': int(g.numero() < .12), 'idade': [25, 35, 45, 55, 65][i % 5],
         }
         for tema in OBJETIVOS:
             row[f'objetivo_{tema}'] = int(objetivo == tema)

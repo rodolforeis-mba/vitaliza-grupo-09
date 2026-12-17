@@ -35,9 +35,9 @@ O app abre sem chave e sem os dados brutos. A chave (`ANTHROPIC_API_KEY`, no arq
 
 | Item | Definição |
 |---|---|
-| Mensagens do app | A demonstração usa textos fixos genéricos. Mensagens anteriormente associadas a registros reais foram retiradas junto com a amostra derivada; não há mensagem pessoal salva no repositório |
+| Mensagens do app | 72 textos, duas variantes para cada uma das 36 pessoas da amostra sintética com contato. Escritos pelo Claude Opus 5.5 no Claude Code, com o prompt do app, sem chamada à API. Nenhum texto se refere a um assinante real |
 | Geração ao vivo (opcional) | Claude Haiku 5.5 pela API, com a chave no `.env` |
-| Briefing | `src/app/briefing.json`, com os sete campos da Aula 9. **Rascunho: aguarda validação de Negócios** |
+| Briefing | `src/app/briefing.json`, com os sete campos da Aula 9. Validado por Negócios em 17/12/2026 |
 | Muda a cada pessoa | Persona, faixa de risco, score arredondado, plano, uso, objetivo declarado, oferta e canal |
 | Não é enviado | Nome, e-mail, ID, idade e contagem exata de treinos |
 | Conferência | Limite de caracteres, termos proibidos e presença de uma das alternativas da oferta efetiva configurada na regra. Se reprovar, a IA tem uma chance de corrigir; se reprovar de novo, o problema aparece na tela |
@@ -69,5 +69,5 @@ O CSV publicado contém 135 registros inteiramente sintéticos, gerados do zero 
 - Cada mensagem salva vale para o prompt com que foi escrita. Na simulação, ou se o briefing mudar, o app mostra um texto fixo, identificado como tal.
 - O custo por mensagem (R$ 0,0016) é premissa para o uso da API; não foi medido.
 - O modelo exagera o risco nos planos mensais. O app avisa quando isso acontece.
-- A regra e o briefing são provisórios até a validação de Negócios.
+- A regra e o briefing foram validados por Negócios em 17/12/2026 (decisões D1 a D4, em `Diario_Decisoes.md`). Cada perfil recebe o próprio desafio; a campanha de agosto mediu um desafio único, e o grupo de controle de cada perfil vai mostrar se o efeito muda.
 - A amostra pública é sintética; não deve ser interpretada como base de clientes ou usada para disparar contatos.

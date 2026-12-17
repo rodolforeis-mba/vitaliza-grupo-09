@@ -1,6 +1,12 @@
 decisao,canal_contato,oferta,assinantes,score_medio,saidas_esperadas_60d,custo_contato_rs
-contatar,WhatsApp,desafio de 6 semanas,1500,0.2797,273.0254,600.0
-contatar,push e e-mail,desafio de 6 semanas,4013,0.1148,326.9303,40.13
+contatar,WhatsApp,desafio ao ar livre,682,0.2749,123.8079,272.8
+contatar,WhatsApp,desafio de boas-vindas,665,0.283,121.4061,266.0
+contatar,WhatsApp,desafio de recomeço,7,0.3325,1.3078,2.8
+contatar,WhatsApp,desafio em casa ou na academia,146,0.2846,26.5036,58.4
+contatar,push e e-mail,desafio ao ar livre,1492,0.1216,126.3834,14.92
+contatar,push e e-mail,desafio de boas-vindas,845,0.1366,77.4312,8.45
+contatar,push e e-mail,desafio de recomeço,3,0.1236,0.2537,0.03
+contatar,push e e-mail,desafio em casa ou na academia,1673,0.0977,122.862,16.73
 contatar (piloto),CS,plano de treino personalizado ou pausa de até 60 dias,108,0.2002,22.268,1944.0
 controle (sem contato),,,702,0.1661,89.8545,0.0
 não contatar,,,8430,0.086,723.8046,0.0

@@ -283,7 +283,7 @@ def _(N, aba, milhar, mo, pd):
       {_kpi("Custo dos contatos", f"R$ {milhar(_p.custo_contato_rs.sum())}", "sem contar o custo das ofertas")}
       {_kpi("Saídas esperadas em 60 dias", milhar(_p.saidas_esperadas_60d.sum()), "pela taxa observada no teste")}</div>
       <div class="vt-cartao"><p class="forte">Para onde vai cada assinante</p><div class="vt-plano">{_linhas}</div></div>
-      <p class="apoio" style="margin-top:12px">A regra de contato é provisória e aguarda a validação de Negócios.</p></div>""")
+      <p class="apoio" style="margin-top:12px">A regra de contato foi validada por Negócios em 17/12/2026: cada perfil recebe o próprio desafio.</p></div>""")
     return
 
 

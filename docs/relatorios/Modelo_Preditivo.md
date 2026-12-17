@@ -80,19 +80,21 @@ O contrato diz **quando** a pessoa pode sair; a frequência de treino ajuda pouc
 
 O corte vem da capacidade do mês (1.500 WhatsApp e 300 CS). Um corte menor parece melhor pela precisão, mas escolhe quase só quem já desligou a renovação. Como um contato por WhatsApp custa R$ 0,40, deixar passar quem sairia custa mais que contatar quem ficaria. No anual a conta se inverte, porque a mensagem pode lembrar a pessoa de cancelar.
 
-## Score de 30/09 e regra de contato (provisória)
+## Score de 30/09 e regra de contato (validada em 17/12/2026)
 
 O modelo prevê cerca de 1.440 saídas até 29/11, pela taxa observada no teste. A regra separa o risco da chance de a mensagem ajudar:
 
 | Público | Decisão | Pessoas | Custo do contato |
 | --- | --- | ---: | ---: |
-| Mensal, renovação ligada, maiores riscos | WhatsApp com o desafio de 6 semanas | 1.500 | R$ 600,00 |
-| Mensal, renovação ligada, demais | Push e e-mail com o desafio | 4.013 | R$ 40,13 |
+| Mensal, renovação ligada, maiores riscos | WhatsApp com o desafio do perfil | 1.500 | R$ 600,00 |
+| Mensal, renovação ligada, demais | Push e e-mail com o desafio do perfil | 4.013 | R$ 40,13 |
 | Anual, renova em 30 a 60 dias, score de 10% ou mais | Piloto com o CS: plano personalizado ou pausa | 108 | R$ 1.944,00 |
 | Sorteados dos dois públicos acima | Controle, sem contato | 702 | |
 | Renovação já desligada | Não contatar | 2.250 | |
 | Demais anuais | Não contatar | 6.180 | |
 | **Total** | | **14.753** | **R$ 2.584,13** |
+
+O desafio do perfil segue a decisão D4 (`Diario_Decisoes.md`): ao ar livre para Frequentes e Esporádicos ao ar livre (2.174 mensais), em casa ou na academia para Treino em ambiente fechado (1.819), boas-vindas para Novos e Novo em setembro (1.510) e recomeço para Sem treino (10).
 
 Os valores ficam em [`regra_contato.json`](../../src/modelo/regra_contato.json) e podem mudar sem retreinar o modelo.
 

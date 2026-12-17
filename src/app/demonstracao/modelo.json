@@ -1,5 +1,5 @@
 {
- "_leia": "Pesos da regressão logística de src/modelo/treinar.py. Não contém dado de assinante.",
+ "_leia": "Pesos da regressão logística. A amostra CSV é inteiramente sintética.",
  "atributos": [
   "plano_anual",
   "anual_renova_60d",

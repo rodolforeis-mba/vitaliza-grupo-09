@@ -1,6 +1,6 @@
 {
   "_leia": "Briefing de GenAI (os sete campos da Aula 9). Negócios edita este arquivo; o código monta o prompt a partir dele.",
-  "status": "RASCUNHO: aguarda validação de Negócios",
+  "status": "VALIDADO por Negócios em 17/12/2026",
   "1_segmento": {
     "Treino em ambiente fechado": "Treina com regularidade em academia ou em casa. Valorize a constância e a variedade dos treinos indoor.",
     "Frequentes ao ar livre": "Corre, pedala ou caminha ao ar livre com frequência. Fale de evoluir no próprio ritmo.",
@@ -10,6 +10,10 @@
     "Sem treino": "Não registra treinos recentes. Ofereça um começo leve, sem cobrar nem citar a ausência."
   },
   "2_objetivo": {
+    "desafio ao ar livre": "Levar a pessoa a abrir o app e entrar no desafio ao ar livre: 6 semanas de corrida, pedal ou caminhada, no ritmo dela.",
+    "desafio em casa ou na academia": "Levar a pessoa a abrir o app e entrar no desafio em casa ou na academia: 6 semanas de treinos variados, no lugar que preferir.",
+    "desafio de boas-vindas": "Levar a pessoa a abrir o app e entrar no desafio de boas-vindas: as primeiras 4 semanas com treinos guiados, para criar a rotina.",
+    "desafio de recomeço": "Levar a pessoa a abrir o app e entrar no desafio de recomeço: 2 treinos curtos por semana, durante 4 semanas, para voltar sem pressão.",
     "desafio de 6 semanas": "Levar a pessoa a abrir o app e entrar no desafio de 6 semanas.",
     "plano de treino personalizado ou pausa de até 60 dias": "Orientar o atendente a entender o momento da pessoa e oferecer um plano de treino personalizado ou uma pausa de até 60 dias."
   },
@@ -20,7 +24,7 @@
   },
   "4_tom": {
     "descricao": "Próximo, leve e direto, em português do Brasil, tratando a pessoa por você. No máximo um emoji.",
-    "soa_certo": "Que tal um desafio novo? São 6 semanas, no seu ritmo. Abra o app e escolha por onde começar.",
+    "soa_certo": "Que tal um desafio ao ar livre? São 6 semanas, no seu ritmo. Abra o app e escolha por onde começar.",
     "soa_errado": "Sentimos sua falta! Não perca a última chance de conquistar o corpo dos sonhos."
   },
   "5_dados_permitidos": ["persona", "faixa de risco", "score de risco", "plano", "uso", "objetivo declarado"],

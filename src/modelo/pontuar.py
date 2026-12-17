@@ -54,6 +54,9 @@ def decidir(x, regra=REGRA, corte_whatsapp=None):
     tratado = m & ~controle
     zap = tratado & (np.cumsum(tratado) <= regra['whatsapp_por_mes'] if corte_whatsapp is None else r.score.ge(corte_whatsapp).to_numpy())
     r.loc[tratado, ['decisao', 'canal_contato', 'oferta', 'grupo_teste']] = ['contatar', 'push e e-mail', regra['oferta_mensal'], 'tratado']
+    if 'persona' in r:  # decisão D4: um desafio por perfil; quem não tem persona fica com a oferta padrão
+        por_persona = r.persona.map(regra.get('oferta_mensal_por_persona', {}))
+        r.loc[tratado, 'oferta'] = por_persona[tratado].fillna(regra['oferta_mensal']).to_numpy()
     r.loc[zap, 'canal_contato'] = 'WhatsApp'
     r.loc[controle, ['decisao', 'grupo_teste']] = ['controle (sem contato)', 'controle']
 

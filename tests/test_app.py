@@ -15,6 +15,7 @@ import mensagem as M
 import nucleo as N
 
 X = N.carregar_amostra()
+REGRA = json.loads((ROOT / "src/modelo/regra_contato.json").read_text(encoding="utf-8"))
 
 
 def linha(canal):
@@ -93,11 +94,35 @@ class TestMensagem(unittest.TestCase):
             m = M.texto_modelo(l)['variante_a']
             self.assertEqual(M.validar(M.Variante(**m), l['canal_contato'], oferta=l['oferta']), [])
 
-    def test_nao_reaproveita_mensagens_de_pessoas_reais_na_demo_sintetica(self):
-        self.assertEqual(N.mensagens_prontas(), {})
-        for l in X[X.canal_contato.ne('')].to_dict('records'):
-            m = M.texto_modelo(l)['variante_a']
-            self.assertEqual(M.validar(M.Variante(**m), l['canal_contato'], oferta=l['oferta']), [])
+    def test_mensagens_salvas_sao_da_amostra_sintetica_e_valem_para_o_prompt_atual(self):
+        prontas, contatos = N.mensagens_prontas(), X[X.canal_contato.ne('')]
+        self.assertEqual(set(prontas), set(contatos.codigo))
+        self.assertTrue(all(c.startswith('A-') for c in prontas))
+        textos = []
+        for l in contatos.to_dict('records'):
+            m = prontas[l['codigo']]
+            self.assertEqual(m['prompt'], M.impressao(l), l['codigo'])
+            for v in ('variante_a', 'variante_b'):
+                self.assertEqual(M.validar(M.Variante(**m[v]), l['canal_contato'], oferta=l['oferta']), [], l['codigo'])
+                textos.append(m[v]['texto'])
+        self.assertEqual(len(textos), len(set(textos)))
+
+    def test_cada_persona_recebe_o_proprio_desafio(self):
+        por_persona = REGRA['oferta_mensal_por_persona']
+        mensais = X[X.decisao.eq('contatar')]
+        self.assertFalse(mensais.empty)
+        for l in mensais.itertuples():
+            self.assertEqual(l.oferta, por_persona[l.persona], l.codigo)
+        self.assertEqual(set(por_persona), set(M.BRIEFING['1_segmento']))
+        self.assertTrue(set(por_persona.values()) <= set(M.BRIEFING['2_objetivo']))
+
+    def test_amostra_sintetica_coerente_com_a_persona(self):
+        bruto = pd.read_csv(N.DEMO / 'amostra.csv')
+        sem = bruto[bruto.persona.eq('Sem treino')]
+        self.assertTrue(sem.treinos_30d.add(sem.treinos_31_60d).eq(0).all())
+        self.assertTrue(bruto[bruto.persona.eq('Novo em setembro')].tempo_casa_dias.lt(30).all())
+        self.assertTrue(bruto[bruto.plano.eq('mensal')].dias_ate_renovacao.le(30).all())
+        self.assertEqual(set(X.canal_contato) - {''}, {'WhatsApp', 'push e e-mail', 'CS'})
 
     def test_sem_contato_nao_gera(self):
         with self.assertRaises(M.SemMensagem):
@@ -108,14 +133,15 @@ class TestMensagem(unittest.TestCase):
         self.assertEqual(M.validar(variante(bom), 'WhatsApp', oferta='desafio de 6 semanas'), [])
         for ruim in ['Desafio com 30% de desconto', 'Última chance de entrar no desafio', 'Antes de cancelar, veja o desafio', 'Oi, [nome]! Veja o desafio',
                      'Desafio para emagrecer', 'Percebemos que você sumiu. Desafio!', 'x' * 301, 'Abra o app hoje', '']:
-            self.assertTrue(M.validar(variante(ruim), 'WhatsApp'), ruim)
+            self.assertTrue(M.validar(variante(ruim), 'WhatsApp', oferta='desafio de 6 semanas'), ruim)
         self.assertEqual(M.validar(variante('Conheça o programa de boas-vindas no app.'), 'WhatsApp', oferta='programa de boas-vindas'), [])
         self.assertTrue(M.validar(variante('Conheça um desafio novo no app.'), 'WhatsApp', oferta='programa de boas-vindas'))
         self.assertTrue(M.validar(variante('Desafio para quem corre ou pedala. Corra no seu ritmo.'), 'WhatsApp', oferta='desafio de 6 semanas'))
 
     def test_reprovada_pede_uma_correcao_e_soma_o_custo(self):
-        c = Cliente('Desafio com desconto', 'Topa um desafio de 6 semanas?')
-        r = M.gerar(linha('WhatsApp'), c)
+        l = linha('WhatsApp')
+        c = Cliente('Desafio com desconto', f"Topa o {l['oferta']}? Abra o app e comece no seu ritmo.")
+        r = M.gerar(l, c)
         self.assertEqual((r['tentativas'], len(c.pedidos), r['tokens_entrada']), (2, 2, 2000))
         self.assertIn('termo proibido', c.pedidos[1]['messages'][0]['content'])
         self.assertFalse(any(r['erros'].values()))
