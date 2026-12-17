@@ -15,7 +15,6 @@ import pandas as pd
 AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI.parents[0] / 'modelo'))
 from base import ATRIBUTOS, PROC
-from pontuar import faixa, situacao
 
 DEMO = AQUI / 'demonstracao'
 N = 135
