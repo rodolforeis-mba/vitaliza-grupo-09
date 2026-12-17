@@ -45,12 +45,15 @@ PREMISSAS = [
     ('teto_whats', 'Teto de WhatsApp', 1500, INT, 'mensagens por mês', 'Enunciado, seção 03'),
     ('teto_cs', 'Teto de CS', 300, INT, 'atendimentos por mês', 'Enunciado, seção 03'),
     ('IA generativa (Claude Haiku 5.5)', None),
-    ('tokens_entrada', 'Tokens de entrada por mensagem', 1500, INT, 'tokens', 'Premissa: instrução, segmento, score e variáveis do cliente'),
-    ('tokens_saida', 'Tokens de saída por mensagem', 250, INT, 'tokens', 'Premissa: mensagem curta'),
+    ('tokens_entrada', 'Tokens de entrada por chamada (duas variantes)', 1500, INT, 'tokens', 'Premissa: instrução, segmento, score e variáveis do cliente'),
+    ('tokens_saida', 'Tokens de saída por chamada (duas variantes)', 250, INT, 'tokens', 'Premissa estimada para as duas variantes; não medida em chamada real'),
     ('usd_entrada', 'Preço de entrada', 0.10, '"US$" 0.00', 'por milhão de tokens', 'Tabela de preços da Anthropic, consultada em 12/12/2026'),
     ('usd_saida', 'Preço de saída', 0.50, '"US$" 0.00', 'por milhão de tokens', 'Idem'),
     ('cambio', 'Câmbio', 5.71, '"R$" 0.00', 'R$ por US$', 'Dólar comercial em 09/12/2026'),
-    ('custo_ia_msg', 'Custo de IA por mensagem', '=(tokens_entrada*usd_entrada+tokens_saida*usd_saida)/1000000*cambio', '"R$" 0.0000', 'R$', 'Cálculo'),
+    ('custo_ia_msg', 'Custo de IA por chamada (duas variantes)', '=(tokens_entrada*usd_entrada+tokens_saida*usd_saida)/1000000*cambio', '"R$" 0.0000', 'R$', 'Cálculo'),
+    ('infra_usd_mes', 'Servidor do app (2 GB de memória, 2 vCPUs)', 12, '"US$" 0.00', 'por mês', 'Premissa do grupo: Amazon Lightsail, Linux 2 GB, tabela da AWS consultada em 17/12/2026'),
+    ('meses_ciclo', 'Duração de um ciclo do plano', 2, INT, 'meses', 'Janela de 60 dias do modelo'),
+    ('custo_infra', 'Infraestrutura do app por ciclo', '=infra_usd_mes*cambio*meses_ciclo', REAIS, 'R$', 'Cálculo'),
     ('Ofertas', None),
     ('custo_desafio', 'Desafio por perfil (decisão D4)', 0, REAIS, 'R$ por pessoa', 'Enunciado, seção 03: plano ou conteúdo personalizado, sem custo direto'),
     ('desconto_cupom', 'Cupom: desconto', 0.30, PCT, 'do preço', 'Enunciado, seção 03'),
@@ -243,8 +246,9 @@ def main():
     linha('c_zap', 'WhatsApp', lambda c: f'={R("n_zap", c)}*custo_whats', REAIS)
     linha('c_push', 'Push e e-mail', lambda c: f'={R("n_push", c)}*custo_push_email', REAIS)
     linha('c_cs', 'CS (piloto do anual)', lambda c: f'={R("n_cs", c)}*custo_cs', REAIS)
-    linha('c_ia', 'IA: uma mensagem por pessoa contatada', lambda c: f'=({R("n_m", c)}+{R("n_cs", c)})*custo_ia_msg', REAIS,
+    linha('c_ia', 'IA: uma chamada por pessoa contatada (duas variantes)', lambda c: f'=({R("n_m", c)}+{R("n_cs", c)})*custo_ia_msg', REAIS,
           'No CS, a IA escreve o roteiro do atendente')
+    linha('c_infra', 'Infraestrutura do app (servidor)', lambda c: '=custo_infra', REAIS, 'Um servidor para o app e o score, por ciclo')
     linha('c_of', 'Oferta (desafio por perfil)', lambda c: f'={R("n_m", c)}*custo_desafio', REAIS, 'Sem custo direto')
     linha('custo', 'Custo total', lambda c: f'=SUM({c}{ref["c_zap"]}:{c}{ref["c_of"]})', REAIS, bold=True)
 
@@ -256,6 +260,9 @@ def main():
     linha('payback', 'Payback (meses de margem para cobrir o custo)',
           lambda c: f'=IFERROR({R("custo", c)}/({R("ev_m", c)}*margem_mensal+{R("ev_a", c)}*margem_anual/12),0)', '0.0',
           'Custo ÷ margem mensal das pessoas que ficaram', bold=True)
+    linha('ret_ctrl', 'KPI · Retenção em 60 dias do mensal, controle', lambda c: '=1-saida60_mensal', PCT, 'Base do teste do modelo')
+    linha('ret_trat', 'KPI · Retenção em 60 dias do mensal, tratado', lambda c: f'=1-saida60_mensal+{R("ef_m", c)}', PCT,
+          'Meta: o tratado reter mais que o controle pelo efeito do cenário')
     linha('orc', 'Uso do orçamento de CRM', lambda c: f'={R("custo", c)}/orcamento', PCT, 'Orçamento de R$ 40 mil por mês')
     linha('v_ltv', 'Valor retido pelo LTV (teto)', lambda c: f'={R("ev_m", c)}*ltv_mensal+{R("ev_a", c)}*margem_anual', REAIS,
           'Se cada pessoa retida ficar a vida média do mensal')
