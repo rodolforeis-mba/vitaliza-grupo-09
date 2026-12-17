@@ -8,6 +8,7 @@ import hashlib
 import json
 import os
 import re
+import unicodedata
 from pathlib import Path
 
 import anthropic
@@ -79,11 +80,13 @@ def pedido(l, b=BRIEFING):
     c = b['3_canal'][l['canal_contato']]
     dados = '\n'.join(f'- {k}: {v}' for k, v in dados_permitidos(l).items())
     titulo = f"título com até {c['titulo_max']} caracteres" if c['titulo_max'] else 'título vazio'
+    segmento = b['1_segmento'].get(l['persona'], 'Adapte a mensagem ao perfil sem expor os dados usados na segmentação.')
+    objetivo = b['2_objetivo'].get(l['oferta'], f"Apresentar a oferta configurada: {l['oferta']}.")
     return f"""Dados da pessoa:
 {dados}
 
-Como falar com este segmento: {b['1_segmento'][l['persona']]}
-Objetivo: {b['2_objetivo'][l['oferta']]}
+Como falar com este segmento: {segmento}
+Objetivo: {objetivo}
 Oferta: {l['oferta']}
 Canal: {l['canal_contato']}, {c['formato']}
 Limites por variante: {titulo}; texto com até {c['texto_max']} caracteres."""
@@ -94,24 +97,31 @@ def impressao(l):
     return hashlib.sha256((instrucao() + pedido(l)).encode()).hexdigest()[:12]
 
 
-def validar(v, canal, b=BRIEFING):
-    """Lista o que impede o uso do texto. Vazia = pode seguir para a revisão humana."""
+def _normalizar(texto):
+    texto = unicodedata.normalize('NFKD', str(texto)).encode('ascii', 'ignore').decode('ascii')
+    return re.sub(r'[^a-z0-9]+', ' ', texto.lower()).strip()
+
+
+def validar(v, canal, b=BRIEFING, oferta=None):
+    """Valida limites, termos proibidos e a oferta efetivamente configurada na regra."""
     c, tudo = b['3_canal'][canal], f'{v.titulo} {v.texto}'
     erros = []
     if not v.texto.strip():
         erros.append('texto vazio')
     if len(v.texto) > c['texto_max']:
-        erros.append(f"texto com {len(v.texto)} caracteres; o limite é {c['texto_max']}")
+        erros.append(f'texto com {len(v.texto)} caracteres; o limite é {c["texto_max"]}')
     if len(v.titulo) > c['titulo_max']:
-        erros.append(f"título com {len(v.titulo)} caracteres; o limite é {c['titulo_max']}")
+        erros.append(f'título com {len(v.titulo)} caracteres; o limite é {c["titulo_max"]}')
     if canal != 'CS':  # o roteiro do CS é lido pelo atendente, não pelo cliente
         for t in b['termos_proibidos']:
             if m := re.search(t, tudo, re.I):
                 erros.append(f'termo proibido: "{m.group()}"')
-        if 'desafio' not in tudo.lower():
-            erros.append('não cita a oferta (desafio de 6 semanas)')
+    if oferta:
+        opcoes = [p.strip() for p in re.split(r'\s+ou\s+', oferta, flags=re.I) if p.strip()]
+        texto = _normalizar(tudo)
+        if not any(_normalizar(opcao) in texto for opcao in opcoes):
+            erros.append(f'não cita a oferta configurada ({oferta})')
     return erros
-
 
 def ler_env(arquivo=ROOT / '.env'):
     """Põe a chave do .env no ambiente, sem mostrá-la. Uma chave já definida no ambiente prevalece."""
@@ -153,7 +163,7 @@ def gerar(l, cliente=None):
         if r.stop_reason != 'end_turn' or r.parsed_output is None:
             raise SemMensagem(f'A IA não concluiu o texto (motivo: {r.stop_reason}).')
         m = r.parsed_output
-        erros = {n: validar(getattr(m, n), canal) for n in ('variante_a', 'variante_b')}
+        erros = {n: validar(getattr(m, n), canal, oferta=l['oferta']) for n in ('variante_a', 'variante_b')}
         if not any(erros.values()):
             break
         conteudo = (f'{texto}\n\nUma versão anterior foi reprovada. Escreva outra, sem estes problemas:\n{m.model_dump_json()}\n'
@@ -167,6 +177,7 @@ def texto_modelo(l, b=BRIEFING):
     if l['canal_contato'] == 'CS':
         a = Variante(titulo='Entender o momento antes de oferecer', texto='Pergunte como estão os treinos e o que mudou na rotina. Ouça primeiro. Se fizer sentido, ofereça um plano de treino personalizado. Se a pessoa precisar de tempo, ofereça uma pausa de até 60 dias.')
         return {'variante_a': a.model_dump()}
-    a = Variante(titulo='Que tal um desafio novo?' if b['3_canal'][l['canal_contato']]['titulo_max'] else '',
-                 texto='São 6 semanas de desafio, no seu ritmo. Abra o app e escolha por onde começar.')
+    oferta = l.get('oferta') or 'uma nova opção'
+    a = Variante(titulo='Um novo passo para sua rotina' if b['3_canal'][l['canal_contato']]['titulo_max'] else '',
+                 texto=f'Conheça {oferta} no app e escolha por onde começar, no seu ritmo.')
     return {'variante_a': a.model_dump()}
