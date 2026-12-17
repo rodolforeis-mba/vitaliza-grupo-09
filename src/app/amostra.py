@@ -15,7 +15,7 @@ import pandas as pd
 AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI.parents[0] / 'modelo'))
 from base import ATRIBUTOS, PROC
-from pontuar import REGRA
+from pontuar import faixa, situacao
 
 DEMO = AQUI / 'demonstracao'
 N = 135
@@ -42,7 +42,7 @@ def gerar_sinteticos(n=N, semente=SEMENTE):
     g, linhas = Gerador(semente), []
     for i in range(n):
         plano = 'anual' if g.numero() < 0.42 else 'mensal'
-        dias = g.inteiro(6, 72) * 5
+        dias = g.inteiro(6, 12) * 5 if plano == 'anual' else g.inteiro(13, 72) * 5
         anual_janela = int(plano == 'anual' and 30 <= dias <= 60)
         renovacao_desligada = int(g.numero() < 0.08)
         atual, anterior = g.inteiro(0, 5), g.inteiro(0, 5)
