@@ -14,7 +14,7 @@ Este registro lista o que a IA propôs nas peças da entrega final e o que o gru
 | 4 | Simulador | "Tirar a cobrança recusada do simulador, porque o peso no modelo tem sinal trocado." | **Manteve**, sem retreinar o modelo. | O treino só tem 238 casos. No teste, quem teve recusa saiu mais (19,6% contra 10,7%). | Diário, entrada 2 |
 | 5 | Oferta por persona (D4) | "Um desafio por perfil: ao ar livre, em casa ou na academia, de boas-vindas e de recomeço." | **Manteve** em 17/12. | O mesmo desafio para todos ignora as personas. O desafio de recomeço é curto porque um desafio longo pesa para quem está parado. | Diário, entrada 7; PR 12 |
 | 6 | Planilha de ROI | "Cenários pelo intervalo de 95% da campanha de agosto: −1,0, −3,5 e −5,9 pp." | **Manteve.** O grupo conferiu as 100 fórmulas no Excel. | O intervalo vem de um teste com controle. Um cenário inventado não teria fonte. | PR 13; `saidas/roi/Vitaliza_ROI.xlsx` |
-| 7 | Board Deck | Redação dos slides, a escolha dos três clientes e a objeção dos 600 maiores scores (578 deles já tinham desligado a renovação). | **Em revisão.** O grupo confere os números e escreve o que só ele sabe. | A frase de 24/11 e o corte defendido antes da aula de 26/11 estão nas conversas do grupo, fora do repositório. | `src/apresentacao/board_deck.py` |
+| 7 | Board Deck | Redação dos slides, a escolha dos três clientes e, no slide 4, comparar o corte padrão de 50% com o corte pela capacidade. | **Em revisão.** O grupo confere os números. | O grupo não tem registro da frase de 24/11 nem do corte defendido antes de 26/11. A comparação usa o teste de 31/07: com 50%, 781 dos 836 contatados já tinham desligado a renovação. | `src/apresentacao/board_deck.py` |
 
 ## Como o grupo conferiu
 

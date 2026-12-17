@@ -197,11 +197,11 @@ texto(s, 6.5, 2.4, 6.0, 2.1, [
     [('Pela capacidade do mês, não por um número fixo. ', {'negrito': True}), ('Os 1.500 maiores scores do mensal (score de 19,5% ou mais) recebem WhatsApp; os demais mensais com renovação ligada, push e e-mail; anuais a 30–60 dias da renovação com score de 10% ou mais entram no piloto do CS (108).', {})],
     [('No teste, os 1.800 maiores riscos tiveram precisão de 55,6% e recall de 68,1%. ', {'negrito': True}), ('10% do mensal e 50% do piloto ficam em controle.', {})]], tam=12)
 tabela(s, 6.2, 4.7, 6.53, [
-    ['Calibração do grupo', 'Texto'],
-    ['Frase de 24/11', '[PREENCHER: frase de precisão ou recall postada no chat em 24/11]'],
-    ['Antes da aula de 26/11', '[PREENCHER: threshold que o grupo defendia]'],
-    ['Depois', 'Corte pela capacidade do CRM, com controle sorteado'],
-], [1.9, 4.63], tam=11, alturas=0.36)
+    ['Corte (teste de 31/07)', 'Contatados', 'Precisão', 'Recall', 'Já desligaram'],
+    ['Referência: score ≥ 50%', '836', '94,7%', '53,9%', '781 (93%)'],
+    ['Adotado: 1.800 maiores', '1.800', '55,6%', '68,1%', '781 (43%)'],
+], [1.85, 1.1, 1.05, 1.0, 1.53], tam=11, alturas=0.36, destaque_col0=True)
+texto(s, 6.2, 5.85, 6.53, 0.35, 'Os 964 contatos a mais do corte adotado são todos de quem ainda tem a renovação ligada, onde a mensagem funciona.', tam=10, cor=CINZA)
 texto(s, 0.6, 4.75, 5.4, 0.4, 'Marcos das 10 semanas', tam=15, cor=ESCURO, negrito=True)
 for i, (sem, txt) in enumerate([('Semana 2', 'Plano no ar: WhatsApp, push e e-mail e piloto do CS, com controle sorteado'),
                                   ('Semana 6', 'Leitura antecipada: entrada no desafio e desligamento da renovação, tratado × controle'),
@@ -346,7 +346,7 @@ tabela(s, 0.6, 1.75, 12.13, [
     ['Claude Code · mensagens', 'Gerar pela API do Claude Haiku 5.5', 'Mudou: mensagens escritas no Claude Code e salvas no app', 'O professor dispensou a API; o prompt é o mesmo'],
     ['Claude Code · simulador', 'Tirar a cobrança recusada, com peso de sinal trocado', 'Manteve, sem retreinar o modelo', 'Só 238 casos no treino'],
     ['Claude Code · decisões D1 a D4', 'Desafio de recomeço para Sem treino', 'Manteve (17/12)', 'Desafio longo é demais para quem está parado'],
-    ['Claude Code · ROI e deck', 'Planilha, cenários pelo intervalo da campanha e redação', 'Revisa os números; preenche a frase de 24/11 e o corte de 26/11', 'Só o grupo tem esses registros'],
+    ['Claude Code · ROI e deck', 'Corte de referência de 50% para comparar com o adotado', 'Manteve no slide 4; revisa os números', 'Sem registro da frase de 24/11, a comparação usa dados do teste'],
 ], [3.0, 3.2, 3.1, 2.83], tam=11, alturas=[0.42, 0.68, 0.68, 0.68, 0.6, 0.6, 0.68])
 
 SAIDA.parent.mkdir(parents=True, exist_ok=True)
