@@ -1,0 +1,11 @@
+situacao,faixa,assinantes_3009,score_medio_3009,assinantes_teste,score_medio_teste,saida_real_teste,saidas_esperadas_60d
+"anual, renova depois de 60 dias",alto,2,1.0,2,1.0,1.0,2.0
+"anual, renova depois de 60 dias",baixo,5575,0.0,5375,0.0,0.0009,5.186
+"anual, renova em 60 dias",alto,87,0.3164,113,0.3357,0.3982,34.646
+"anual, renova em 60 dias",baixo,554,0.0492,492,0.0522,0.0488,27.0244
+"anual, renova em 60 dias",médio,178,0.1371,195,0.1393,0.1179,20.9949
+"mensal, renovação ligada",alto,1570,0.2842,1504,0.2893,0.1868,293.3311
+"mensal, renovação ligada",baixo,1747,0.0699,1497,0.0698,0.0521,91.0261
+"mensal, renovação ligada",médio,2790,0.1458,2510,0.1452,0.1008,281.2231
+"renovação desligada, vence depois de 60 dias",baixo,1549,0.0021,1560,0.0032,0.0006,0.9929
+"renovação desligada, vence em 60 dias",alto,701,0.9758,781,0.9804,0.9693,679.4584

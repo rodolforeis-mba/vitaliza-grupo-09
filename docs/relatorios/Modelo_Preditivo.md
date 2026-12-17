@@ -1,0 +1,122 @@
+# Modelo de saída em 60 dias e regra de contato
+
+**Pergunta:** qual a chance de cada assinante pagante sair até 29/11/2026, e em quem vale a pena agir?
+
+## Em resumo
+
+- **O modelo separa bem quem sai de quem fica.** No teste, a AUC é de 0,926. Entre os 1.800 maiores riscos, 55,6% saíram, 5,3 vezes a média da base (10,5%).
+- **Parte desse acerto não serve para agir.** Quem já desligou a renovação e tem o plano vencendo em 60 dias sai em 97% dos casos, e a campanha de agosto não mudou isso.
+- **Onde a mensagem funciona, a previsão é mais fraca.** Entre os mensais com renovação ligada, a AUC é de 0,66. Os 1.500 maiores riscos desse grupo saíram 18,7%, contra 8,3% dos demais.
+- **No anual, quase ninguém sai fora da renovação** (8 de 6.940). O risco existe só nos 60 dias antes do vencimento.
+
+## Como foi feito
+
+| Base | Retrato | Assinantes | Saíram em 60 dias |
+| --- | --- | ---: | ---: |
+| Treino | 31/05/2026 | 14.102 | 1.703 (12,1%) |
+| Teste | 31/07/2026 | 14.032 | 1.469 (10,5%) |
+| Aplicação | 30/09/2026 | 14.753 | a prever |
+
+- **Sair** é a assinatura terminar nos 60 dias seguintes ao retrato. O teste reproduz os 14.032 ativos e as 1.469 saídas da Aula 6.
+- **Separação no tempo.** O treino termina antes de o teste começar. Cada atributo usa só o que se sabia até o dia do retrato. Plano, canal e renovação vêm dos eventos, não do cadastro de 01/10.
+- **24 atributos em 10 grupos:** plano e renovação, tempo de assinatura, frequência e tipo de treino (app e relógio, sem cópias), uso do app, renovação desligada, cobrança, canal, suporte e perfil declarado.
+
+## Comparação dos modelos
+
+Parâmetros e modelo foram escolhidos por validação cruzada no treino, pela AUC-PR. O teste só mediu.
+
+| Modelo | AUC-PR no treino (validação cruzada) | AUC no teste | AUC-PR no teste | Precisão nos 1.800 | Recall nos 1.800 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **Regressão logística** | **0,715** | **0,926** | 0,741 | 55,6% | 68,1% |
+| Random Forest | 0,711 | 0,926 | 0,741 | 56,3% | 69,0% |
+| Boosting | 0,706 | 0,923 | 0,725 | 55,2% | 67,7% |
+| Árvore de decisão | 0,678 | 0,912 | 0,703 | 53,1% | 65,0% |
+| Regra: renovação desligada | | 0,688 | 0,238 | 31,7% | 38,8% |
+
+**Ficamos com a regressão logística.** Ela empata com o Random Forest (a diferença de AUC vai de −0,003 a +0,003, com 95% de confiança) e mostra o peso de cada fator por assinante, o que o app usa para explicar o risco.
+
+Matriz de confusão nos 1.800 maiores riscos:
+
+| | Saiu | Ficou |
+| --- | ---: | ---: |
+| **No topo** | 1.001 | 799 |
+| **Fora do topo** | 468 | 11.764 |
+
+## O que mais pesa
+
+Queda da AUC quando o grupo de atributos é embaralhado entre as pessoas:
+
+| Grupo | Queda da AUC |
+| --- | ---: |
+| Plano e momento da renovação | 0,311 |
+| Renovação desligada | 0,096 |
+| Frequência de treino | 0,014 |
+| Tempo de assinatura | 0,008 |
+| Os outros seis, cada um | até 0,005 |
+
+O contrato diz **quando** a pessoa pode sair; a frequência de treino ajuda pouco depois disso. Esses pesos mostram associação, não causa.
+
+## Onde o modelo erra
+
+| Recorte do teste | Assinantes | Saíram | AUC |
+| --- | ---: | ---: | ---: |
+| Renovação desligada | 2.344 | 32,3% | 0,992 |
+| Renovação ligada | 11.688 | 6,1% | 0,831 |
+| Anual que renova em 60 dias, renovação ligada | 800 | 11,5% | 0,763 |
+| Mensal com renovação ligada | 5.511 | 11,1% | 0,658 |
+
+- **Das 468 saídas fora dos 1.800, 409 são de mensais com renovação ligada.** Eles saem sem aviso forte nos dados.
+- **Tirar a renovação desligada** reduz a AUC de 0,926 para 0,903. Um modelo treinado só com a renovação ligada não melhora a previsão nesse grupo.
+- **O score fica acima do real no mensal.** Para os mensais com renovação ligada, o score médio é 16,4% e a saída foi de 11,1%. No controle da campanha, que não recebeu mensagem, a distância é menor. Por isso, o ROI deve usar a **taxa observada no teste** por faixa, e não o score.
+
+## Precisão e recall: qual corte usar
+
+| Contatados | Precisão | Recall |
+| ---: | ---: | ---: |
+| 600 | 97,7% | 39,9% |
+| 1.200 | 74,1% | 60,5% |
+| **1.800** | **55,6%** | **68,1%** |
+| 3.600 | 33,9% | 83,2% |
+
+O corte vem da capacidade do mês (1.500 WhatsApp e 300 CS). Um corte menor parece melhor pela precisão, mas escolhe quase só quem já desligou a renovação. Como um contato por WhatsApp custa R$ 0,40, deixar passar quem sairia custa mais que contatar quem ficaria. No anual a conta se inverte, porque a mensagem pode lembrar a pessoa de cancelar.
+
+## Score de 30/09 e regra de contato (provisória)
+
+O modelo prevê cerca de 1.440 saídas até 29/11, pela taxa observada no teste. A regra separa o risco da chance de a mensagem ajudar:
+
+| Público | Decisão | Pessoas | Custo do contato |
+| --- | --- | ---: | ---: |
+| Mensal, renovação ligada, maiores riscos | WhatsApp com o desafio de 6 semanas | 1.500 | R$ 600,00 |
+| Mensal, renovação ligada, demais | Push e e-mail com o desafio | 4.013 | R$ 40,13 |
+| Anual, renova em 30 a 60 dias, score de 10% ou mais | Piloto com o CS: plano personalizado ou pausa | 108 | R$ 1.944,00 |
+| Sorteados dos dois públicos acima | Controle, sem contato | 702 | |
+| Renovação já desligada | Não contatar | 2.250 | |
+| Demais anuais | Não contatar | 6.180 | |
+| **Total** | | **14.753** | **R$ 2.584,13** |
+
+Os valores ficam em [`regra_contato.json`](../../src/modelo/regra_contato.json) e podem mudar sem retreinar o modelo.
+
+**Para Negócios validar:**
+1. **Quem já desligou a renovação.** As personas (item 3.4) propõem contato do CS; o uplift mostra que a mensagem não mudou a saída. A regra segue o uplift.
+2. **Oferta e canal.** O efeito medido em agosto foi por push e e-mail. No WhatsApp e no CS ele ainda é hipótese.
+3. **Piloto do anual.** Com 108 pessoas em cada grupo, só aparece um efeito grande. É um teste exploratório.
+4. **Novos de setembro** (1.148) seguem a regra do plano deles, com mensagem de boas-vindas.
+
+## Limites
+
+- A campanha de 10/08 caiu dentro da janela de teste. No controle, sem mensagem, a AUC é de 0,902.
+- O modelo aprendeu com um único período (junho e julho). A saída do mensal caiu de 20,8% no treino para 14,7% no teste; vale treinar de novo a cada trimestre.
+- Score baixo no anual longe da renovação quer dizer "não sai em 60 dias", e não "está satisfeito". Há 1.549 anuais com a renovação já desligada que vencem depois dessa janela.
+- Os mapas de calor, os posts e o texto dos chamados não entraram. O objetivo 5 do case, que mede o ganho dessas fontes, fica em aberto. Do texto, só o objetivo declarado entrou, pela classificação do item 3.2.
+- Idade e objetivo entram no modelo com peso pequeno, mas não aparecem como motivo nem devem ir para a mensagem.
+
+## Como reproduzir
+
+```
+python src/modelo/base.py       # base dos três retratos
+python src/modelo/treinar.py    # treino, comparação e métricas
+python src/modelo/pontuar.py    # score de 30/09 e regra de contato
+python -m unittest discover -s tests
+```
+
+Resultados agregados em [`saidas/modelo`](../../saidas/modelo/). As listas por assinante ficam em `dados/processados/modelo/`, fora do Git.

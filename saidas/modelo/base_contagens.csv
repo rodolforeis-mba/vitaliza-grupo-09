@@ -1,0 +1,19 @@
+base,retrato,recorte,assinantes,saidas_60d,pct_saida
+treino,2026-05-31,todos,14102,1703.0,12.08
+treino,2026-05-31,mensal,5988,1245.0,20.79
+treino,2026-05-31,anual que renova em 60 dias,998,453.0,45.39
+treino,2026-05-31,anual fora da renovação,7116,5.0,0.07
+treino,2026-05-31,renovação ligada,11965,1022.0,8.54
+treino,2026-05-31,renovação desligada,2137,681.0,31.87
+teste,2026-07-31,todos,14032,1469.0,10.47
+teste,2026-07-31,mensal,5746,844.0,14.69
+teste,2026-07-31,anual que renova em 60 dias,1346,617.0,45.84
+teste,2026-07-31,anual fora da renovação,6940,8.0,0.12
+teste,2026-07-31,renovação ligada,11688,711.0,6.08
+teste,2026-07-31,renovação desligada,2344,758.0,32.34
+aplicacao,2026-09-30,todos,14753,,
+aplicacao,2026-09-30,mensal,6275,,
+aplicacao,2026-09-30,anual que renova em 60 dias,1352,,
+aplicacao,2026-09-30,anual fora da renovação,7126,,
+aplicacao,2026-09-30,renovação ligada,12503,,
+aplicacao,2026-09-30,renovação desligada,2250,,
