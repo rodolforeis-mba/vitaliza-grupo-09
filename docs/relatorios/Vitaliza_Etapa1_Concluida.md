@@ -1,5 +1,7 @@
 # Vitaliza | Etapa 1: análise exploratória e preparação dos dados
 
+> **Documento histórico (etapa 1, novembro de 2026).** Mantido para registro. A segmentação atual está em [Segmentacao_KMeans_3_3.md](Segmentacao_KMeans_3_3.md) e [Personas_3_4.md](Personas_3_4.md); a entrega final, no [README](../../README.md#entrega-final-20122026).
+
 **Data de referência:** 30/09/2026. **Coorte da modelagem posterior:** assinantes pagantes elegíveis em 01/09/2026.  
 **Status:** preparação analítica para K-Means concluída, com ressalva financeira explicitada no item 7.  
 **Fonte da metodologia:** aulas 2 e 3 Inteli; dicionário oficial e documentação de trabalho do GitHub. **Nenhuma alteração aos arquivos brutos.**

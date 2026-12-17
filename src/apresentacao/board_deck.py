@@ -119,7 +119,7 @@ caixa(s, 0, 0, 13.333, 7.5, fundo=ESCURO, forma=MSO_SHAPE.RECTANGLE)
 texto(s, 0.9, 1.5, 11, 0.4, 'VITALIZA · CONSELHO DE ADMINISTRAÇÃO · PLANO DE RETENÇÃO OUT–NOV 2026', tam=14, cor=RGBColor(0x9F, 0xE0, 0xC0), negrito=True)
 texto(s, 0.9, 2.1, 11.4, 2.2, 'Agir antes do cancelamento, em quem a mensagem ainda muda a decisão', tam=44, cor=BRANCO, negrito=True, fonte=TITULO)
 texto(s, 0.9, 4.45, 11, 1.0, ['Recomendação: Caminho B, com score de 60 dias, um desafio por perfil e grupo de controle.',
-                              'Custo de R$ 2,6 mil por ciclo, 6,5% do orçamento de CRM; ROI de 5,6x no cenário base.'], tam=18, cor=RGBColor(0xD8, 0xEF, 0xE3))
+                              'Custo de R$ 2,7 mil por ciclo, 6,8% do orçamento de CRM; ROI de 5,3x no cenário base.'], tam=18, cor=RGBColor(0xD8, 0xEF, 0xE3))
 texto(s, 0.9, 6.3, 11.5, 0.6, 'Grupo 8 · MBA Inteli · dados até 30/09/2026', tam=12, cor=RGBColor(0x9F, 0xE0, 0xC0))
 
 # ------------------------------------------------------------------ 1. diagnóstico
@@ -142,21 +142,24 @@ texto(s, 7.35, 4.7, 5.1, 1.9, 'Em quem agir, com qual mensagem e quanto isso ren
 
 # ------------------------------------------------------------------ 2. quem cancela
 s = novo('2 · QUEM CANCELA — O que os dados dizem?',
-         'O contrato diz quando a pessoa pode sair; o treino diz com quem falar e como',
-         'docs/relatorios/Personas_3_4.md (base de 01/09: 14.319 pagantes); Uplift_Campanha_Agosto.md; saidas/modelo/score_por_persona.csv.', 2)
+         'O score aponta onde está o risco; o contrato diz com quem ainda vale falar',
+         'saidas/modelo/score_por_persona.csv (score de 30/09, 14.753 pagantes); docs/relatorios/Personas_3_4.md (saída e receita de setembro, base de 01/09); Uplift_Campanha_Agosto.md.', 2)
+C = {'negrito': True, 'cor': CORAL}
 tabela(s, 0.6, 1.75, 8.1, [
-    ['Persona', 'Assinantes', 'Saída com renovação no mês*', 'Receita mensal', 'Contatados em 30/09'],
-    ['Sem treino', '1.127 (7,9%)', [('70,0%', {'negrito': True, 'cor': CORAL})], 'R$ 27,7 mil', '38'],
-    ['Esporádicos ao ar livre', '2.623 (18,3%)', [('22,4%', {'negrito': True, 'cor': CORAL})], 'R$ 74,2 mil', '536'],
-    ['Novos', '1.747 (12,2%)', '7,9%', 'R$ 59,5 mil', '885 + 625 de setembro'],
-    ['Treino em ambiente fechado', '4.701 (32,8%)', '7,8%', 'R$ 148,7 mil', '1.839'],
-    ['Frequentes ao ar livre', '4.121 (28,8%)', '5,5%', 'R$ 131,8 mil', '1.698'],
-], [2.35, 1.35, 1.65, 1.3, 1.45], tam=12, alturas=0.46)
-texto(s, 0.6, 4.65, 8.1, 0.5, '*Anual: no mês do aniversário do plano; mensal: no mês. Fora do aniversário, o anual quase não sai (8 de 7.652).', tam=10, cor=CINZA)
-texto(s, 0.6, 5.1, 8.1, 0.4, 'O que mudou desde o Artefato 1', tam=15, cor=ESCURO, negrito=True)
-texto(s, 0.6, 5.5, 8.1, 1.45, [
-    [('Antes: ', {'negrito': True}), ('4 personas de K=5, com "Ativos Estáveis" num grupo só e um risco que misturava quem já tinha desligado a renovação (452 das 714 saídas).', {})],
-    [('Depois (devolutiva de 08/12): ', {'negrito': True}), ('separamos ar livre de ambiente fechado, porque pedem ofertas diferentes, e medimos o risco só de quem podia sair no mês.', {})]], tam=12)
+    ['Persona', 'Assinantes em 30/09', 'Score médio', 'Risco alto (≥ 20%)', 'Recebem contato', 'Saída em set.*', 'Receita mensal*'],
+    ['Sem treino', '1.007', [('17,0%', C)], '206', '38', [('70,0%', C)], 'R$ 27,7 mil'],
+    ['Esporádicos ao ar livre', '2.427', [('15,5%', C)], '431', '536', [('22,4%', C)], 'R$ 74,2 mil'],
+    ['Novos', '1.656', '14,8%', '455', '885', '7,9%', 'R$ 59,5 mil'],
+    ['Novo em setembro', '1.148', '13,0%', '304', '625', '—', '—'],
+    ['Frequentes ao ar livre', '4.002', '10,0%', '647', '1.698', '5,5%', 'R$ 131,8 mil'],
+    ['Treino em ambiente fechado', '4.513', '8,9%', '317', '1.839', '7,8%', 'R$ 148,7 mil'],
+    [[('Total', {'negrito': True})], [('14.753', {'negrito': True})], '', [('2.360', {'negrito': True})], [('5.621', {'negrito': True})], '', ''],
+], [2.05, 1.0, 0.85, 0.95, 1.0, 1.1, 1.15], tam=11, alturas=0.38)
+texto(s, 0.6, 4.88, 8.1, 0.5, '*Base de 01/09: anual no mês do aniversário do plano, mensal no mês. Novo em setembro não tinha um mês completo. Fora do aniversário, o anual quase não sai (8 de 7.652).', tam=10, cor=CINZA)
+texto(s, 0.6, 5.4, 8.1, 0.4, 'O que mudou desde o Artefato 1', tam=15, cor=ESCURO, negrito=True)
+texto(s, 0.6, 5.8, 8.1, 1.15, [
+    [('Antes: ', {'negrito': True}), ('4 personas de K=5, com um risco que misturava quem já tinha desligado a renovação (452 das 714 saídas).', {})],
+    [('Depois (devolutiva de 08/12): ', {'negrito': True}), ('ar livre separado de ambiente fechado, risco medido pelo modelo de 60 dias e contato decidido pelo contrato.', {})]], tam=12)
 caixa(s, 9.0, 1.75, 3.73, 5.15, fundo=ESCURO)
 texto(s, 9.3, 1.95, 3.2, 0.4, 'Quem recebe contato (Siegel)', tam=15, cor=BRANCO, negrito=True)
 texto(s, 9.3, 2.45, 3.2, 4.4, [
@@ -171,7 +174,7 @@ s = novo('3 · AS DUAS APOSTAS — O que cada caminho entrega?',
 tabela(s, 0.6, 1.8, 12.13, [
     ['', 'A · Agir no cancelamento (tela do site)', 'B · Agir antes, com o score de 60 dias'],
     ['Impacto financeiro', 'Sem dado de reversão na tela. Para igualar o B (cerca de 97 saídas evitadas por mês), precisaria reverter 35% das ~280 saídas mensais pelo site, com oferta paga (premissa do grupo)',
-     '193 saídas evitadas por ciclo de 60 dias no cenário base: R$ 17,2 mil retidos para R$ 2,6 mil de custo (ROI de 5,6x)'],
+     '193 saídas evitadas por ciclo de 60 dias no cenário base: R$ 17,2 mil retidos para R$ 2,7 mil de custo (ROI de 5,3x)'],
     ['Alcance', '30% das saídas (1.118 de 3.389): só quem paga pelo site. Na loja, a Vitaliza recebe dois avisos, sem motivo',
      'Assinantes nos dois canais: 5.513 mensais e 108 anuais por ciclo, respeitando os tetos de 1.500 WhatsApp e 300 CS'],
     ['Risco', 'A pessoa já decidiu: quem desligou a renovação saiu 28,6% com ou sem mensagem. A oferta vira desconto para quem já ia sair',
@@ -186,7 +189,7 @@ s = novo('4 · A RECOMENDAÇÃO — O que propomos?',
          'Modelo_Preditivo.md (teste de 31/07: AUC 0,926; precisão e recall nos 1.800 maiores riscos); score_teste e base_teste (578 dos 600 maiores scores); regra_contato.json; Uplift_Campanha_Agosto.md.', 4)
 for i, (n, t, d) in enumerate([('1', 'É onde a ação funcionou', 'O desafio reduziu a saída do mensal em 3,5 pp (de 1,0 a 5,9 pp, 95%).'),
                                  ('2', 'Abrange os dois canais', 'Inclui assinantes que pagam pelo site e pelas lojas; a tela de cancelamento só alcança o site.'),
-                                 ('3', 'Cabe no orçamento', 'R$ 2,6 mil por ciclo: 6,5% dos R$ 40 mil de CRM.')]):
+                                 ('3', 'Cabe no orçamento', 'R$ 2,7 mil por ciclo: 6,8% dos R$ 40 mil de CRM.')]):
     y = 1.8 + i * 0.95
     c = caixa(s, 0.6, y, 0.55, 0.55, fundo=VERDE, forma=MSO_SHAPE.OVAL)
     texto(s, 0.6, y + 0.1, 0.55, 0.4, n, tam=16, cor=BRANCO, negrito=True, alin=PP_ALIGN.CENTER)
@@ -212,8 +215,8 @@ texto(s, 6.2, 6.25, 6.53, 0.7, [[('A melhor objeção: ', {'negrito': True, 'cor
 
 # ------------------------------------------------------------------ 5. plano e métricas
 s = novo('5 · PLANO E MÉTRICAS — Quanto custa, quanto volta e como acompanhamos?',
-         'O plano custa R$ 2,6 mil por ciclo e se paga nos três cenários',
-         'saidas/roi/Vitaliza_ROI.xlsx e ROI_Plano_Retencao.md (uplift: campanha de agosto; valor: margem de R$ 29,72 × 3 meses, Aula 9; IA: R$ 0,0016 por chamada que retorna duas variantes); regra_contato.json.', 5)
+         'O plano custa R$ 2,7 mil por ciclo e se paga nos três cenários',
+         'saidas/roi/Vitaliza_ROI.xlsx (uplift: campanha de agosto; valor: margem de R$ 29,72 × 3 meses, Aula 9; IA: R$ 0,0016 por chamada; servidor: US$ 12 por mês); regra_contato.json.', 5)
 tabela(s, 0.6, 1.75, 7.4, [
     ['Segmento', 'Canal', 'Oferta (decisão D4)'],
     ['Mensal, 1.500 maiores scores', 'WhatsApp', 'Desafio do perfil'],
@@ -225,11 +228,12 @@ texto(s, 0.6, 4.55, 7.4, 0.4, 'Como acompanhamos', tam=15, cor=ESCURO, negrito=T
 texto(s, 0.6, 4.95, 7.4, 2.0, [
     [('Uplift: ', {'negrito': True}), ('saída em 60 dias, tratado × controle, por segmento e por oferta.', {})],
     [('Sinais antecipados: ', {'negrito': True}), ('entrada no desafio e desligamento da renovação.', {})],
+    [('Retenção em 60 dias do mensal: ', {'negrito': True}), ('85,3% no controle; meta de 88,8% no tratado (cenário base).', {})],
     [('Payback e custo por saída evitada, ', {'negrito': True}), ('contra a planilha.', {})],
     [('Reavaliação na semana 10: ', {'negrito': True}), ('se o tratado não sair menos que o controle, o plano para.', {})]], tam=12)
 cd = CategoryChartData()
 cd.categories = ['Pessimista (−1,0 pp)', 'Base (−3,5 pp)', 'Otimista (−5,9 pp)']
-cd.add_series('ROI', (0.9, 5.6, 10.2))
+cd.add_series('ROI', (0.8, 5.3, 9.6))
 g = s.shapes.add_chart(XL_CHART_TYPE.COLUMN_CLUSTERED, Inches(8.3), Inches(1.65), Inches(4.43), Inches(3.05), cd).chart
 g.has_legend = False
 g.has_title = True
@@ -251,9 +255,9 @@ tabela(s, 8.3, 4.85, 4.43, [
     ['', 'Pess.', 'Base', 'Otim.'],
     ['Saídas evitadas', '55', '193', '325'],
     ['Valor retido', 'R$ 4,9 mil', 'R$ 17,2 mil', 'R$ 29,0 mil'],
-    ['Payback (meses)', '1,6', '0,5', '0,3'],
+    ['Payback (meses)', '1,7', '0,5', '0,3'],
 ], [1.55, 0.95, 0.98, 0.95], tam=11, alturas=0.36)
-texto(s, 8.3, 6.35, 4.43, 0.6, 'Custo igual nos três: R$ 2.593, dos quais R$ 1.944 são o piloto do CS, que entra com efeito zero.', tam=10, cor=CINZA)
+texto(s, 8.3, 6.35, 4.43, 0.6, 'Custo igual nos três: R$ 2.730, com R$ 1.944 do piloto do CS (efeito zero) e R$ 137 de servidor do app.', tam=10, cor=CINZA)
 
 # ------------------------------------------------------------------ 6. riscos
 s = novo('6 · RISCOS — O que pode dar errado e qual é o plano B?',
@@ -261,7 +265,7 @@ s = novo('6 · RISCOS — O que pode dar errado e qual é o plano B?',
          'saidas/roi/Vitaliza_ROI.xlsx (cenário pessimista); Uplift_Campanha_Agosto.md (+3,5 pp de desligamento no anual com cupom); Modelo_Preditivo.md (score de 16,4% contra 11,1% observados no mensal).', 6)
 tabela(s, 0.6, 1.75, 12.13, [
     ['Risco', 'Impacto em R$', 'Sinal de alerta', 'Plano B'],
-    ['Efeito menor que o medido: o desafio por perfil e o WhatsApp não foram testados', 'Valor retido cai de R$ 17,2 mil para R$ 4,9 mil (ROI de 0,9x)',
+    ['Efeito menor que o medido: o desafio por perfil e o WhatsApp não foram testados', 'Valor retido cai de R$ 17,2 mil para R$ 4,9 mil (ROI de 0,8x)',
      'Semana 6: entrada no desafio e desligamento iguais aos do controle', 'Voltar ao desafio único medido em agosto; levar o WhatsApp para push'],
     ['Acordar quem estava quieto: anual lembrado de cancelar', 'A campanha encontrou +3,5 pp de desligamento da renovação com cupom no anual (intenção de sair, não saída efetiva)',
      'Mais desligamentos no tratado que no controle do piloto', 'Não extrapolar para perda efetiva; manter o piloto controlado e o anual fora da janela sem contato'],
@@ -344,6 +348,19 @@ tabela(s, 0.6, 1.75, 12.13, [
     ['Claude Code · decisões D1 a D4', 'Desafio de recomeço para Sem treino', 'Manteve (17/12)', 'Desafio longo é demais para quem está parado'],
     ['Claude Code · ROI e deck', 'Corte de referência de 50% para comparar com o adotado', 'Manteve no slide 4; revisa os números', 'Sem registro da frase de 24/11, a comparação usa dados do teste'],
 ], [3.0, 3.2, 3.1, 2.83], tam=11, alturas=[0.42, 0.68, 0.68, 0.68, 0.6, 0.6, 0.68])
+
+
+# ------------------------------------------------------------------ notas: onde está cada número
+ONDE = {
+    1: 'Churn de 6,6% e 5,6%, saídas de jun. a set. e base de 14.753: src/validacao/recalculo_valores.py -> saidas/validacao/validacao.md. 970 = 6,6% x 14.753; R$ 115 mil = 970 x R$ 118 de CAC (enunciado, seção 03). 70% pela loja: enunciado, seção 01.',
+    2: 'Assinantes, score médio, risco alto e contatos: src/modelo/pontuar.py -> saidas/modelo/score_por_persona.csv. Saída e receita de setembro: src/personas/personas_3_4.py -> saidas/personas/ e Personas_3_4.md. 3,5 pp e 28,6%: Uplift_Campanha_Agosto.md.',
+    3: 'Saídas pela loja e pelo site: validacao.md. 193 saídas evitadas, R$ 17,2 mil e ROI: src/roi/planilha.py -> saidas/roi/Vitaliza_ROI.xlsx, aba Cenários. Precisão e AUC: Modelo_Preditivo.md.',
+    4: 'Precisão e recall por corte: src/modelo/treinar.py -> saidas/modelo/precisao_recall_por_corte.csv. Corte de 50% e 578 dos 600: score_teste.parquet com base_teste.parquet (dados/processados/modelo). Regra de contato: src/modelo/regra_contato.json.',
+    5: 'Todos os números: saidas/roi/Vitaliza_ROI.xlsx (aba Cenários; premissas com fonte na aba Premissas). Público por canal: saidas/modelo/plano_contato.csv.',
+    6: 'Cenário pessimista: Vitaliza_ROI.xlsx. 5.577 anuais fora da janela: score_3009.parquet, situação "anual, renova depois de 60 dias". +3,5 pp de desligamento com cupom: Uplift_Campanha_Agosto.md. Score de 16,4% contra 11,1%: Modelo_Preditivo.md.',
+}
+for i, txt in ONDE.items():
+    prs.slides[i].notes_slide.notes_text_frame.text = 'Onde está cada número. ' + txt
 
 SAIDA.parent.mkdir(parents=True, exist_ok=True)
 prs.save(SAIDA)

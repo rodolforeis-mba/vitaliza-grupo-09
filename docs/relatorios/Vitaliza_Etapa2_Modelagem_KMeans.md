@@ -1,5 +1,7 @@
 # Vitaliza | Etapa 2 concluída: segmentação por K-Means
 
+> **Documento histórico (etapa 1, novembro de 2026).** Mantido para registro. A segmentação atual está em [Segmentacao_KMeans_3_3.md](Segmentacao_KMeans_3_3.md) e [Personas_3_4.md](Personas_3_4.md); a entrega final, no [README](../../README.md#entrega-final-20122026).
+
 **Data-base:** 01/09/2026 (atributos até 31/08/2026). **Coorte:** 14.319 assinaturas pagantes, 14.319 contas distintas. **Situação:** modelagem e segmentação executadas, sem gerar o HTML final. **Fontes:** base processada da Etapa 1; aula 3 Inteli, especialmente avaliação por inércia, silhueta, estabilidade e leitura de negócio (páginas 80–92). Nenhum dado bruto ou arquivo GitHub foi alterado.
 
 ## 1. Objetivo e unidade analítica

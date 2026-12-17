@@ -244,7 +244,7 @@ def main():
         [('10,3%', {'tam': 30, 'negrito': True, 'cor': RISK, 'fonte': HEAD}), (' de churn', {})],
         [('21 treinos ou mais', {'negrito': True})],
         [('2,5%', {'tam': 30, 'negrito': True, 'fonte': HEAD}), (' de churn', {})],
-        [('Base: ' + pct(base_pct, 2) + '. Quem teve queda forte de agosto contra julho saiu 10,2%.', {'tam': 13, 'cor': MUTED})]], tam=15)
+        [('Base: ' + pct(base_pct, 2) + '. No grupo com queda forte de treino (agosto contra julho), a saída foi de 10,2%, contra a base acima.', {'tam': 13, 'cor': MUTED})]], tam=15)
     rodape(s, 5)
     notas(s, 'Detalhe por faixa em saidas/eda/03_churn_por_faixa.png. Nenhuma variável sozinha passa de 0,67 de AUC: separar bem pede combinar sinais, o que fica para o modelo preditivo de 20/12.')
 

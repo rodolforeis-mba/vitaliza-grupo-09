@@ -2,6 +2,21 @@
 
 Projeto do MBA IA for Business do Inteli para estudar a saída de assinantes da Vitaliza e identificar oportunidades de retenção. Data de corte das análises: 30/09/2026.
 
+## Entrega final (20/12/2026)
+
+| Peça | Arquivo | Como gerar |
+| --- | --- | --- |
+| Board Deck (6 slides e anexos) | [saidas/apresentacao/Vitaliza_Board_Deck.pptx](saidas/apresentacao/Vitaliza_Board_Deck.pptx) | `python src/apresentacao/board_deck.py` |
+| Planilha do ROI, com fórmulas | [saidas/roi/Vitaliza_ROI.xlsx](saidas/roi/Vitaliza_ROI.xlsx) · resumo em [ROI_Plano_Retencao.md](docs/relatorios/ROI_Plano_Retencao.md) | `python src/roi/planilha.py` |
+| Anexo A · Diário de decisões | [docs/relatorios/Diario_Decisoes.md](docs/relatorios/Diario_Decisoes.md) | — |
+| Anexo B · Registro de uso de IA | [docs/relatorios/Registro_Uso_IA.md](docs/relatorios/Registro_Uso_IA.md) | — |
+| Modelo de churn em 60 dias | [docs/relatorios/Modelo_Preditivo.md](docs/relatorios/Modelo_Preditivo.md) | `python src/modelo/base.py`, `treinar.py` e `pontuar.py` |
+| App de retenção (risco, decisão e mensagem) | `src/app/app.py` · guia em `docs/relatorios/App_Mensagens.md` | `marimo run src/app/app.py` |
+| Segmentação e personas | [Segmentacao_KMeans_3_3.md](docs/relatorios/Segmentacao_KMeans_3_3.md) · [Personas_3_4.md](docs/relatorios/Personas_3_4.md) | `python src/segmentacao/kmeans_3_3.py`, `python src/personas/personas_3_4.py` |
+| Efeito da campanha de agosto | [Uplift_Campanha_Agosto.md](docs/relatorios/Uplift_Campanha_Agosto.md) | `python src/campanha/uplift_campanha.py` |
+
+Os relatórios das etapas 1 a 3 (`Vitaliza_Etapa*.md`), o mini deck com K=5 e `docs/TRATATIVA_CASE.md` são históricos: ficam como registro do caminho, e a versão atual é a da tabela acima.
+
 ## Estrutura
 
 - `docs/`: enunciado, dicionário de dados e premissas.
@@ -27,7 +42,7 @@ Os dados do data room devem ser copiados separadamente para `dados/brutos/`. Dad
 
 ## Entrada dos integrantes
 
-1. Aceite o convite do repositório privado com sua conta do GitHub.
+1. O repositório é público. Para contribuir, aceite o convite de colaborador com sua conta do GitHub.
 2. Clone o repositório em uma pasta local fora de OneDrive, iCloud ou Google Drive.
 3. Crie `dados/brutos/` e `dados/processados/`; copie o data room separadamente, conforme o roteiro da aula.
 4. Crie e ative `.venv` e instale `requirements.txt`. Depois proteja os dados originais contra escrita no seu sistema.

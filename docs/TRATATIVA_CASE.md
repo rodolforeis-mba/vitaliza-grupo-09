@@ -1,11 +1,13 @@
 # Tratativa do case Vitaliza do grupo 8
 
+> **Documento histórico:** plano de trabalho do início do case. A entrega final está no [README](../README.md#entrega-final-20122026).
+
 Este arquivo orienta a continuidade do trabalho do MBA IA for Business do Inteli: estudar a saída de assinantes da Vitaliza, investigar fatores associados e propor ações de retenção apoiadas em evidências. É o plano do grupo e não substitui o enunciado, o dicionário de dados ou as premissas oficiais, ainda pendentes.
 
 ## Identificação e continuidade
 
 - Projeto: Vitaliza, grupo 8.
-- Repositório privado: https://github.com/rodolforeis-mba/vitaliza-grupo-09.
+- Repositório público: https://github.com/rodolforeis-mba/vitaliza-grupo-09. Por ser público, ele não guarda dados de assinantes: o app usa uma amostra sintética.
 - Branch de trabalho publicada: main.
 - Regras obrigatórias: [AGENTS.md](../AGENTS.md).
 - Inventário técnico: [saidas/inventario.md](../saidas/inventario.md).
@@ -88,7 +90,7 @@ As etapas abaixo são propostas de trabalho; não representam conclusões já ob
 ## Pendências e próximo passo
 
 - [x] Estrutura, ambiente, regras e inventário técnico criados.
-- [x] Repositório privado publicado e vinculado a este projeto.
+- [x] Repositório publicado (público) e vinculado a este projeto.
 - [x] Novo envio conferido: 11 CSVs, 1 parquet e 2 ZIPs, idênticos aos originais já organizados.
 - [x] Arquivos enviados organizados em pasta persistente do projeto, sem modificar seu conteúdo.
 - [x] Receber enunciado, dicionário e premissas oficiais (PDFs em `docs/`; premissas na seção 03 do enunciado; versão Markdown em `docs/dicionario_dados.md`).

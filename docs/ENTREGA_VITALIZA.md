@@ -1,5 +1,7 @@
 # Vitaliza | Grupo 8 | Entrega de análise exploratória, K-Means e retenção
 
+> **Entrega final (20/12/2026):** o índice das peças finais está no [README](../README.md#entrega-final-20122026). Este arquivo registra a entrega da semana 5.
+
 ## Acesso à apresentação
 
 **[Abrir HTML interativo](saidas/dashboard/Vitaliza_Relatorio_Final_Interativo.html)**
