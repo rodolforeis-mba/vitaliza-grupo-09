@@ -1,0 +1,301 @@
+"""Planilha de ROI do plano de retenção (Board Deck, slides 3 a 5).
+
+Gera saidas/roi/Vitaliza_ROI.xlsx com fórmulas abertas: quem muda uma premissa vê todos os números mudarem.
+O público vem do plano de contato do modelo (saidas/modelo/plano_contato.csv); as demais premissas estão
+na aba Premissas, cada uma com a fonte. Rodar: python src/roi/planilha.py
+"""
+from pathlib import Path
+
+import pandas as pd
+import xlsxwriter
+
+ROOT = Path(__file__).resolve().parents[2]
+PLANO = ROOT / 'saidas/modelo/plano_contato.csv'
+SAIDA = ROOT / 'saidas/roi/Vitaliza_ROI.xlsx'
+
+FONTE = 'Arial'
+AZUL, VERDE, AMARELO, CINZA = '#0000FF', '#008000', '#FFFF00', '#595959'
+REAIS = '"R$" #,##0.00;("R$" #,##0.00);"-"'
+REAIS0 = '"R$" #,##0;("R$" #,##0);"-"'
+PCT = '0.0%;(0.0%);"-"'
+INT = '#,##0;(#,##0);"-"'
+DEC1 = '#,##0.0;(#,##0.0);"-"'
+VEZES = '0.0"x";(0.0"x");"-"'
+
+# (nome, rótulo, valor ou fórmula, formato, unidade, fonte)
+PREMISSAS = [
+    ('Preço e margem', None),
+    ('preco_mensal', 'Preço do plano mensal', 39.90, REAIS, 'R$ por mês', 'Enunciado, seção 03; pagamentos.csv desde 01/03/2026'),
+    ('preco_anual', 'Preço do plano anual', 299.90, REAIS, 'R$ por ano', 'Enunciado, seção 03'),
+    ('taxa_loja', 'Taxa da loja (App Store e Google Play)', 0.15, PCT, 'da receita', 'Enunciado, seção 03. É a maior taxa (cartão 3,5%, Pix 0,99%): a conta fica conservadora'),
+    ('custo_servir', 'Custo de servir', 4.20, REAIS, 'R$ por assinante por mês', 'Enunciado, seção 03'),
+    ('margem_mensal', 'Margem mensal do plano mensal', '=preco_mensal*(1-taxa_loja)-custo_servir', REAIS, 'R$ por mês', 'Cálculo. Confere com a Aula 9: R$ 29,72'),
+    ('liquido_anual', 'Receita líquida do plano anual', '=preco_anual*(1-taxa_loja)', REAIS, 'R$ por ano', 'Cálculo. Confere com a validação: R$ 254,92'),
+    ('margem_anual', 'Margem de um ano do plano anual', '=liquido_anual-12*custo_servir', REAIS, 'R$ por ano', 'Cálculo. Confere com Premissas_Custo_ROI.md: R$ 204,52'),
+    ('meses_retidos', 'Meses de margem contados por saída evitada', 3, INT, 'meses', 'Aula 9: valor de um cliente retido = margem × 3 meses'),
+    ('valor_retido_mensal', 'Valor de uma saída evitada no mensal', '=margem_mensal*meses_retidos', REAIS, 'R$', 'Cálculo. A Aula 9 chega a R$ 89,16 com a margem arredondada'),
+    ('Saída e LTV', None),
+    ('saida60_mensal', 'Saída do plano mensal em 60 dias', 0.1469, PCT, 'dos assinantes', 'Modelo, base de teste (31/07 a 29/09): 844 de 5.746. saidas/modelo/base_contagens.csv'),
+    ('churn_mensal', 'Saída do plano mensal por mês', '=1-(1-saida60_mensal)^(1/2)', PCT, 'ao mês', 'Cálculo: taxa de 60 dias convertida para 30 dias'),
+    ('ltv_mensal', 'LTV do assinante mensal', '=margem_mensal/churn_mensal', REAIS, 'R$', 'Cálculo: margem mensal ÷ saída mensal (vida média de 1 ÷ saída meses)'),
+    ('Canais de contato', None),
+    ('custo_push_email', 'Push e e-mail, por contato', 0.01, REAIS, 'R$', 'Enunciado, seção 03 (push desprezível, e-mail R$ 0,01)'),
+    ('custo_whats', 'WhatsApp, por mensagem', 0.40, REAIS, 'R$', 'Enunciado, seção 03'),
+    ('custo_cs', 'CS (ligação ou chat ativo), por atendimento', 18.00, REAIS, 'R$', 'Enunciado, seção 03'),
+    ('teto_whats', 'Teto de WhatsApp', 1500, INT, 'mensagens por mês', 'Enunciado, seção 03'),
+    ('teto_cs', 'Teto de CS', 300, INT, 'atendimentos por mês', 'Enunciado, seção 03'),
+    ('IA generativa (Claude Haiku 5.5)', None),
+    ('tokens_entrada', 'Tokens de entrada por chamada (duas variantes)', 1500, INT, 'tokens', 'Premissa: instrução, segmento, score e variáveis do cliente'),
+    ('tokens_saida', 'Tokens de saída por chamada (duas variantes)', 250, INT, 'tokens', 'Premissa estimada para as duas variantes; não medida em chamada real'),
+    ('usd_entrada', 'Preço de entrada', 0.10, '"US$" 0.00', 'por milhão de tokens', 'Tabela de preços da Anthropic, consultada em 12/12/2026'),
+    ('usd_saida', 'Preço de saída', 0.50, '"US$" 0.00', 'por milhão de tokens', 'Idem'),
+    ('cambio', 'Câmbio', 5.71, '"R$" 0.00', 'R$ por US$', 'Dólar comercial em 09/12/2026'),
+    ('custo_ia_msg', 'Custo de IA por chamada (duas variantes)', '=(tokens_entrada*usd_entrada+tokens_saida*usd_saida)/1000000*cambio', '"R$" 0.0000', 'R$', 'Cálculo'),
+    ('infra_usd_mes', 'Servidor do app (2 GB de memória, 2 vCPUs)', 12, '"US$" 0.00', 'por mês', 'Premissa do grupo: Amazon Lightsail, Linux 2 GB, tabela da AWS consultada em 17/12/2026'),
+    ('meses_ciclo', 'Duração de um ciclo do plano', 2, INT, 'meses', 'Janela de 60 dias do modelo'),
+    ('custo_infra', 'Infraestrutura do app por ciclo', '=infra_usd_mes*cambio*meses_ciclo', REAIS, 'R$', 'Cálculo'),
+    ('Ofertas', None),
+    ('custo_desafio', 'Desafio por perfil (decisão D4)', 0, REAIS, 'R$ por pessoa', 'Enunciado, seção 03: plano ou conteúdo personalizado, sem custo direto'),
+    ('desconto_cupom', 'Cupom: desconto', 0.30, PCT, 'do preço', 'Enunciado, seção 03'),
+    ('meses_cupom', 'Cupom: duração', 3, INT, 'meses', 'Enunciado, seção 03'),
+    ('custo_cupom', 'Cupom: custo por pessoa que usa', '=preco_mensal*desconto_cupom*meses_cupom', REAIS, 'R$', 'Cálculo: R$ 35,91'),
+    ('Orçamento', None),
+    ('orcamento', 'Orçamento mensal de CRM', 40000, REAIS0, 'R$ por mês', 'Enunciado, seção 03. Já inclui descontos e IA'),
+]
+
+CENARIOS = [  # efeito do desafio na saída do mensal: intervalo de 95% da campanha de agosto
+    ('Pessimista', 0.010, 'limite inferior do intervalo de 95%'),
+    ('Base', 0.035, 'efeito medido'),
+    ('Otimista', 0.059, 'limite superior do intervalo de 95%'),
+]
+
+
+def main():
+    bruto = pd.read_csv(PLANO).fillna({'canal_contato': '', 'oferta': ''})
+    # com a decisão D4, o mensal tem uma linha por oferta; a planilha soma por decisão e canal
+    bruto['peso_score'] = bruto.score_medio * bruto.assinantes
+    plano = bruto.groupby(['decisao', 'canal_contato'], sort=False).agg(
+        oferta=('oferta', lambda o: ' · '.join(sorted(set(o) - {''}))), assinantes=('assinantes', 'sum'),
+        peso_score=('peso_score', 'sum'), saidas_esperadas_60d=('saidas_esperadas_60d', 'sum')).reset_index()
+    plano['score_medio'] = plano.peso_score / plano.assinantes
+    print('Plano de contato:', len(bruto), 'linhas ->', len(plano), 'grupos;', int(plano.assinantes.sum()), 'assinantes')
+    SAIDA.parent.mkdir(parents=True, exist_ok=True)
+    wb = xlsxwriter.Workbook(SAIDA)
+    wb.set_properties({'title': 'Vitaliza: ROI do plano de retenção', 'author': 'Grupo 8'})
+    base = {'font_name': FONTE, 'font_size': 10, 'valign': 'top'}
+
+    def f(**k):
+        return wb.add_format({**base, **k})
+
+    titulo = f(bold=True, font_size=14)
+    secao = f(bold=True, font_size=11, bottom=1)
+    cab = f(bold=True, bg_color='#E8F5EE', bottom=1, text_wrap=True)
+    texto = f(text_wrap=True)
+    nota = f(font_color=CINZA, italic=True, text_wrap=True)
+    negrito = f(bold=True)
+
+    def entrada(fmt, chave=False):
+        return f(num_format=fmt, font_color=AZUL, **({'bg_color': AMARELO} if chave else {}))
+
+    def formula(fmt, cor='#000000', bold=False):
+        return f(num_format=fmt, font_color=cor, bold=bold)
+
+    # ---------------- Leia-me
+    ws = wb.add_worksheet('Leia-me')
+    ws.set_column('A:A', 110)
+    linhas = [
+        ('Vitaliza: ROI do plano de retenção', titulo),
+        ('Grupo 8 · dados até 30/09/2026 · gerada por src/roi/planilha.py', nota),
+        ('', None),
+        ('O que a planilha responde', secao),
+        ('Quanto o plano de contato do modelo (Caminho B: agir antes do cancelamento, pelo score de risco) devolve em margem, '
+         'quanto custa e em quanto tempo se paga, em três cenários de efeito.', texto),
+        ('', None),
+        ('Abas', secao),
+        ('Premissas: preços, taxas, margem, LTV, canais, IA, ofertas e orçamento, cada um com a fonte.', texto),
+        ('Público: quantas pessoas cada decisão alcança, vindo do plano de contato do modelo para 30/09.', texto),
+        ('Cenários: saídas evitadas, valor retido, custos, ROI, payback, efeito mínimo para se pagar e a comparação com o cupom.', texto),
+        ('', None),
+        ('Cores', secao),
+        ('Azul: número digitado (premissa ou dado). Fundo amarelo: premissa-chave, que vale a pena testar. '
+         'Preto: fórmula. Verde: fórmula que busca outra aba.', texto),
+        ('', None),
+        ('Limitações', secao),
+        ('1. O efeito do desafio foi medido por push e e-mail na campanha de agosto. Para o WhatsApp, a planilha usa o mesmo efeito: é premissa, não resultado.', texto),
+        ('2. O efeito é a redução média, em pontos percentuais, no mensal da campanha. O plano contata quem tem mais risco; '
+         'se o efeito crescer com o risco, a conta está subestimada.', texto),
+        ('3. No anual, a campanha não reduziu a saída. O piloto de CS entra com efeito zero nos três cenários: '
+         'é custo de aprender, com grupo de controle, e não ganho esperado.', texto),
+        ('4. Quem já desligou a renovação não é contatado (decisão D2): saiu cerca de 29% com ou sem mensagem na campanha.', texto),
+        ('5. O valor por saída evitada segue a Aula 9 (margem de 3 meses). A linha com o LTV mostra o teto, se a pessoa ficar a vida média toda.', texto),
+        ('6. A conta vale para um ciclo do plano (janela de 60 dias a partir de 30/09/2026).', texto),
+        ('7. A campanha mediu um desafio único de 6 semanas. O desafio por perfil (decisão D4) usa o mesmo efeito; '
+         'o grupo de controle de cada perfil vai mostrar se ele muda.', texto),
+    ]
+    for i, (t, fm) in enumerate(linhas):
+        ws.write(i, 0, t, fm) if fm else ws.write(i, 0, t)
+
+    # ---------------- Premissas
+    ws = wb.add_worksheet('Premissas')
+    ws.set_column('A:A', 46)
+    ws.set_column('B:B', 14)
+    ws.set_column('C:C', 24)
+    ws.set_column('D:D', 90)
+    ws.write('A1', 'Premissas', titulo)
+    ws.write('A2', 'Azul: número digitado. Preto: fórmula. Mudar um valor azul atualiza a aba Cenários.', nota)
+    ws.write_row('A4', ['Premissa', 'Valor', 'Unidade', 'Fonte'], cab)
+    r = 4
+    for p in PREMISSAS:
+        if p[1] is None:
+            r += 1
+            ws.write(r, 0, p[0], secao)
+            r += 1
+            continue
+        nome, rotulo, valor, fmt, unidade, fonte = p
+        ws.write(r, 0, rotulo, texto)
+        if isinstance(valor, str):
+            ws.write_formula(r, 1, valor, formula(fmt))
+        else:
+            ws.write_number(r, 1, valor, entrada(fmt))
+        ws.write(r, 2, unidade, texto)
+        ws.write(r, 3, fonte, nota)
+        wb.define_name(nome, f"=Premissas!$B${r + 1}")
+        r += 1
+
+    # ---------------- Público
+    ws = wb.add_worksheet('Público')
+    ws.set_column('A:A', 24)
+    ws.set_column('B:B', 18)
+    ws.set_column('C:C', 60)
+    ws.set_column('D:F', 16)
+    ws.write('A1', 'Público do plano de contato em 30/09/2026', titulo)
+    ws.write('A2', 'Fonte: saidas/modelo/plano_contato.csv (modelo de saída em 60 dias e regra de contato, PR 11).', nota)
+    ws.write_row('A4', ['Decisão', 'Canal', 'Oferta', 'Assinantes', 'Score médio', 'Saídas esperadas em 60 dias'], cab)
+    pos = {}
+    for i, l in enumerate(plano.itertuples(), start=4):
+        ws.write(i, 0, l.decisao, texto)
+        ws.write(i, 1, l.canal_contato, texto)
+        ws.write(i, 2, l.oferta, texto)
+        ws.write_number(i, 3, l.assinantes, entrada(INT))
+        ws.write_number(i, 4, l.score_medio, entrada(PCT))
+        ws.write_number(i, 5, l.saidas_esperadas_60d, entrada(DEC1))
+        pos[(l.decisao, l.canal_contato)] = i + 1
+    fim = 4 + len(plano)
+    ws.write(fim, 0, 'Total de pagantes', negrito)
+    ws.write_formula(fim, 3, f'=SUM(D5:D{fim})', formula(INT, bold=True))
+    ws.write_formula(fim, 5, f'=SUM(F5:F{fim})', formula(DEC1, bold=True))
+    ws.write(fim + 1, 0, 'Confere com os 14.753 pagantes ativos em 30/09 (enunciado, seção 01).', nota)
+    ws.write(fim + 3, 0, 'O score é a chance estimada de sair em 60 dias. O controle é sorteado (10% do mensal, 50% do piloto anual) para medir o efeito.', nota)
+
+    zap = f"'Público'!$D${pos[('contatar', 'WhatsApp')]}"
+    push = f"'Público'!$D${pos[('contatar', 'push e e-mail')]}"
+    cs = f"'Público'!$D${pos[('contatar (piloto)', 'CS')]}"
+
+    # ---------------- Cenários
+    ws = wb.add_worksheet('Cenários')
+    ws.set_column('A:A', 58)
+    ws.set_column('B:D', 15)
+    ws.set_column('E:E', 70)
+    ws.write('A1', 'Cenários: um ciclo do plano de contato', titulo)
+    ws.write('A2', 'Os três cenários mudam só o efeito do desafio no mensal (amarelo). Tudo o mais vem das abas Premissas e Público.', nota)
+    ws.write_row('A4', ['', 'Pessimista', 'Base', 'Otimista', 'Como ler'], cab)
+    cols = 'BCD'
+    row = [5]  # próxima linha (1-based)
+    ref = {}
+
+    def linha(chave, rotulo, valores, fmt, explica='', cor='#000000', bold=False, chave_amarela=False):
+        n = row[0]
+        ws.write(n - 1, 0, rotulo, negrito if bold else texto)
+        for j, c in enumerate(cols):
+            v = valores(c) if callable(valores) else valores[j]
+            if isinstance(v, str):
+                ws.write_formula(n - 1, j + 1, v, formula(fmt, cor, bold))
+            else:
+                ws.write_number(n - 1, j + 1, v, entrada(fmt, chave_amarela))
+        ws.write(n - 1, 4, explica, nota)
+        ref[chave] = n
+        row[0] += 1
+
+    def titulo_secao(t):
+        row[0] += 1
+        ws.write(row[0] - 1, 0, t, secao)
+        row[0] += 1
+
+    R = lambda k, c: f'{c}{ref[k]}'
+
+    titulo_secao('Efeito')
+    linha('ef_m', 'Redução da saída no mensal com o desafio (pontos percentuais)', [c[1] for c in CENARIOS], PCT,
+          'Campanha de agosto, mensal: −3,5 pp (de −1,0 a −5,9 pp). Uplift_Campanha_Agosto.md', chave_amarela=True)
+    linha('ef_a', 'Redução da saída no anual com o piloto de CS (pontos percentuais)', [0, 0, 0], PCT,
+          'A campanha não reduziu a saída no anual. O piloto mede o efeito com controle', chave_amarela=True)
+
+    titulo_secao('Público (aba Público)')
+    linha('n_zap', 'Mensais contatados por WhatsApp', lambda c: f'={zap}', INT, 'Os 1.500 de maior score, até o teto', VERDE)
+    linha('n_push', 'Mensais contatados por push e e-mail', lambda c: f'={push}', INT, 'Demais mensais com renovação ligada', VERDE)
+    linha('n_m', 'Total de mensais contatados', lambda c: f'={R("n_zap", c)}+{R("n_push", c)}', INT)
+    linha('n_cs', 'Anuais no piloto de CS', lambda c: f'={cs}', INT, 'Renovam em 30 a 60 dias e têm score de 10% ou mais', VERDE)
+
+    titulo_secao('Ganho')
+    linha('ev_m', 'Saídas evitadas no mensal', lambda c: f'={R("n_m", c)}*{R("ef_m", c)}', DEC1)
+    linha('ev_a', 'Saídas evitadas no anual', lambda c: f'={R("n_cs", c)}*{R("ef_a", c)}', DEC1)
+    linha('ev', 'Total de saídas evitadas', lambda c: f'={R("ev_m", c)}+{R("ev_a", c)}', DEC1, bold=True)
+    linha('valor', 'Valor retido (margem de 3 meses no mensal; 1 ano no anual)',
+          lambda c: f'={R("ev_m", c)}*valor_retido_mensal+{R("ev_a", c)}*margem_anual', REAIS, 'Aula 9', bold=True)
+
+    titulo_secao('Custo')
+    linha('c_zap', 'WhatsApp', lambda c: f'={R("n_zap", c)}*custo_whats', REAIS)
+    linha('c_push', 'Push e e-mail', lambda c: f'={R("n_push", c)}*custo_push_email', REAIS)
+    linha('c_cs', 'CS (piloto do anual)', lambda c: f'={R("n_cs", c)}*custo_cs', REAIS)
+    linha('c_ia', 'IA: uma chamada por pessoa contatada (duas variantes)', lambda c: f'=({R("n_m", c)}+{R("n_cs", c)})*custo_ia_msg', REAIS,
+          'No CS, a IA escreve o roteiro do atendente')
+    linha('c_infra', 'Infraestrutura do app (servidor)', lambda c: '=custo_infra', REAIS, 'Um servidor para o app e o score, por ciclo')
+    linha('c_of', 'Oferta (desafio por perfil)', lambda c: f'={R("n_m", c)}*custo_desafio', REAIS, 'Sem custo direto')
+    linha('custo', 'Custo total', lambda c: f'=SUM({c}{ref["c_zap"]}:{c}{ref["c_of"]})', REAIS, bold=True)
+
+    titulo_secao('Retorno')
+    linha('lucro', 'Resultado (valor retido − custo)', lambda c: f'={R("valor", c)}-{R("custo", c)}', REAIS, bold=True)
+    linha('roi', 'ROI (resultado ÷ custo)', lambda c: f'=IFERROR({R("lucro", c)}/{R("custo", c)},0)', VEZES,
+          'Quantas vezes o resultado cobre o custo', bold=True)
+    linha('cpe', 'Custo por saída evitada', lambda c: f'=IFERROR({R("custo", c)}/{R("ev", c)},0)', REAIS)
+    linha('payback', 'Payback (meses de margem para cobrir o custo)',
+          lambda c: f'=IFERROR({R("custo", c)}/({R("ev_m", c)}*margem_mensal+{R("ev_a", c)}*margem_anual/12),0)', '0.0',
+          'Custo ÷ margem mensal das pessoas que ficaram', bold=True)
+    linha('ret_ctrl', 'KPI · Retenção em 60 dias do mensal, controle', lambda c: '=1-saida60_mensal', PCT, 'Base do teste do modelo')
+    linha('ret_trat', 'KPI · Retenção em 60 dias do mensal, tratado', lambda c: f'=1-saida60_mensal+{R("ef_m", c)}', PCT,
+          'Meta: o tratado reter mais que o controle pelo efeito do cenário')
+    linha('orc', 'Uso do orçamento de CRM', lambda c: f'={R("custo", c)}/orcamento', PCT, 'Orçamento de R$ 40 mil por mês')
+    linha('v_ltv', 'Valor retido pelo LTV (teto)', lambda c: f'={R("ev_m", c)}*ltv_mensal+{R("ev_a", c)}*margem_anual', REAIS,
+          'Se cada pessoa retida ficar a vida média do mensal')
+    linha('roi_ltv', 'ROI pelo LTV', lambda c: f'=IFERROR(({R("v_ltv", c)}-{R("custo", c)})/{R("custo", c)},0)', VEZES)
+
+    titulo_secao('Sem o piloto de CS (só o mensal)')
+    linha('custo_m', 'Custo do mensal', lambda c: f'={R("custo", c)}-{R("c_cs", c)}-{R("n_cs", c)}*custo_ia_msg', REAIS)
+    linha('roi_m', 'ROI do mensal', lambda c: f'=IFERROR(({R("ev_m", c)}*valor_retido_mensal-{R("custo_m", c)})/{R("custo_m", c)},0)', VEZES,
+          'O piloto de CS é a maior parte do custo e ainda não tem efeito medido')
+
+    titulo_secao('Efeito mínimo para cada canal se pagar')
+    linha('min_push', 'Push e e-mail, mensal', lambda c: '=(custo_push_email+custo_ia_msg)/valor_retido_mensal', '0.00%', 'Custo do contato ÷ valor de uma saída evitada')
+    linha('min_zap', 'WhatsApp, mensal', lambda c: '=(custo_whats+custo_ia_msg)/valor_retido_mensal', '0.00%')
+    linha('min_cs', 'CS, anual', lambda c: '=(custo_cs+custo_ia_msg)/margem_anual', '0.00%', 'O piloto precisa reduzir a saída do anual nisso para se pagar')
+
+    titulo_secao('Alternativa: cupom de 30% no lugar do desafio (mensal)')
+    linha('ef_cup', 'Redução da saída no mensal com o cupom', [0.033, 0.056, 0.080], PCT,
+          'Campanha de agosto, mensal: −5,6 pp (de −3,3 a −8,0 pp)', chave_amarela=True)
+    linha('resg', 'Parte do público que usa o cupom', [1, 1, 1], PCT,
+          'O arquivo não mostra o resgate: 100% é o pior caso', chave_amarela=True)
+    linha('custo_cup', 'Custo com cupom (canais, IA e desconto)',
+          lambda c: f'={R("custo_m", c)}-{R("c_of", c)}+{R("n_m", c)}*{R("resg", c)}*custo_cupom', REAIS)
+    linha('lucro_cup', 'Resultado com cupom', lambda c: f'={R("n_m", c)}*{R("ef_cup", c)}*valor_retido_mensal-{R("custo_cup", c)}', REAIS, bold=True)
+    linha('resg_eq', 'Resgate máximo para o cupom empatar com o desafio',
+          lambda c: f'=MAX(0,({R("n_m", c)}*{R("ef_cup", c)}*valor_retido_mensal-{R("custo_m", c)}-({R("ev_m", c)}*valor_retido_mensal-{R("custo_m", c)}))/({R("n_m", c)}*custo_cupom))',
+          PCT, 'Acima disso, o desafio rende mais que o cupom')
+    linha('orc_cup', 'Uso do orçamento de CRM com cupom', lambda c: f'={R("custo_cup", c)}/orcamento', PCT,
+          'Cupom para todos os mensais contatados estoura o orçamento', bold=True)
+
+    ws.freeze_panes(4, 1)
+    wb.close()
+    print('Gerada:', SAIDA.relative_to(ROOT))
+
+
+if __name__ == '__main__':
+    main()
