@@ -68,8 +68,14 @@ CENARIOS = [  # efeito do desafio na saída do mensal: intervalo de 95% da campa
 
 
 def main():
-    plano = pd.read_csv(PLANO)
-    print('Plano de contato:', len(plano), 'linhas;', int(plano.assinantes.sum()), 'assinantes')
+    bruto = pd.read_csv(PLANO).fillna({'canal_contato': '', 'oferta': ''})
+    # com a decisão D4, o mensal tem uma linha por oferta; a planilha soma por decisão e canal
+    bruto['peso_score'] = bruto.score_medio * bruto.assinantes
+    plano = bruto.groupby(['decisao', 'canal_contato'], sort=False).agg(
+        oferta=('oferta', lambda o: ' · '.join(sorted(set(o) - {''}))), assinantes=('assinantes', 'sum'),
+        peso_score=('peso_score', 'sum'), saidas_esperadas_60d=('saidas_esperadas_60d', 'sum')).reset_index()
+    plano['score_medio'] = plano.peso_score / plano.assinantes
+    print('Plano de contato:', len(bruto), 'linhas ->', len(plano), 'grupos;', int(plano.assinantes.sum()), 'assinantes')
     SAIDA.parent.mkdir(parents=True, exist_ok=True)
     wb = xlsxwriter.Workbook(SAIDA)
     wb.set_properties({'title': 'Vitaliza: ROI do plano de retenção', 'author': 'Grupo 8'})
@@ -156,7 +162,8 @@ def main():
     # ---------------- Público
     ws = wb.add_worksheet('Público')
     ws.set_column('A:A', 24)
-    ws.set_column('B:C', 26)
+    ws.set_column('B:B', 18)
+    ws.set_column('C:C', 60)
     ws.set_column('D:F', 16)
     ws.write('A1', 'Público do plano de contato em 30/09/2026', titulo)
     ws.write('A2', 'Fonte: saidas/modelo/plano_contato.csv (modelo de saída em 60 dias e regra de contato, PR 11).', nota)
@@ -164,12 +171,12 @@ def main():
     pos = {}
     for i, l in enumerate(plano.itertuples(), start=4):
         ws.write(i, 0, l.decisao, texto)
-        ws.write(i, 1, l.canal_contato if isinstance(l.canal_contato, str) else '', texto)
-        ws.write(i, 2, l.oferta if isinstance(l.oferta, str) else '', texto)
+        ws.write(i, 1, l.canal_contato, texto)
+        ws.write(i, 2, l.oferta, texto)
         ws.write_number(i, 3, l.assinantes, entrada(INT))
         ws.write_number(i, 4, l.score_medio, entrada(PCT))
         ws.write_number(i, 5, l.saidas_esperadas_60d, entrada(DEC1))
-        pos[(l.decisao, l.canal_contato if isinstance(l.canal_contato, str) else '')] = i + 1
+        pos[(l.decisao, l.canal_contato)] = i + 1
     fim = 4 + len(plano)
     ws.write(fim, 0, 'Total de pagantes', negrito)
     ws.write_formula(fim, 3, f'=SUM(D5:D{fim})', formula(INT, bold=True))
