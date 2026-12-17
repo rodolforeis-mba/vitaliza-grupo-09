@@ -211,7 +211,7 @@ def _(M, atual, aviso, campos, gerar, html, mo, origem):
 
     def _balao(v, nome):
         _m = M.Variante(titulo=campos.value.get(f"{v}_titulo", ""), texto=campos.value[f"{v}_texto"])
-        _erros = M.validar(_m, _canal)
+        _erros = M.validar(_m, _canal, oferta=atual['oferta'])
         _rodape = M.BRIEFING["rodape"][_canal]
         _tit = f'<p class="forte">{html.escape(_m.titulo)}</p>' if _m.titulo else ""
         _rod = f'<p class="apoio">{_rodape}</p>' if _rodape else ""
