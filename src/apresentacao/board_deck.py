@@ -166,14 +166,14 @@ texto(s, 9.3, 2.45, 3.2, 4.4, [
 
 # ------------------------------------------------------------------ 3. as duas apostas
 s = novo('3 · AS DUAS APOSTAS — O que cada caminho entrega?',
-         'Agir no cancelamento alcança um terço das saídas; agir antes alcança todas, com risco que dá para medir',
+         'A tela do site cobre parte das saídas; o contato antecipado alcança os dois canais de pagamento',
          'enunciado do case v1 (saídas de jun. a set.: 2.271 pela loja, 1.118 pelo site); Modelo_Preditivo.md; Uplift_Campanha_Agosto.md; saidas/roi/Vitaliza_ROI.xlsx.', 3)
 tabela(s, 0.6, 1.8, 12.13, [
     ['', 'A · Agir no cancelamento (tela do site)', 'B · Agir antes, com o score de 60 dias'],
     ['Impacto financeiro', 'Sem dado de reversão na tela. Para igualar o B (cerca de 97 saídas evitadas por mês), precisaria reverter 35% das ~280 saídas mensais pelo site, com oferta paga (premissa do grupo)',
      '193 saídas evitadas por ciclo de 60 dias no cenário base: R$ 17,2 mil retidos para R$ 2,6 mil de custo (ROI de 5,6x)'],
     ['Alcance', '30% das saídas (1.118 de 3.389): só quem paga pelo site. Na loja, a Vitaliza recebe dois avisos, sem motivo',
-     'Toda a base: 5.513 mensais e 108 anuais por ciclo, dentro dos tetos de 1.500 WhatsApp e 300 CS'],
+     'Assinantes nos dois canais: 5.513 mensais e 108 anuais por ciclo, respeitando os tetos de 1.500 WhatsApp e 300 CS'],
     ['Risco', 'A pessoa já decidiu: quem desligou a renovação saiu 28,6% com ou sem mensagem. A oferta vira desconto para quem já ia sair',
      'Contatar quem ficaria (precisão de 55,6% no topo; AUC de 0,66 no mensal) e acordar o anual (cupom: +3,5 pp de desligamento)'],
     ['Frente ao Strava', 'Reativo: disputa a saída pelo preço', 'Personalização antes da decisão: um desafio por perfil, o terreno de Athlete Intelligence e Runna'],
@@ -185,7 +185,7 @@ s = novo('4 · A RECOMENDAÇÃO — O que propomos?',
          'Recomendamos agir antes (Caminho B), começando pelos mensais com a renovação ligada',
          'Modelo_Preditivo.md (teste de 31/07: AUC 0,926; precisão e recall nos 1.800 maiores riscos); score_teste e base_teste (578 dos 600 maiores scores); regra_contato.json; Uplift_Campanha_Agosto.md.', 4)
 for i, (n, t, d) in enumerate([('1', 'É onde a ação funcionou', 'O desafio reduziu a saída do mensal em 3,5 pp (de 1,0 a 5,9 pp, 95%).'),
-                                 ('2', 'Alcança toda a base', 'Inclusive os 70% que cancelam na loja, onde o Caminho A não chega.'),
+                                 ('2', 'Abrange os dois canais', 'Inclui assinantes que pagam pelo site e pelas lojas; a tela de cancelamento só alcança o site.'),
                                  ('3', 'Cabe no orçamento', 'R$ 2,6 mil por ciclo: 6,5% dos R$ 40 mil de CRM.')]):
     y = 1.8 + i * 0.95
     c = caixa(s, 0.6, y, 0.55, 0.55, fundo=VERDE, forma=MSO_SHAPE.OVAL)
@@ -194,7 +194,7 @@ for i, (n, t, d) in enumerate([('1', 'É onde a ação funcionou', 'O desafio re
 caixa(s, 6.2, 1.8, 6.53, 2.75, fundo=MENTA)
 texto(s, 6.5, 1.95, 6.0, 0.4, 'O corte (threshold)', tam=15, cor=ESCURO, negrito=True)
 texto(s, 6.5, 2.4, 6.0, 2.1, [
-    [('Pela capacidade do mês, não por um número fixo. ', {'negrito': True}), ('Os 1.500 maiores scores do mensal (score de 19,5% ou mais) recebem WhatsApp; os demais mensais com renovação ligada, push e e-mail; anuais a 30–60 dias da renovação com score de 10% ou mais entram no piloto do CS (108).', {})],
+    [('Pela capacidade do mês, não por um número fixo. ', {'negrito': True}), ('Os 1.500 maiores scores do mensal recebem WhatsApp; os demais mensais com renovação ligada, push e e-mail; anuais a 30–60 dias da renovação com score de 10% ou mais entram no piloto do CS (108).', {})],
     [('No teste, os 1.800 maiores riscos tiveram precisão de 55,6% e recall de 68,1%. ', {'negrito': True}), ('10% do mensal e 50% do piloto ficam em controle.', {})]], tam=12)
 tabela(s, 6.2, 4.7, 6.53, [
     ['Corte (teste de 31/07)', 'Contatados', 'Precisão', 'Recall', 'Já desligaram'],
@@ -208,12 +208,12 @@ for i, (sem, txt) in enumerate([('Semana 2', 'Plano no ar: WhatsApp, push e e-ma
                                   ('Semana 10', 'Saída em 60 dias, tratado × controle: escalar, trocar a oferta ou parar')]):
     texto(s, 0.6, 5.2 + i * 0.58, 1.25, 0.5, sem, tam=12, cor=VERDE, negrito=True)
     texto(s, 1.85, 5.2 + i * 0.58, 4.1, 0.55, txt, tam=12)
-texto(s, 6.2, 6.25, 6.53, 0.7, [[('A melhor objeção: ', {'negrito': True, 'cor': CORAL}), ('"por que não contatar só os 600 maiores scores, com 97,7% de precisão?" Porque 578 deles já tinham desligado a renovação: o modelo acerta onde a mensagem não muda nada.', {})]], tam=12)
+texto(s, 6.2, 6.25, 6.53, 0.7, [[('A melhor objeção: ', {'negrito': True, 'cor': CORAL}), ('"por que não contatar só os 600 maiores scores, com 97,7% de precisão?" Precisão de previsão não é o mesmo que persuasão: quem já desligou a renovação não foi recuperado na campanha.', {})]], tam=12)
 
 # ------------------------------------------------------------------ 5. plano e métricas
 s = novo('5 · PLANO E MÉTRICAS — Quanto custa, quanto volta e como acompanhamos?',
          'O plano custa R$ 2,6 mil por ciclo e se paga nos três cenários',
-         'saidas/roi/Vitaliza_ROI.xlsx e ROI_Plano_Retencao.md (uplift: campanha de agosto; valor: margem de R$ 29,72 × 3 meses, Aula 9; IA: R$ 0,0016 por mensagem); regra_contato.json.', 5)
+         'saidas/roi/Vitaliza_ROI.xlsx e ROI_Plano_Retencao.md (uplift: campanha de agosto; valor: margem de R$ 29,72 × 3 meses, Aula 9; IA: R$ 0,0016 por chamada que retorna duas variantes); regra_contato.json.', 5)
 tabela(s, 0.6, 1.75, 7.4, [
     ['Segmento', 'Canal', 'Oferta (decisão D4)'],
     ['Mensal, 1.500 maiores scores', 'WhatsApp', 'Desafio do perfil'],
@@ -263,14 +263,14 @@ tabela(s, 0.6, 1.75, 12.13, [
     ['Risco', 'Impacto em R$', 'Sinal de alerta', 'Plano B'],
     ['Efeito menor que o medido: o desafio por perfil e o WhatsApp não foram testados', 'Valor retido cai de R$ 17,2 mil para R$ 4,9 mil (ROI de 0,9x)',
      'Semana 6: entrada no desafio e desligamento iguais aos do controle', 'Voltar ao desafio único medido em agosto; levar o WhatsApp para push'],
-    ['Acordar quem estava quieto: anual lembrado de cancelar', 'Se os 5.577 anuais fora da janela fossem contatados: ~195 desligamentos, até R$ 40 mil de margem anual',
-     'No piloto do CS, mais desligamento no tratado que no controle', 'Encerrar o piloto; anual segue sem contato fora do aniversário'],
+    ['Acordar quem estava quieto: anual lembrado de cancelar', 'A campanha encontrou +3,5 pp de desligamento da renovação com cupom no anual (intenção de sair, não saída efetiva)',
+     'Mais desligamentos no tratado que no controle do piloto', 'Não extrapolar para perda efetiva; manter o piloto controlado e o anual fora da janela sem contato'],
     ['Modelo erra no mensal: AUC de 0,66, score acima do real', 'Até R$ 600 por ciclo em WhatsApp para quem ficaria, e 1.500 contatos do teto',
      'Saída do grupo do WhatsApp igual à do push', 'Sortear o WhatsApp entre os mensais e medir; retreinar com o resultado'],
     ['Churn de 2026 sem causa conhecida: o modelo envelhece', 'Contatos fora de quem ia sair; o ROI cai junto com a precisão',
      'AUC do retrato seguinte abaixo de 0,60 no mensal', 'Retreinar a cada retrato de 60 dias, com a saída observada'],
 ], [3.2, 3.15, 2.85, 2.93], tam=12, alturas=[0.42, 0.95, 0.95, 0.85, 0.85])
-texto(s, 0.6, 6.0, 12.1, 0.9, [[('Por que estes e não outros: ', {'negrito': True}), ('cada um derruba uma premissa do ROI. O teto do CRM já está respeitado pelo desenho, e a LGPD é tratada no app: a IA recebe só persona, faixa de risco, plano, uso e objetivo, sem nome, e-mail ou ID.', {})]], tam=12)
+texto(s, 0.6, 6.0, 12.1, 0.9, [[('Por que estes e não outros: ', {'negrito': True}), ('cada um derruba uma premissa do ROI. O teto do CRM é respeitado pelo desenho. A demonstração limita os campos enviados à IA, mas isso, por si só, não comprova conformidade com a LGPD: uma operação real exige validação de base legal, governança, acesso e retenção.', {})]], tam=12)
 
 # ------------------------------------------------------------------ anexos
 s = prs.slides.add_slide(BRANCO_LAYOUT)
@@ -307,22 +307,18 @@ texto(s, 8.3, 3.25, 4.43, 3.6, [
     [('Onde erra: ', {'negrito': True}), ('409 das 468 saídas fora do topo são mensais com renovação ligada, que saem sem aviso forte nos dados.', {})],
     [('Por isso o ROI usa a saída observada no teste, ', {'negrito': True}), ('e não o score: no mensal, o score médio é 16,4% e a saída foi 11,1%.', {})]], tam=12)
 
-s = novo('A2 · TRÊS CLIENTES REAIS', 'Três assinantes de 30/09, classificados pelo modelo, e o que a Vitaliza faz com cada um',
-         'dados/brutos/assinaturas.csv (linha do arquivo, contando o cabeçalho); score_3009 do modelo; regra_contato.json; prompt de src/app/mensagem.py. A tela é da demonstração com dados sintéticos.', 'A2')
+s = novo('A2 · EXEMPLOS SINTÉTICOS', 'Três situações ilustrativas mostram como a regra decide quem contatar — sem dados reais', 
+         'Regra de contato e personas do projeto; tela da demonstração com dados sintéticos. Os casos abaixo são exemplos didáticos, não registros de assinantes.', 'A2')
 tabela(s, 0.6, 1.75, 7.0, [
-    ['Linha', 'Persona · situação', 'Score', 'Corte', 'O que a Vitaliza faz'],
-    ['26.464', 'Esporádicos ao ar livre · mensal, renovação ligada', '24,7%', 'Dentro', 'WhatsApp com o desafio ao ar livre'],
-    ['20.612', 'Treino em ambiente fechado · mensal, renovação ligada', '19,5%', 'Logo abaixo do WhatsApp', 'Push e e-mail com o desafio em casa ou na academia'],
-    ['19.947', 'Frequentes ao ar livre · mensal, renovação já desligada', '98,8%', 'Fora', 'Sem contato: causa perdida, saiu com ou sem mensagem na campanha'],
-], [0.75, 2.2, 0.8, 1.15, 2.1], tam=11, alturas=[0.4, 0.75, 0.75, 0.85])
-texto(s, 0.6, 4.75, 7.0, 0.35, 'Mensagem do prompt do app para a linha 26.464', tam=14, cor=ESCURO, negrito=True)
-texto(s, 0.6, 5.12, 7.0, 0.5, 'Entraram no prompt: Esporádicos ao ar livre · risco alto · score de 25% · mensal · 1 a 3 treinos por semana · objetivo: treinar em companhia.', tam=11, cor=CINZA)
-caixa(s, 0.6, 5.65, 3.4, 1.25, fundo=MENTA)
-texto(s, 0.75, 5.75, 3.1, 1.1, 'A · Que tal chamar alguém para um treino ao ar livre esta semana? O desafio ao ar livre tem 6 semanas de corrida, pedal ou caminhada, no ritmo de vocês. Abra o app e escolham o primeiro percurso.', tam=10)
-caixa(s, 4.2, 5.65, 3.4, 1.25, fundo=MENTA)
-texto(s, 4.35, 5.75, 3.1, 1.1, 'B · Um passo pequeno, com companhia, já é um bom começo 🌤️ No desafio ao ar livre, são 6 semanas para treinar junto, do seu jeito. Topa ver no app?', tam=10)
+    ['Caso ilustrativo', 'Persona · situação', 'Decisão', 'Oferta / ação'],
+    ['1 · Fictício', 'Esporádicos ao ar livre · mensal, renovação ligada', 'Contatar', 'WhatsApp · desafio ao ar livre'],
+    ['2 · Fictício', 'Treino em ambiente fechado · mensal, renovação ligada', 'Contatar', 'Push e e-mail · desafio em casa ou na academia'],
+    ['3 · Fictício', 'Frequentes ao ar livre · renovação desligada', 'Não contatar', 'Excluir da campanha, mesmo com score elevado'],
+], [1.2, 2.25, 1.0, 2.55], tam=11, alturas=[0.42, 0.8, 0.8, 0.8])
+texto(s, 0.6, 4.65, 7.0, 0.5, 'Demonstração da mensagem', tam=14, cor=ESCURO, negrito=True)
+texto(s, 0.6, 5.15, 7.0, 1.3, 'A captura ao lado mostra a interface com uma pessoa sintética (código A-012), persona Sem treino, plano mensal e oferta de recomeço. Os dados e o texto são demonstrativos; não representam um assinante real nem autorizam contato.', tam=12, cor=CINZA)
 s.shapes.add_picture(str(TELA), Inches(7.9), Inches(1.75), width=Inches(4.83))
-texto(s, 7.9, 5.25, 4.83, 1.6, 'Tela do app (demonstração com dados sintéticos): a mesma regra e o mesmo prompt, para uma pessoa fictícia do mensal com WhatsApp. O repositório é público, então o app não mostra assinantes reais.', tam=11, cor=CINZA)
+texto(s, 7.9, 5.25, 4.83, 1.6, 'Tela do app com dados sintéticos. O aplicativo prepara a mensagem e exige revisão humana; não envia mensagens.', tam=11, cor=CINZA)
 
 s = novo('A3 · DIÁRIO DE DECISÕES', 'Sete decisões que definem o plano; a da API mudou depois da orientação do professor',
          'docs/relatorios/Diario_Decisoes.md (alternativas, evidência e quem decidiu em cada entrada); decisoes.md para as decisões de limpeza.', 'A3')
