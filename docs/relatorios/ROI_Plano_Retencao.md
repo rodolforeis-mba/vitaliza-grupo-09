@@ -11,21 +11,22 @@ O plano contata 5.513 mensais (1.500 por WhatsApp e 4.013 por push e e-mail) e 1
 | Redução da saída no mensal | 1,0 pp | 3,5 pp | 5,9 pp |
 | Saídas evitadas | 55 | 193 | 325 |
 | Valor retido (margem de 3 meses) | R$ 4.915 | R$ 17.201 | R$ 28.996 |
-| Custo total | R$ 2.593 | R$ 2.593 | R$ 2.593 |
-| Resultado | R$ 2.322 | R$ 14.608 | R$ 26.403 |
-| **ROI** | **0,9x** | **5,6x** | **10,2x** |
-| Payback | 1,6 mês | 0,5 mês | 0,3 mês |
-| Custo por saída evitada | R$ 47,03 | R$ 13,44 | R$ 7,97 |
-| ROI pelo LTV (teto) | 7,3x | 28,0x | 47,8x |
+| Custo total | R$ 2.730 | R$ 2.730 | R$ 2.730 |
+| Resultado | R$ 2.185 | R$ 14.471 | R$ 26.266 |
+| **ROI** | **0,8x** | **5,3x** | **9,6x** |
+| Payback | 1,7 mês | 0,5 mês | 0,3 mês |
+| Custo por saída evitada | R$ 49,52 | R$ 14,15 | R$ 8,39 |
+| ROI pelo LTV (teto) | 6,9x | 26,5x | 45,4x |
+| Retenção em 60 dias do mensal (controle → tratado) | 85,3% → 86,3% | 85,3% → 88,8% | 85,3% → 91,2% |
 
-O plano se paga nos três cenários. O custo usa 6,5% do orçamento de CRM de R$ 40 mil.
+O plano se paga nos três cenários. O custo usa 6,8% do orçamento de CRM de R$ 40 mil.
 
 ## O que os números mostram
 
-1. **O piloto do CS é 75% do custo.** São R$ 1.944 de R$ 2.593, com efeito zero nos três cenários. A campanha não reduziu a saída no anual, então o piloto é o custo de aprender, com grupo de controle. Só o mensal tem ROI de 6,6x a 43,7x.
+1. **O piloto do CS é 71% do custo.** São R$ 1.944 de R$ 2.730, com efeito zero nos três cenários. A campanha não reduziu a saída no anual, então o piloto é o custo de aprender, com grupo de controle. Só o mensal tem ROI de 5,3x a 35,9x.
 2. **O piloto precisa reduzir a saída do anual em 8,8 pp para se pagar.** O WhatsApp precisa de 0,45 pp no mensal, e push e e-mail, de 0,01 pp.
 3. **O cupom não cabe.** Dar 30% de desconto por 3 meses aos 5.513 mensais custaria cerca de R$ 199 mil se todos usassem, cinco vezes o orçamento. O cupom só empata com o desafio se no máximo cerca de 5% do público usar o desconto.
-4. **A IA é o item mais barato.** R$ 8,83 para uma chamada de geração por pessoa contatada, que retorna duas variantes. O custo é estimado com 1.500 tokens de entrada e 250 de saída por chamada; não é medição de uso real.
+4. **A IA custa pouco.** São R$ 8,83 de tokens e R$ 137 de servidor por ciclo. Os tokens cobrem uma chamada de geração por pessoa contatada, que retorna duas variantes. O custo é estimado com 1.500 tokens de entrada e 250 de saída por chamada; não é medição de uso real.
 
 ## Premissas principais
 
@@ -38,6 +39,7 @@ O plano se paga nos três cenários. O custo usa 6,5% do orçamento de CRM de R$
 | LTV do mensal | R$ 389,11 | Margem mensal ÷ saída mensal |
 | Custo por contato | R$ 0,01 (push e e-mail) · R$ 0,40 (WhatsApp) · R$ 18 (CS) | Enunciado, seção 03 |
 | Custo de IA por chamada (duas variantes) | R$ 0,0016 | Claude Haiku 5.5: premissa de 1.500 tokens de entrada e 250 de saída |
+| Servidor do app | US$ 12 por mês (R$ 137 por ciclo) | Premissa do grupo: Amazon Lightsail, Linux 2 GB, tabela da AWS em 17/12/2026 |
 
 A lista completa, com as fontes, está na aba Premissas.
 
