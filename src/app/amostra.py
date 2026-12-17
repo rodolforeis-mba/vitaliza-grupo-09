@@ -1,9 +1,8 @@
-"""Gera o que o app leva na entrega pública: uma amostra sem identificação e os pesos do modelo.
+"""Cria uma amostra inteiramente sintética para a demonstração pública do app.
 
-Da amostra saem ID, datas e contagens exatas. Os valores são arredondados em faixas, e só entra quem tem
-a mesma combinação de perfil (plano, idade, tempo de casa, canal e persona) num grupo de pelo menos MIN_IGUAIS assinantes.
-O score do app é recalculado sobre os valores arredondados; só fica quem mantém a faixa e a decisão oficiais.
-
+Nenhuma linha de assinante é copiada, amostrada ou transformada. O CSV publicado é
+gerado do zero, com perfis fictícios e identificadores A-xxx sem correspondência real.
+Os pesos do modelo e o corte de WhatsApp continuam sendo os do modelo treinado.
 Executar da raiz, depois de pontuar.py: python src/app/amostra.py
 """
 import json
@@ -11,72 +10,84 @@ import sys
 from pathlib import Path
 
 import joblib
-import numpy as np
 import pandas as pd
 
 AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI.parents[0] / 'modelo'))
 from base import ATRIBUTOS, PROC
-from pontuar import REGRA, decidir, faixa, situacao, sorteio
+from pontuar import REGRA
 
 DEMO = AQUI / 'demonstracao'
-MIN_IGUAIS = 20
-PERFIL = ['plano', 'idade', 'tempo_casa_dias', 'canal', 'persona']
-COLUNAS = ['codigo', 'plano', 'persona', 'objetivo', 'sorteio'] + ATRIBUTOS
+N = 135
+SEMENTE = 20261217
+PERSONAS = ['Treino em ambiente fechado', 'Frequentes ao ar livre',
+            'Esporádicos ao ar livre', 'Novos', 'Novo em setembro', 'Sem treino']
+OBJETIVOS = ['saude', 'estetica', 'performance', 'social', 'mente']
 
 
-def queda(r):
-    """Mesma conta de base.py: queda de treinos entre os dois períodos, relativa ao total."""
-    return (r['treinos_31_60d'] - r['treinos_30d']) / (r['treinos_30d'] + r['treinos_31_60d'] + 2)
+class Gerador:
+    """Gerador determinístico simples, reproduzível sem IDs reais."""
+    def __init__(self, semente):
+        self.estado = semente
+
+    def numero(self):
+        self.estado = (1664525 * self.estado + 1013904223) % (2 ** 32)
+        return self.estado / (2 ** 32)
+
+    def inteiro(self, minimo, maximo):
+        return minimo + int(self.numero() * (maximo - minimo + 1))
 
 
-def arredondar(x):
-    """Troca valores exatos por faixas largas o bastante para não apontar uma pessoa."""
-    r = x.copy()
-    passo = lambda s, p: (s / p).round() * p
-    r['idade'] = (x.idade // 10 * 10 + 5).clip(25, 65)
-    r['tempo_casa_dias'] = np.where(x.tempo_casa_dias < 90, passo(x.tempo_casa_dias, 30), passo(x.tempo_casa_dias, 180)).clip(0, 1080).astype(int)
-    r['dias_ate_renovacao'] = passo(x.dias_ate_renovacao, 5).clip(5).astype(int)
-    for c in ['treinos_30d', 'treinos_31_60d']:
-        r[c] = np.where(x[c] > 10, passo(x[c], 5), x[c])
-    r['queda_treinos'] = queda(r)
-    r['dias_sem_treinar'] = np.where(x.dias_sem_treinar > 7, passo(x.dias_sem_treinar, 5), x.dias_sem_treinar).clip(0, 60)
-    r['parcela_ar_livre'] = passo(x.parcela_ar_livre, 0.25)
-    r['sessoes_app_mes'] = np.where(x.sessoes_app_mes > 5, passo(x.sessoes_app_mes, 5), x.sessoes_app_mes)
-    for c in ['recusas_90d', 'tickets_90d']:
-        r[c] = x[c].clip(upper=1)
-    return r
+def gerar_sinteticos(n=N, semente=SEMENTE):
+    g, linhas = Gerador(semente), []
+    for i in range(n):
+        plano = 'anual' if g.numero() < 0.42 else 'mensal'
+        dias = g.inteiro(6, 72) * 5
+        anual_janela = int(plano == 'anual' and 30 <= dias <= 60)
+        renovacao_desligada = int(g.numero() < 0.08)
+        atual, anterior = g.inteiro(0, 5), g.inteiro(0, 5)
+        sem_treino = int(atual + anterior == 0)
+        objetivo = OBJETIVOS[i % len(OBJETIVOS)]
+        canal = ['canal_app_store', 'canal_google_play', 'canal_web_cartao'][i % 3]
+        idade = [25, 35, 45, 55, 65][i % 5]
+        tempo = g.inteiro(1, 36) * 30
+        row = {
+            'codigo': f'A-{i + 1:03d}', 'origem_dados': 'SINTÉTICO',
+            'plano': plano, 'persona': PERSONAS[i % len(PERSONAS)], 'objetivo': objetivo,
+            'plano_anual': int(plano == 'anual'), 'anual_renova_60d': anual_janela,
+            'dias_ate_renovacao': dias, 'tempo_casa_dias': tempo,
+            'treinos_30d': atual, 'treinos_31_60d': anterior,
+            'queda_treinos': (anterior - atual) / (atual + anterior + 2),
+            'dias_sem_treinar': 60 if sem_treino else g.inteiro(0, 30),
+            'sem_treino_60d': sem_treino,
+            'parcela_ar_livre': 0.5 if sem_treino else [0, .25, .5, .75, 1][g.inteiro(0, 4)],
+            'sessoes_app_mes': g.inteiro(0, 6) * 5,
+            'renovacao_desligada': renovacao_desligada,
+            'recusas_90d': int(g.numero() < .08), 'carencia_90d': int(g.numero() < .02),
+            'canal_app_store': int(canal == 'canal_app_store'),
+            'canal_google_play': int(canal == 'canal_google_play'),
+            'canal_web_cartao': int(canal == 'canal_web_cartao'),
+            'tickets_90d': int(g.numero() < .12), 'idade': idade,
+        }
+        for tema in OBJETIVOS:
+            row[f'objetivo_{tema}'] = int(objetivo == tema)
+        linhas.append(row)
+    return pd.DataFrame(linhas)[['codigo', 'origem_dados', 'plano', 'persona', 'objetivo'] + ATRIBUTOS]
 
 
-def executar(por_grupo=15, semente=42):
+def executar():
     DEMO.mkdir(exist_ok=True)
     modelo = joblib.load(PROC / 'modelo.joblib')['modelo']
-    x = pd.read_parquet(PROC / 'score_3009.parquet')
-    if not np.allclose(queda(x), x.queda_treinos):
-        raise ValueError('queda_treinos mudou de definição em base.py')
-    corte = float(x[x.canal_contato.eq('WhatsApp')].score.min())
-
-    r = arredondar(x)
-    r['sorteio'] = np.floor(sorteio(x.user_id, REGRA['semente']) * 100) / 100  # duas casas: não permite refazer o ID
-    r['score'] = modelo.predict_proba(r[ATRIBUTOS])[:, 1]
-    r['faixa'], r['situacao'] = faixa(r.score), situacao(r)
-    r = decidir(r, corte_whatsapp=corte)
-    r['iguais'] = r.groupby(PERFIL).user_id.transform('size')
-    mesma = r.faixa.eq(x.faixa) & r.decisao.eq(x.decisao) & r.canal_contato.eq(x.canal_contato)
-    ok = r[mesma & r.iguais.ge(MIN_IGUAIS)]
-    print(f'assinantes: {len(x)} | mantêm faixa e decisão após arredondar: {mesma.sum()} | e dividem o perfil com {MIN_IGUAIS}+: {len(ok)}')
-
-    s = ok.sample(frac=1, random_state=semente).groupby(['situacao', 'decisao', 'canal_contato']).head(por_grupo)
-    s = s.sample(frac=1, random_state=semente + 1).reset_index(drop=True)
-    s['codigo'] = [f'A-{i:03d}' for i in range(1, len(s) + 1)]
-    s[COLUNAS].round(4).to_csv(DEMO / 'amostra.csv', index=False)
-    json.dump({'_leia': 'Pesos da regressão logística de src/modelo/treinar.py. Não contém dado de assinante.', 'atributos': ATRIBUTOS,
-               'media': modelo[0].mean_.tolist(), 'escala': modelo[0].scale_.tolist(), 'pesos': modelo[-1].coef_[0].tolist(),
+    score = pd.read_parquet(PROC / 'score_3009.parquet')
+    corte = float(score[score.canal_contato.eq('WhatsApp')].score.min())
+    amostra = gerar_sinteticos()
+    amostra.to_csv(DEMO / 'amostra.csv', index=False, float_format='%.4f')
+    json.dump({'_leia': 'Pesos da regressão logística. A amostra CSV é inteiramente sintética.',
+               'atributos': ATRIBUTOS, 'media': modelo[0].mean_.tolist(),
+               'escala': modelo[0].scale_.tolist(), 'pesos': modelo[-1].coef_[0].tolist(),
                'intercepto': float(modelo[-1].intercept_[0]), 'corte_whatsapp': corte},
               (DEMO / 'modelo.json').open('w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    print(f'amostra: {len(s)} | menor grupo com o mesmo perfil: {s.iguais.min()} | corte do WhatsApp: {corte:.4f}')
-    print(s.groupby(['situacao', 'decisao', 'canal_contato', 'faixa']).size().to_string())
-    print(s.persona.value_counts().to_string())
+    print(f'amostra sintética: {len(amostra)} linhas | corte WhatsApp: {corte:.4f}')
 
 
 if __name__ == '__main__':
