@@ -186,7 +186,7 @@ texto(s, 0.6, 6.3, 12.1, 0.55, 'O slide compara; a escolha está no próximo. Os
 # ------------------------------------------------------------------ 4. recomendação
 s = novo('4 · A RECOMENDAÇÃO — O que propomos?',
          'Recomendamos agir antes (Caminho B), começando pelos mensais com a renovação ligada',
-         'Modelo_Preditivo.md (teste de 31/07: AUC 0,926; precisão e recall nos 1.800 maiores riscos); score_teste e base_teste (578 dos 600 maiores scores); regra_contato.json; Uplift_Campanha_Agosto.md.', 4)
+         'Modelo_Preditivo.md (teste de 31/07: AUC 0,926; precisão e recall nos 1.800 maiores riscos); saidas/modelo/corte_referencia.csv (corte de 50%, 600 e 1.800 maiores); regra_contato.json; Uplift_Campanha_Agosto.md.', 4)
 for i, (n, t, d) in enumerate([('1', 'É onde a ação funcionou', 'O desafio reduziu a saída do mensal em 3,5 pp (de 1,0 a 5,9 pp, 95%).'),
                                  ('2', 'Abrange os dois canais', 'Inclui assinantes que pagam pelo site e pelas lojas; a tela de cancelamento só alcança o site.'),
                                  ('3', 'Cabe no orçamento', 'R$ 2,7 mil por ciclo: 6,8% dos R$ 40 mil de CRM.')]):
@@ -312,7 +312,7 @@ texto(s, 8.3, 3.25, 4.43, 3.6, [
     [('Por isso o ROI usa a saída observada no teste, ', {'negrito': True}), ('e não o score: no mensal, o score médio é 16,4% e a saída foi 11,1%.', {})]], tam=12)
 
 s = novo('A2 · EXEMPLOS SINTÉTICOS', 'Três situações ilustrativas mostram como a regra decide quem contatar — sem dados reais', 
-         'Regra de contato e personas do projeto; tela da demonstração com dados sintéticos. Os casos abaixo são exemplos didáticos, não registros de assinantes.', 'A2')
+         'Regra de contato e personas do projeto; tela da demonstração com dados sintéticos. Os casos da tabela são exemplos didáticos, não registros de assinantes.', 'A2')
 tabela(s, 0.6, 1.75, 7.0, [
     ['Caso ilustrativo', 'Persona · situação', 'Decisão', 'Oferta / ação'],
     ['1 · Fictício', 'Esporádicos ao ar livre · mensal, renovação ligada', 'Contatar', 'WhatsApp · desafio ao ar livre'],
@@ -355,9 +355,9 @@ ONDE = {
     1: 'Churn de 6,6% e 5,6%, saídas de jun. a set. e base de 14.753: src/validacao/recalculo_valores.py -> saidas/validacao/validacao.md. 970 = 6,6% x 14.753; R$ 115 mil = 970 x R$ 118 de CAC (enunciado, seção 03). 70% pela loja: enunciado, seção 01.',
     2: 'Assinantes, score médio, risco alto e contatos: src/modelo/pontuar.py -> saidas/modelo/score_por_persona.csv. Saída e receita de setembro: src/personas/personas_3_4.py -> saidas/personas/ e Personas_3_4.md. 3,5 pp e 28,6%: Uplift_Campanha_Agosto.md.',
     3: 'Saídas pela loja e pelo site: validacao.md. 193 saídas evitadas, R$ 17,2 mil e ROI: src/roi/planilha.py -> saidas/roi/Vitaliza_ROI.xlsx, aba Cenários. Precisão e AUC: Modelo_Preditivo.md.',
-    4: 'Precisão e recall por corte: src/modelo/treinar.py -> saidas/modelo/precisao_recall_por_corte.csv. Corte de 50% e 578 dos 600: score_teste.parquet com base_teste.parquet (dados/processados/modelo). Regra de contato: src/modelo/regra_contato.json.',
+    4: 'Precisão e recall por corte: src/modelo/treinar.py -> saidas/modelo/precisao_recall_por_corte.csv. Corte de 50%, 600 e 1.800 maiores (836, 578 e 781 com renovação desligada): src/modelo/corte_referencia.py -> saidas/modelo/corte_referencia.csv. Regra de contato: src/modelo/regra_contato.json.',
     5: 'Todos os números: saidas/roi/Vitaliza_ROI.xlsx (aba Cenários; premissas com fonte na aba Premissas). Público por canal: saidas/modelo/plano_contato.csv.',
-    6: 'Cenário pessimista: Vitaliza_ROI.xlsx. 5.577 anuais fora da janela: score_3009.parquet, situação "anual, renova depois de 60 dias". +3,5 pp de desligamento com cupom: Uplift_Campanha_Agosto.md. Score de 16,4% contra 11,1%: Modelo_Preditivo.md.',
+    6: 'Cenário pessimista: Vitaliza_ROI.xlsx. +3,5 pp de desligamento com cupom: Uplift_Campanha_Agosto.md. Score de 16,4% contra 11,1%: Modelo_Preditivo.md.',
 }
 for i, txt in ONDE.items():
     prs.slides[i].notes_slide.notes_text_frame.text = 'Onde está cada número. ' + txt
