@@ -1,0 +1,578 @@
+{
+ "A-001": {
+  "variante_a": {
+   "titulo": "Seu treino com mais variedade",
+   "texto": "O desafio em casa ou na academia traz 6 semanas de treinos variados. Escolha o lugar e siga no seu ritmo."
+  },
+  "variante_b": {
+   "titulo": "Constância que faz bem",
+   "texto": "Mantenha o embalo com o desafio em casa ou na academia: 6 semanas de treinos para o seu bem-estar."
+  },
+  "prompt": "90d5bb5b5bda",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-002": {
+  "variante_a": {
+   "titulo": "Seu próximo percurso",
+   "texto": "O desafio ao ar livre tem 6 semanas de corrida, pedal ou caminhada. Evolua no seu ritmo, do seu jeito."
+  },
+  "variante_b": {
+   "titulo": "Bora para a rua?",
+   "texto": "Abra o app e entre no desafio ao ar livre: 6 semanas para evoluir no seu ritmo e se sentir bem."
+  },
+  "prompt": "2780922ebec1",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-003": {
+  "variante_a": {
+   "titulo": "",
+   "texto": "Que tal um passo pequeno esta semana? O desafio ao ar livre tem 6 semanas de corrida, pedal ou caminhada, no seu ritmo. Abra o app e escolha o primeiro treino."
+  },
+  "variante_b": {
+   "titulo": "",
+   "texto": "Melhorar o desempenho começa com um treino de cada vez. No desafio ao ar livre, você monta 6 semanas de corrida, pedal ou caminhada do seu jeito. Topa começar pelo app? 🚴"
+  },
+  "prompt": "48729ce3b8e3",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-004": {
+  "variante_a": {
+   "titulo": "Sua rotina em 4 semanas",
+   "texto": "O desafio de boas-vindas guia seus treinos nas primeiras 4 semanas. Chame alguém e comece pelo app."
+  },
+  "variante_b": {
+   "titulo": "Primeiros passos, juntos",
+   "texto": "Entre no desafio de boas-vindas: 4 semanas de treinos guiados para criar sua rotina. Abra o app e comece."
+  },
+  "prompt": "ddb390c4c1a4",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-005": {
+  "variante_a": {
+   "titulo": "Boas-vindas à Vitaliza",
+   "texto": "Comece com o desafio de boas-vindas: 4 semanas de treinos guiados para deixar a sua rotina mais leve."
+  },
+  "variante_b": {
+   "titulo": "Um momento só seu",
+   "texto": "No desafio de boas-vindas, cada semana traz treinos guiados para aliviar a rotina. Abra o app e comece."
+  },
+  "prompt": "b96d033c3d91",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-006": {
+  "variante_a": {
+   "titulo": "",
+   "texto": "Que tal começar leve? O desafio de recomeço tem 2 treinos curtos por semana, durante 4 semanas. Dá para encaixar em qualquer rotina. Abra o app e escolha o primeiro."
+  },
+  "variante_b": {
+   "titulo": "",
+   "texto": "Bem-estar pode caber em poucos minutos. No desafio de recomeço, são só 2 treinos curtos por semana, por 4 semanas, no seu tempo. Bora ver no app? 🙂"
+  },
+  "prompt": "8986cc077bd6",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-007": {
+  "variante_a": {
+   "titulo": "Treinos novos para a semana",
+   "texto": "Varie a rotina com o desafio em casa ou na academia: 6 semanas de treinos para você se sentir bem."
+  },
+  "variante_b": {
+   "titulo": "Escolha onde treinar",
+   "texto": "Em casa ou na academia, o desafio traz 6 semanas de treinos variados. Abra o app e veja o primeiro."
+  },
+  "prompt": "dec70d3c5c23",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-008": {
+  "variante_a": {
+   "titulo": "",
+   "texto": "Quer evoluir no seu ritmo? O desafio ao ar livre tem 6 semanas de corrida, pedal ou caminhada para melhorar o desempenho passo a passo. Abra o app e escolha seu percurso."
+  },
+  "variante_b": {
+   "titulo": "",
+   "texto": "Tem treino novo esperando lá fora 🏃 No desafio ao ar livre, são 6 semanas para você acompanhar sua evolução do seu jeito. Topa? É só entrar pelo app."
+  },
+  "prompt": "6545c1609e64",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-009": {
+  "variante_a": {
+   "titulo": "Um passo de cada vez",
+   "texto": "Chame alguém para o desafio ao ar livre: 6 semanas de caminhada, pedal ou corrida, no ritmo de vocês."
+  },
+  "variante_b": {
+   "titulo": "Um treino ao ar livre?",
+   "texto": "O desafio ao ar livre começa com um passo pequeno. Abra o app e escolha o primeiro treino da semana."
+  },
+  "prompt": "009bf34b23df",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-010": {
+  "variante_a": {
+   "titulo": "Sua rotina, sem pressa",
+   "texto": "O desafio de boas-vindas guia suas primeiras 4 semanas com treinos que ajudam a aliviar o dia a dia."
+  },
+  "variante_b": {
+   "titulo": "Um respiro na semana",
+   "texto": "Entre no desafio de boas-vindas e encontre treinos guiados para relaxar. São 4 semanas no app."
+  },
+  "prompt": "845329a0308c",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-011": {
+  "variante_a": {
+   "titulo": "Boas-vindas! Vamos começar?",
+   "texto": "O desafio de boas-vindas tem 4 semanas de treinos guiados para criar sua rotina de bem-estar."
+  },
+  "variante_b": {
+   "titulo": "Seus primeiros passos",
+   "texto": "Abra o app e conheça o desafio de boas-vindas: um treino guiado de cada vez, por 4 semanas."
+  },
+  "prompt": "6a3919c555b2",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-012": {
+  "variante_a": {
+   "titulo": "",
+   "texto": "Um começo leve pode fazer bem. O desafio de recomeço tem 2 treinos curtos por semana, durante 4 semanas, para você se sentir bem no seu tempo. Abra o app e veja o primeiro."
+  },
+  "variante_b": {
+   "titulo": "",
+   "texto": "E se a semana tivesse só dois momentos para você? É assim o desafio de recomeço: 2 treinos curtos por semana, por 4 semanas. Topa conhecer pelo app?"
+  },
+  "prompt": "ea37b58ae218",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-013": {
+  "variante_a": {
+   "titulo": "Mais variedade, mais evolução",
+   "texto": "O desafio em casa ou na academia tem 6 semanas de treinos variados para melhorar seu desempenho."
+  },
+  "variante_b": {
+   "titulo": "Seu próximo nível",
+   "texto": "Escolha onde treinar e entre no desafio em casa ou na academia: 6 semanas no app, no seu ritmo."
+  },
+  "prompt": "45735c48b9ac",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-014": {
+  "variante_a": {
+   "titulo": "",
+   "texto": "Que tal chamar alguém para treinar junto? O desafio ao ar livre tem 6 semanas de corrida, pedal ou caminhada, no ritmo de vocês. Abra o app e escolham o percurso."
+  },
+  "variante_b": {
+   "titulo": "",
+   "texto": "Seu ritmo, seu percurso 🌳 No desafio ao ar livre, são 6 semanas para evoluir treino a treino, sozinho ou em grupo. Entre pelo app e comece."
+  },
+  "prompt": "50d80b0f66cf",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-015": {
+  "variante_a": {
+   "titulo": "Um passeio que vira treino",
+   "texto": "No desafio ao ar livre, uma caminhada já conta. São 6 semanas para aliviar a rotina no seu ritmo."
+  },
+  "variante_b": {
+   "titulo": "Respire ao ar livre",
+   "texto": "Abra o app e conheça o desafio ao ar livre: 6 semanas de treinos tranquilos, quando der para você."
+  },
+  "prompt": "237a1ffcc2c0",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-016": {
+  "variante_a": {
+   "titulo": "Rotina nova, do seu jeito",
+   "texto": "O desafio de boas-vindas guia 4 semanas de treinos para o seu bem-estar virar hábito."
+  },
+  "variante_b": {
+   "titulo": "Seu plano das próximas semanas",
+   "texto": "Entre no desafio de boas-vindas: treinos guiados por 4 semanas para firmar sua rotina."
+  },
+  "prompt": "6c0b87f01b9c",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-017": {
+  "variante_a": {
+   "titulo": "Boas-vindas! Por onde começar?",
+   "texto": "O desafio de boas-vindas mostra o primeiro passo: 4 semanas de treinos guiados no seu tempo."
+  },
+  "variante_b": {
+   "titulo": "Seu primeiro treino guiado",
+   "texto": "Comece pelo desafio de boas-vindas e sinta-se bem desde a primeira semana. São 4 semanas no app."
+  },
+  "prompt": "8c2d7593ae98",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-018": {
+  "variante_a": {
+   "titulo": "",
+   "texto": "Quem busca desempenho também começa pelo básico. O desafio de recomeço tem 2 treinos curtos por semana, durante 4 semanas, para ganhar ritmo. Abra o app e escolha o primeiro."
+  },
+  "variante_b": {
+   "titulo": "",
+   "texto": "Dois treinos curtos por semana, por 4 semanas: esse é o desafio de recomeço. Um jeito leve de ganhar ritmo. Bora ver no app? 💪"
+  },
+  "prompt": "dd325e1328ed",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-020": {
+  "variante_a": {
+   "titulo": "Um treino para respirar",
+   "texto": "No desafio ao ar livre, são 6 semanas de pedal, corrida ou caminhada para aliviar a rotina."
+  },
+  "variante_b": {
+   "titulo": "Sua semana ao ar livre",
+   "texto": "Abra o app e entre no desafio ao ar livre: evolua no seu ritmo e aproveite cada percurso."
+  },
+  "prompt": "cd5d99af18ab",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-021": {
+  "variante_a": {
+   "titulo": "Um passo pequeno ao ar livre",
+   "texto": "O desafio ao ar livre começa com o treino que couber na sua semana. São 6 semanas, no seu ritmo."
+  },
+  "variante_b": {
+   "titulo": "Bem-estar lá fora",
+   "texto": "Caminhada, pedal ou corrida: o desafio ao ar livre tem 6 semanas para você. Abra o app e comece."
+  },
+  "prompt": "d702513d137a",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-022": {
+  "variante_a": {
+   "titulo": "Sua rotina em construção",
+   "texto": "O desafio de boas-vindas guia 4 semanas de treinos para você criar ritmo e se sentir bem."
+  },
+  "variante_b": {
+   "titulo": "Um treino guiado por vez",
+   "texto": "Abra o app e entre no desafio de boas-vindas. Cada semana traz o próximo passo da sua rotina."
+  },
+  "prompt": "276b542c1284",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-023": {
+  "variante_a": {
+   "titulo": "",
+   "texto": "Boas-vindas à Vitaliza! Para começar bem, o desafio de boas-vindas tem 4 semanas de treinos guiados que ajudam a criar a base para evoluir. Abra o app e veja o primeiro treino."
+  },
+  "variante_b": {
+   "titulo": "",
+   "texto": "Começar com um plano faz diferença 👟 No desafio de boas-vindas, você recebe treinos guiados nas primeiras 4 semanas, um passo de cada vez. Topa começar pelo app?"
+  },
+  "prompt": "b31d59801675",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-024": {
+  "variante_a": {
+   "titulo": "",
+   "texto": "Que tal chamar alguém para começar junto? O desafio de recomeço tem 2 treinos curtos por semana, durante 4 semanas. Leve e no tempo de vocês. Abra o app e escolham o primeiro."
+  },
+  "variante_b": {
+   "titulo": "",
+   "texto": "Um começo leve, com companhia ou sem: o desafio de recomeço tem 2 treinos curtos por semana, por 4 semanas. Dá uma olhada no app? 🙂"
+  },
+  "prompt": "fd52dcc11713",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-025": {
+  "variante_a": {
+   "titulo": "Treinos para aliviar a semana",
+   "texto": "O desafio em casa ou na academia traz 6 semanas de treinos variados para aliviar a rotina."
+  },
+  "variante_b": {
+   "titulo": "Onde você preferir",
+   "texto": "Na academia ou em casa, entre no desafio: 6 semanas de treinos para relaxar no seu ritmo."
+  },
+  "prompt": "a277a9ef25ec",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-027": {
+  "variante_a": {
+   "titulo": "Que tal um passo pequeno?",
+   "texto": "O desafio ao ar livre tem 6 semanas para você se sentir bem, com o treino que couber na semana."
+  },
+  "variante_b": {
+   "titulo": "Seu percurso, seu ritmo",
+   "texto": "Abra o app e escolha o primeiro treino do desafio ao ar livre. Caminhada também vale."
+  },
+  "prompt": "1d4413593024",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-028": {
+  "variante_a": {
+   "titulo": "Base forte desde o começo",
+   "texto": "O desafio de boas-vindas guia 4 semanas de treinos para você criar a base e evoluir."
+  },
+  "variante_b": {
+   "titulo": "Próximo passo da sua rotina",
+   "texto": "Entre no desafio de boas-vindas e siga treinos guiados por 4 semanas. Começa pelo app."
+  },
+  "prompt": "56cdf153b937",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-029": {
+  "variante_a": {
+   "titulo": "",
+   "texto": "Boas-vindas à Vitaliza! O desafio de boas-vindas tem 4 semanas de treinos guiados para criar sua rotina. Que tal chamar alguém para começar junto? Abra o app e escolham o primeiro."
+  },
+  "variante_b": {
+   "titulo": "",
+   "texto": "Começar é mais fácil com um roteiro 😉 No desafio de boas-vindas, cada uma das primeiras 4 semanas tem treinos guiados, no seu ritmo. Topa ver no app?"
+  },
+  "prompt": "0f73f6f0390f",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-032": {
+  "variante_a": {
+   "titulo": "Novos percursos à vista",
+   "texto": "O desafio ao ar livre tem 6 semanas de corrida, pedal ou caminhada para evoluir no seu ritmo."
+  },
+  "variante_b": {
+   "titulo": "Evolua do seu jeito",
+   "texto": "Abra o app e entre no desafio ao ar livre: cada treino no seu ritmo, para você se sentir bem."
+  },
+  "prompt": "1e90a47ced9e",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-033": {
+  "variante_a": {
+   "titulo": "",
+   "texto": "Um treino ao ar livre já é um bom começo. O desafio ao ar livre tem 6 semanas para melhorar o desempenho aos poucos, do seu jeito. Escolha o primeiro pelo app."
+  },
+  "variante_b": {
+   "titulo": "",
+   "texto": "Corrida, pedal ou caminhada: você escolhe 🚶 No desafio ao ar livre, são 6 semanas para evoluir um treino de cada vez. Topa começar? É só abrir o app."
+  },
+  "prompt": "a93c48453c0b",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-034": {
+  "variante_a": {
+   "titulo": "Rotina com companhia",
+   "texto": "Chame alguém para o desafio de boas-vindas: 4 semanas de treinos guiados para criar rotina."
+  },
+  "variante_b": {
+   "titulo": "Seu roteiro das próximas semanas",
+   "texto": "O desafio de boas-vindas traz treinos guiados por 4 semanas. Abra o app e veja o primeiro."
+  },
+  "prompt": "2b34ee0c3039",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-035": {
+  "variante_a": {
+   "titulo": "Boas-vindas, no seu tempo",
+   "texto": "O desafio de boas-vindas tem 4 semanas de treinos guiados para trazer leveza à sua rotina."
+  },
+  "variante_b": {
+   "titulo": "Comece pelo mais simples",
+   "texto": "Abra o app e entre no desafio de boas-vindas. Um treino guiado por vez, para relaxar."
+  },
+  "prompt": "d879053631c2",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-036": {
+  "variante_a": {
+   "titulo": "",
+   "texto": "Um momento para você, duas vezes por semana. O desafio de recomeço tem 2 treinos curtos por semana, durante 4 semanas, no seu tempo. Abra o app e escolha o primeiro."
+  },
+  "variante_b": {
+   "titulo": "",
+   "texto": "Começar leve também é começar 🙂 No desafio de recomeço, são 2 treinos curtos por semana, por 4 semanas, para o seu bem-estar. Bora ver no app?"
+  },
+  "prompt": "d99a38e189f4",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-051": {
+  "variante_a": {
+   "titulo": "Entender a rotina antes de propor",
+   "texto": "Pergunte como os treinos ao ar livre têm encaixado na semana. Ouça sem julgar a frequência. Se a pessoa quiser retomar com mais facilidade, ofereça um plano de treino personalizado com treinos curtos ao ar livre. Se o momento estiver corrido, apresente a pausa de até 60 dias."
+  },
+  "variante_b": {
+   "titulo": "Partir do objetivo de bem-estar",
+   "texto": "Pergunte o que bem-estar significa para a pessoa hoje. Mostre que o plano de treino personalizado pode começar com uma caminhada por semana. Se ela preferir dar um tempo, explique a pausa de até 60 dias, sem insistir."
+  },
+  "prompt": "1f861babfef6",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-052": {
+  "variante_a": {
+   "titulo": "Rever os primeiros meses",
+   "texto": "Pergunte como têm sido os primeiros meses com o app e o que ajudaria a manter a rotina. Ofereça um plano de treino personalizado que parta do que a pessoa já faz. Se a rotina mudou, apresente a pausa de até 60 dias como opção."
+  },
+  "variante_b": {
+   "titulo": "Ajustar o plano ao momento",
+   "texto": "Comece perguntando de quais treinos a pessoa mais gostou até agora. Proponha um plano de treino personalizado com esses treinos como base. Se ela disser que está sem tempo, ofereça a pausa de até 60 dias."
+  },
+  "prompt": "5e53911a2324",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-054": {
+  "variante_a": {
+   "titulo": "Ouvir sem cobrar",
+   "texto": "Pergunte se é um bom momento para conversar e como está a rotina. Não comente a falta de treinos. Se a pessoa gostar de treinar com alguém, ofereça um plano de treino personalizado com treinos curtos para fazer em companhia. Se não for a hora, ofereça a pausa de até 60 dias."
+  },
+  "variante_b": {
+   "titulo": "Oferecer o tempo que a pessoa precisa",
+   "texto": "Abra perguntando o que a pessoa espera da assinatura nos próximos meses. Se o momento estiver difícil, apresente primeiro a pausa de até 60 dias. Se ela quiser voltar a treinar, proponha um plano de treino personalizado leve, pensado para fazer com amigos."
+  },
+  "prompt": "4b762b895611",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ },
+ "A-057": {
+  "variante_a": {
+   "titulo": "Começar pela conversa",
+   "texto": "Pergunte como a pessoa se sente com a rotina de treinos ao ar livre e o que mudou nos últimos meses. Ouça primeiro. Ofereça um plano de treino personalizado com metas pequenas. Se ela precisar de um intervalo, ofereça a pausa de até 60 dias."
+  },
+  "variante_b": {
+   "titulo": "Pausa ou plano: a pessoa escolhe",
+   "texto": "Explique que há dois caminhos e deixe a pessoa escolher: um plano de treino personalizado para treinar ao ar livre no ritmo dela, ou uma pausa de até 60 dias para retomar depois. Pergunte qual faz mais sentido agora."
+  },
+  "prompt": "1b381db83007",
+  "erros": {
+   "variante_a": [],
+   "variante_b": []
+  },
+  "modelo": "Claude Opus 5.5, no Claude Code, sem chamada à API"
+ }
+}

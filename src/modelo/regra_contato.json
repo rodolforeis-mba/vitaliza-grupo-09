@@ -1,6 +1,6 @@
 {
   "_leia": "Regra de contato (T4). Negócios pode mudar estes valores sem retreinar o modelo; depois, rodar python src/modelo/pontuar.py",
-  "status": "PROVISÓRIA: aguarda validação de Negócios",
+  "status": "VALIDADA por Negócios em 17/12/2026 (decisões D1 a D4 do diário)",
   "faixas_de_risco": {"alto": 0.20, "medio": 0.10},
   "whatsapp_por_mes": 1500,
   "cs_por_mes": 300,
@@ -10,6 +10,14 @@
   "anual_dias_max": 60,
   "anual_score_min": 0.10,
   "oferta_mensal": "desafio de 6 semanas",
+  "oferta_mensal_por_persona": {
+    "Frequentes ao ar livre": "desafio ao ar livre",
+    "Esporádicos ao ar livre": "desafio ao ar livre",
+    "Treino em ambiente fechado": "desafio em casa ou na academia",
+    "Novos": "desafio de boas-vindas",
+    "Novo em setembro": "desafio de boas-vindas",
+    "Sem treino": "desafio de recomeço"
+  },
   "oferta_anual": "plano de treino personalizado ou pausa de até 60 dias",
   "custo": {"WhatsApp": 0.40, "push e e-mail": 0.01, "CS": 18.00},
   "semente": 42
