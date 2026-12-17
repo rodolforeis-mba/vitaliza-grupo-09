@@ -58,7 +58,7 @@ def _():
 @app.cell(hide_code=True)
 def _(icone, mo):
     mo.Html(f"""<div class="vt vt-topo"><h1>{icone('pulso', 24)}Vitaliza · Retenção de assinantes</h1>
-      <span class="apoio">Dados de 30/09/2026 · amostra sem identificação, com valores arredondados</span></div>""")
+      <span class="apoio">Modelo de 30/09/2026 · demonstração com dados sintéticos</span></div>""")
     return
 
 
