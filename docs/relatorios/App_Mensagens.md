@@ -35,19 +35,19 @@ O app abre sem chave e sem os dados brutos. A chave (`ANTHROPIC_API_KEY`, no arq
 
 | Item | Definição |
 |---|---|
-| Mensagens do app | 90 textos, duas variantes para cada uma das 45 pessoas com contato. Escritos pelo Claude Opus 5.5 no Claude Code, com o prompt do app, sem chamada à API |
+| Mensagens do app | A demonstração usa textos fixos genéricos. Mensagens anteriormente associadas a registros reais foram retiradas junto com a amostra derivada; não há mensagem pessoal salva no repositório |
 | Geração ao vivo (opcional) | Claude Haiku 5.5 pela API, com a chave no `.env` |
 | Briefing | `src/app/briefing.json`, com os sete campos da Aula 9. **Rascunho: aguarda validação de Negócios** |
 | Muda a cada pessoa | Persona, faixa de risco, score arredondado, plano, uso, objetivo declarado, oferta e canal |
 | Não é enviado | Nome, e-mail, ID, idade e contagem exata de treinos |
-| Conferência | Limite de caracteres, termos proibidos e presença da oferta. Se reprovar, a IA tem uma chance de corrigir; se reprovar de novo, o problema aparece na tela |
+| Conferência | Limite de caracteres, termos proibidos e presença de uma das alternativas da oferta efetiva configurada na regra. Se reprovar, a IA tem uma chance de corrigir; se reprovar de novo, o problema aparece na tela |
 | Aviso | "Mensagem automática da Vitaliza", com a saída da lista, acrescentado pelo código |
 
-No canal CS, o texto é um roteiro para o atendente, não uma mensagem para o cliente. Por isso, os termos proibidos não são conferidos nele.
+No canal CS, o texto é um roteiro para o atendente, não uma mensagem para o cliente. Os termos proibidos destinados a mensagens externas não são conferidos nele; a oferta configurada continua sendo validada.
 
 ## Amostra pública
 
-São 135 assinantes, sem ID nem datas e com valores arredondados. Cada um pertence a um grupo de pelo menos 20 pessoas da base com o mesmo plano, faixa de idade, tempo de casa, canal e persona. A amostra foi montada para mostrar todas as situações e não representa as proporções da base; para isso, use a tabela do plano do mês.
+O CSV publicado contém 135 registros inteiramente sintéticos, gerados do zero por src/app/amostra.py. Nenhuma linha, ID, hash ou atributo de assinante real é copiado para a demonstração. Os códigos A-xxx são fictícios e a coluna origem_dados identifica explicitamente os registros como sintéticos. A amostra serve apenas para demonstrar a interface e o fluxo; não representa pessoas, distribuição da base, desempenho real nem deve orientar contatos.
 
 ## Arquivos
 
@@ -70,3 +70,4 @@ São 135 assinantes, sem ID nem datas e com valores arredondados. Cada um perten
 - O custo por mensagem (R$ 0,0016) é premissa para o uso da API; não foi medido.
 - O modelo exagera o risco nos planos mensais. O app avisa quando isso acontece.
 - A regra e o briefing são provisórios até a validação de Negócios.
+- A amostra pública é sintética; não deve ser interpretada como base de clientes ou usada para disparar contatos.
