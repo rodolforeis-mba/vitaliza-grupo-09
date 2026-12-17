@@ -59,7 +59,7 @@ O CSV publicado contém 135 registros inteiramente sintéticos, gerados do zero 
 | `src/app/mensagem.py` | Prompt, chamada à IA e conferência |
 | `src/app/briefing.json` | Conteúdo do briefing, editável por Negócios |
 | `src/app/amostra.py` | Gera a amostra e os pesos em `src/app/demonstracao/` |
-| `src/app/demonstracao/mensagens.json` | Mensagens opcionais geradas pela API para a amostra sintética; vazio na entrega inicial |
+| `src/app/demonstracao/mensagens.json` | 72 mensagens da amostra sintética, escritas no Claude Code sem chamada à API; a geração pela API é opcional |
 | `src/app/pregerar.py` | Opcional: gera pela API as mensagens da amostra |
 | `tests/test_app.py` | Testes |
 

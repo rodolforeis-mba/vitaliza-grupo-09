@@ -1,6 +1,7 @@
 """Opcional: gera pela API as mensagens da amostra e salva em demonstracao/mensagens.json.
 
-A demonstração usa dados sintéticos e não inclui mensagens pessoais salvas. Este script é opcional e gera mensagens novas pela API para a amostra fictícia.
+As mensagens salvas para a amostra sintética foram escritas pelo Claude no Claude Code, com o mesmo prompt, sem chamada à API.
+Este script é opcional e gera pela API as que faltarem para a amostra fictícia.
 
 Precisa da chave no .env. Executar da raiz: python src/app/pregerar.py [quantidade]
 Só gera para quem não tem mensagem ou teve o prompt alterado. Para refazer todas pela API, apague o arquivo antes.
