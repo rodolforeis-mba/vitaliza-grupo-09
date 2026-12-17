@@ -38,7 +38,7 @@ class Cliente:
 
 
 class TestAmostra(unittest.TestCase):
-    def test_nao_tem_identificacao_nem_valor_exato(self):
+    def test_amostra_publicada_e_sintetica_sem_identificadores(self):
         bruto = pd.read_csv(N.DEMO / 'amostra.csv')
         self.assertFalse({'user_id', 'assinatura_id', 'ini', 'fim', 'proxima_renovacao', 'nome', 'email', 'sorteio'} & set(bruto.columns))
         self.assertTrue(bruto.origem_dados.eq('SINTÉTICO').all())
