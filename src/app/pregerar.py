@@ -17,7 +17,9 @@ def executar(limite=None):
     x = x[x.canal_contato.ne('')]
     prontas = N.mensagens_prontas()
     faltam = [l for l in x.to_dict('records') if prontas.get(l['codigo'], {}).get('prompt') != M.impressao(l)][:limite]
-    print(f'contatos na amostra: {len(x)} | já prontas: {sum(prontas.get(l['codigo'], {}).get('prompt') == M.impressao(l) for l in x.to_dict('records'))} | a gerar: {len(faltam)}')
+    registros = x.to_dict('records')
+    ja_prontas = sum(prontas.get(l['codigo'], {}).get('prompt') == M.impressao(l) for l in registros)
+    print(f'contatos na amostra: {len(x)} | já prontas: {ja_prontas} | a gerar: {len(faltam)}')
     for l in faltam:
         try:
             prontas[l['codigo']] = M.gerar(l)
