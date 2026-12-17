@@ -30,10 +30,10 @@ As decisões que definem o plano final, com as opções consideradas, a escolha 
 
 ## 3. Uso da API de IA na entrega
 
-- **Opções:** chamar a API do Claude Haiku 5.5 a cada mensagem; gerar as mensagens antes e salvá-las no app.
-- **Escolha:** 90 mensagens geradas antes, duas para cada uma das 45 pessoas da amostra com contato. O app abre sem chave; o botão de gerar só aparece quando há chave.
+- **Opções:** chamar a API do Claude Haiku 5.5 para gerar as variantes; gerar as mensagens antes e salvá-las no app.
+- **Escolha:** 72 textos pré-gerados, duas variantes para cada uma das 36 pessoas sintéticas da amostra com contato. O app abre sem chave; a geração ao vivo é opcional e só aparece quando há chave.
 - **Por quê:** o professor de Tecnologia informou que a entrega não precisa da API e que o foco é o caminho dos dados até a ação. O prompt e a validação do app são os mesmos.
-- **Evidência:** [`App_Mensagens.md`](App_Mensagens.md). O custo de IA continua no ROI: R$ 0,0016 por mensagem.
+- **Evidência:** [`App_Mensagens.md`](App_Mensagens.md). A estimativa de custo do ROI considera uma chamada de geração por pessoa, que retorna duas variantes; o volume de tokens é uma premissa, não uma medição de uso real.
 - **Quem:** Tecnologia, com a orientação do professor (16 e 17/12).
 
 ## 4. D1. Agir no cancelamento ou antes
