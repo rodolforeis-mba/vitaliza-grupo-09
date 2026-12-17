@@ -1,6 +1,6 @@
 # Registro de uso de IA · Anexo B do Board Deck
 
-Este registro lista o que a IA propôs nas peças da entrega final e o que o grupo fez com cada proposta. Ele complementa o registro de evidências dos PRs (`docs/registro_uso_ia.md`, no PR de correções finais) e o [Diário de decisões](Diario_Decisoes.md).
+Este registro lista o que a IA propôs nas peças da entrega final e o que o grupo fez com cada proposta. Ele complementa as revisões registradas nos PRs do repositório e o [Diário de decisões](Diario_Decisoes.md).
 
 **Ferramenta:** Claude Code com o modelo Claude Opus 5.5, usado no repositório. Os commits feitos com a ferramenta têm a linha `Co-Authored-By: Claude`.
 
