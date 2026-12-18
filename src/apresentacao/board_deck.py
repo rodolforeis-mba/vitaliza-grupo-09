@@ -6,6 +6,7 @@ Rodar da raiz: python src/apresentacao/board_deck.py
 """
 from pathlib import Path
 
+import pandas as pd
 from pptx import Presentation
 from pptx.chart.data import CategoryChartData
 from pptx.dml.color import RGBColor
@@ -187,14 +188,29 @@ texto(s, 0.6, 6.3, 12.1, 0.55, 'O slide compara; a escolha está no próximo. Os
 # ------------------------------------------------------------------ 4. recomendação
 s = novo('4 · A RECOMENDAÇÃO — O que propomos?',
          'Recomendamos agir antes (Caminho B), começando pelos mensais com a renovação ligada',
-         'saidas/modelo/corte_contatavel.csv (teste de 31/07, só o público que recebe contato); corte_referencia.csv (score ≥ 50% e 600 maiores, base toda); regra_contato.json; Uplift_Campanha_Agosto.md.', 4)
-for i, (n, t, d) in enumerate([('1', 'É onde a ação funcionou', 'O desafio reduziu a saída do mensal em 3,5 pp (de 1,0 a 5,9 pp, 95%).'),
-                                 ('2', 'Abrange os dois canais', 'Inclui assinantes que pagam pelo site e pelas lojas; a tela de cancelamento só alcança o site.'),
-                                 ('3', 'Cabe no orçamento', 'R$ 2,7 mil por ciclo de 60 dias: cerca de R$ 1,4 mil por mês, 3,4% do CRM.')]):
-    y = 1.8 + i * 0.95
-    c = caixa(s, 0.6, y, 0.55, 0.55, fundo=VERDE, forma=MSO_SHAPE.OVAL)
-    texto(s, 0.6, y + 0.1, 0.55, 0.4, n, tam=16, cor=BRANCO, negrito=True, alin=PP_ALIGN.CENTER)
-    texto(s, 1.35, y, 4.6, 0.85, [[(t, {'negrito': True, 'tam': 15})], [(d, {'tam': 12})]])
+         'saidas/modelo/corte_contatavel.csv (teste de 31/07, só o público que recebe contato); segmentos_para_negocios.csv (persona × canal); corte_referencia.csv (score ≥ 50% e 600 maiores, base toda); regra_contato.json; Uplift_Campanha_Agosto.md.', 4)
+for i, (n, t, d) in enumerate([('1', 'É onde a ação funcionou: ', 'o desafio reduziu a saída do mensal em 3,5 pp (de 1,0 a 5,9 pp, 95%).'),
+                                 ('2', 'Abrange os dois canais: ', 'site e lojas; a tela de cancelamento só alcança o site.'),
+                                 ('3', 'Cabe no orçamento: ', 'R$ 2,7 mil por ciclo de 60 dias, cerca de R$ 1,4 mil por mês (3,4% do CRM).')]):
+    y = 1.72 + i * 0.46
+    caixa(s, 0.6, y + 0.04, 0.36, 0.36, fundo=VERDE, forma=MSO_SHAPE.OVAL)
+    texto(s, 0.6, y + 0.07, 0.36, 0.3, n, tam=12, cor=BRANCO, negrito=True, alin=PP_ALIGN.CENTER)
+    texto(s, 1.08, y, 4.95, 0.48, [[(t, {'negrito': True}), (d, {})]], tam=11)
+# Quem recebe o quê: o segmento escolhe quem e o canal; a persona escolhe a oferta e a mensagem.
+_seg = pd.read_csv(ROOT / 'saidas/modelo/segmentos_para_negocios.csv')
+_trat = _seg[_seg.grupo_teste.eq('tratado')].pivot_table(index='persona', columns='canal_contato', values='assinantes', aggfunc='sum', fill_value=0)
+_ofertas = {'Sem treino': 'Recomeço', 'Esporádicos ao ar livre': 'Ao ar livre', 'Novos': 'Boas-vindas',
+            'Frequentes ao ar livre': 'Ao ar livre', 'Treino em ambiente fechado': 'Casa ou academia'}
+_n = lambda v: f'{int(v):,}'.replace(',', '.') if v else '—'
+texto(s, 0.6, 3.1, 5.45, 0.45, [[('Quem recebe o quê. ', {'negrito': True, 'cor': ESCURO}),
+                                 ('O segmento decide quem e por qual canal; a persona decide o desafio e a mensagem escrita pela IA.', {})]], tam=10.5)
+_linhas = [['Persona', 'Desafio', 'WhatsApp', 'Push/e-mail', 'CS*', 'Total']]
+for _p in ['Sem treino', 'Esporádicos ao ar livre', 'Novos', 'Frequentes ao ar livre', 'Treino em ambiente fechado']:
+    _r = _trat.loc[_p]
+    _linhas.append([_p, _ofertas[_p], _n(_r.get('WhatsApp', 0)), _n(_r.get('push e e-mail', 0)), _n(_r.get('CS', 0)), _n(_r.sum())])
+_linhas.append(['Total', '—', _n(_trat.get('WhatsApp').sum()), _n(_trat.get('push e e-mail').sum()), _n(_trat.get('CS').sum()), _n(_trat.values.sum())])
+tabela(s, 0.6, 3.58, 5.45, _linhas, [1.75, 1.2, 0.75, 0.85, 0.4, 0.5], tam=9, alturas=0.235)
+texto(s, 0.6, 5.47, 5.45, 0.35, '*CS: anual a 30–60 dias da renovação, com plano personalizado ou pausa. Sem treino e Esporádicos quase não entram: a maioria já desligou a renovação. A mensagem usa persona, score e perfil (anexo A2).', tam=8, cor=CINZA)
 caixa(s, 6.2, 1.8, 6.53, 2.75, fundo=MENTA)
 texto(s, 6.5, 1.95, 6.0, 0.4, 'O corte (threshold)', tam=15, cor=ESCURO, negrito=True)
 texto(s, 6.5, 2.4, 6.0, 2.1, [
@@ -206,12 +222,12 @@ tabela(s, 6.2, 4.7, 6.53, [
     ['CS: score ≥ 10%', '236', '25,0%', '81,9%', '1,6x'],
 ], [1.95, 1.1, 1.05, 1.0, 1.43], tam=11, alturas=0.34, destaque_col0=True)
 texto(s, 6.2, 5.75, 6.53, 0.45, 'Medido só em quem recebe contato. Nesse público a AUC é 0,66; o 0,926 da base toda é puxado por quem já desligou a renovação (anexo A1).', tam=10, cor=CINZA)
-texto(s, 0.6, 4.75, 5.4, 0.4, 'Marcos das 10 semanas', tam=15, cor=ESCURO, negrito=True)
+texto(s, 0.6, 5.86, 5.4, 0.28, 'Marcos das 10 semanas', tam=11.5, cor=ESCURO, negrito=True)
 for i, (sem, txt) in enumerate([('Semana 2', 'Plano no ar: WhatsApp, push e e-mail e piloto do CS, com controle sorteado'),
-                                  ('Semana 6', 'Leitura antecipada: entrada no desafio e desligamento da renovação, tratado × controle'),
+                                  ('Semana 6', 'Leitura antecipada: entrada no desafio e desligamento, tratado × controle'),
                                   ('Semana 10', 'Saída em 60 dias, tratado × controle: escalar, trocar a oferta ou parar')]):
-    texto(s, 0.6, 5.2 + i * 0.58, 1.25, 0.5, sem, tam=12, cor=VERDE, negrito=True)
-    texto(s, 1.85, 5.2 + i * 0.58, 4.1, 0.55, txt, tam=12)
+    texto(s, 0.6, 6.14 + i * 0.27, 1.0, 0.27, sem, tam=10, cor=VERDE, negrito=True)
+    texto(s, 1.6, 6.14 + i * 0.27, 4.45, 0.27, txt, tam=10)
 texto(s, 6.2, 6.25, 6.53, 0.7, [[('A melhor objeção: ', {'negrito': True, 'cor': CORAL}), ('"por que não contatar só os 600 maiores scores, com 97,7% de precisão?" Porque 96% deles já tinham desligado a renovação, e a campanha não recuperou esse grupo: prever não é persuadir.', {})]], tam=12)
 
 # ------------------------------------------------------------------ 5. plano e métricas
@@ -418,7 +434,7 @@ ONDE = {
     1: 'Churn de 6,6% e 5,6%, saídas de jun. a set. e base de 14.753: src/validacao/recalculo_valores.py -> saidas/validacao/validacao.md. 970 = 6,6% x 14.753; R$ 115 mil = 970 x R$ 118 de CAC (enunciado, seção 03). 70% pela loja: enunciado, seção 01.',
     2: 'Segmentos, assinantes, score, saída no teste e receita: src/modelo/segmentos_acao.py -> saidas/modelo/segmentos_acao.csv. 32,3% da renovação desligada: saidas/modelo/erros_por_recorte.csv. 96% e 99% de quem vence em 60 dias: saidas/roi/ondas_publico.csv. 3,5 pp e 28,6%: Uplift_Campanha_Agosto.md. Valor: margem de R$ 204,52 (anual) e R$ 89,16 (mensal), aba Premissas de Vitaliza_ROI.xlsx. Hipóteses de causa: anexo A5 (src/diagnostico/causas_churn.py); perfil do segmento 1 contra o 2 em score_3009.parquet: 48% contra 23% com menos de 90 dias de casa, 41% contra 30% no Google Play, 70% contra 46% de treinos ao ar livre.',
     3: 'Saídas pela loja e pelo site: validacao.md. 193 saídas evitadas, R$ 17,2 mil e ROI: src/roi/planilha.py -> saidas/roi/Vitaliza_ROI.xlsx, aba Cenários. Precisão e AUC: Modelo_Preditivo.md.',
-    4: 'Corte no público contatado (1.500 com 18,7%, recall 45,9%, lift 1,7x; CS com 25,0%; AUC 0,66): src/modelo/corte_contatavel.py -> saidas/modelo/corte_contatavel.csv. 96% dos 600 maiores (578): src/modelo/corte_referencia.py -> saidas/modelo/corte_referencia.csv. R$ 1,4 mil e 3,4%: Vitaliza_ROI.xlsx. Regra: src/modelo/regra_contato.json.',
+    4: 'Corte no público contatado (1.500 com 18,7%, recall 45,9%, lift 1,7x; CS com 25,0%; AUC 0,66): src/modelo/corte_contatavel.py -> saidas/modelo/corte_contatavel.csv. 96% dos 600 maiores (578): src/modelo/corte_referencia.py -> saidas/modelo/corte_referencia.csv. R$ 1,4 mil e 3,4%: Vitaliza_ROI.xlsx. Regra: src/modelo/regra_contato.json. Tabela persona × canal (só tratados, sem o controle): src/modelo/pontuar.py -> saidas/modelo/segmentos_para_negocios.csv; ofertas por persona em regra_contato.json.',
     5: 'Todos os números: saidas/roi/Vitaliza_ROI.xlsx (aba Cenários; premissas com fonte na aba Premissas), inclusive retenção de 88,9% e 92,4% (base de 11,1%: corte_contatavel.csv) e churn de 6,6% para 5,9%. Público por canal: saidas/modelo/plano_contato.csv.',
     6: 'Cenário pessimista: Vitaliza_ROI.xlsx. +3,5 pp de desligamento com cupom e controle com 14,6%: Uplift_Campanha_Agosto.md. Score de 16,4% contra 11,1%: Modelo_Preditivo.md e corte_contatavel.csv.',
 }
