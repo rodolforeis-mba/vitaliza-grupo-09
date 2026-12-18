@@ -10,8 +10,8 @@ Projeto do MBA IA for Business do Inteli (Módulo 2) sobre a saída de assinante
 
 | Trilha · critério | Onde ver |
 | --- | --- |
-| **Negócios · Segmentação e estratégia de intervenção (40%)** | Board Deck, slides 2, 4 e 5 e anexo A1b · [4 segmentos de ação](saidas/modelo/segmentos_acao.csv) · [regra de contato](src/modelo/regra_contato.json) (uma oferta por persona, grupo de controle) · [Personas_3_4.md](docs/relatorios/Personas_3_4.md) · [score por persona](saidas/modelo/score_por_persona.csv) · [Uplift_Campanha_Agosto.md](docs/relatorios/Uplift_Campanha_Agosto.md) |
-| **Negócios · ROI da retenção (40%)** | [Vitaliza_ROI.xlsx](saidas/roi/Vitaliza_ROI.xlsx) (fórmulas abertas: LTV, custo por canal, tokens e servidor, três cenários, payback, KPIs e plano em ondas) · [ROI_Plano_Retencao.md](docs/relatorios/ROI_Plano_Retencao.md) · Board Deck, slides 5 e 6 |
+| **Negócios · Segmentação e estratégia de intervenção (40%)** | Board Deck: resumo executivo, slides 2 (segmentos), 3 (personas), 5 e 6 e anexo A1b · [4 segmentos de ação](saidas/modelo/segmentos_acao.csv) · [regra de contato](src/modelo/regra_contato.json) (uma oferta por persona, grupo de controle) · [Personas_3_4.md](docs/relatorios/Personas_3_4.md) · [score por persona](saidas/modelo/score_por_persona.csv) · [Uplift_Campanha_Agosto.md](docs/relatorios/Uplift_Campanha_Agosto.md) |
+| **Negócios · ROI da retenção (40%)** | [Vitaliza_ROI.xlsx](saidas/roi/Vitaliza_ROI.xlsx) (fórmulas abertas: LTV, custo por canal, tokens e servidor, três cenários, payback, KPIs e plano em ondas) · [ROI_Plano_Retencao.md](docs/relatorios/ROI_Plano_Retencao.md) · Board Deck: resumo executivo e slides 6 e 7 |
 | **Negócios · Alinhamento ambidestro (20%)** | O mesmo score, segmento e oferta passam por [regra_contato.json](src/modelo/regra_contato.json), [briefing.json](src/app/briefing.json) (briefing de GenAI editado por Negócios) e o app · [Diario_Decisoes.md](docs/relatorios/Diario_Decisoes.md) |
 | **Diagnóstico · Por que o churn subiu** | [Diagnostico_Causas_Churn.md](docs/relatorios/Diagnostico_Causas_Churn.md): preço do mensal, mais anuais no aniversário e falha de GPS no Android; Board Deck, anexo A5 |
 | **Tecnologia · Visão executiva** | [Resumo_Executivo_Tecnologia.md](docs/relatorios/Resumo_Executivo_Tecnologia.md): do grupo e do score até a mensagem, em duas páginas |
@@ -28,7 +28,7 @@ Projeto do MBA IA for Business do Inteli (Módulo 2) sobre a saída de assinante
 | --- | --- | --- |
 | Diagnóstico das causas | [saidas/diagnostico/](saidas/diagnostico/) | `python src/diagnostico/painel_churn.py` e `causas_churn.py` |
 | Resumo executivo de Tecnologia | [docs/relatorios/Resumo_Executivo_Tecnologia.md](docs/relatorios/Resumo_Executivo_Tecnologia.md) | — |
-| Board Deck (6 slides e anexos) | [saidas/apresentacao/Vitaliza_Board_Deck.pptx](saidas/apresentacao/Vitaliza_Board_Deck.pptx) · [PDF para leitura](saidas/apresentacao/Vitaliza_Board_Deck.pdf) | `python src/apresentacao/board_deck.py` |
+| Board Deck (capa, resumo executivo, 7 slides e anexos) | [saidas/apresentacao/Vitaliza_Board_Deck.pptx](saidas/apresentacao/Vitaliza_Board_Deck.pptx) · [PDF para leitura](saidas/apresentacao/Vitaliza_Board_Deck.pdf) | `python src/apresentacao/board_deck.py` |
 | Planilha do ROI, com fórmulas | [saidas/roi/Vitaliza_ROI.xlsx](saidas/roi/Vitaliza_ROI.xlsx) · resumo em [ROI_Plano_Retencao.md](docs/relatorios/ROI_Plano_Retencao.md) | `python src/roi/planilha.py` |
 | Anexo A · Diário de decisões | [docs/relatorios/Diario_Decisoes.md](docs/relatorios/Diario_Decisoes.md) | — |
 | Anexo B · Registro de uso de IA | [docs/relatorios/Registro_Uso_IA.md](docs/relatorios/Registro_Uso_IA.md) | — |
