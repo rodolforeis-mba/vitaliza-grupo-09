@@ -11,8 +11,9 @@ Projeto do MBA IA for Business do Inteli (Módulo 2) sobre a saída de assinante
 | Trilha · critério | Onde ver |
 | --- | --- |
 | **Negócios · Segmentação e estratégia de intervenção (40%)** | Board Deck, slides 2, 4 e 5 e anexo A1b · [4 segmentos de ação](saidas/modelo/segmentos_acao.csv) · [regra de contato](src/modelo/regra_contato.json) (uma oferta por persona, grupo de controle) · [Personas_3_4.md](docs/relatorios/Personas_3_4.md) · [score por persona](saidas/modelo/score_por_persona.csv) · [Uplift_Campanha_Agosto.md](docs/relatorios/Uplift_Campanha_Agosto.md) |
-| **Negócios · ROI da retenção (40%)** | [Vitaliza_ROI.xlsx](saidas/roi/Vitaliza_ROI.xlsx) (fórmulas abertas: LTV, custo por canal, tokens e servidor, três cenários, payback e KPIs) · [ROI_Plano_Retencao.md](docs/relatorios/ROI_Plano_Retencao.md) · Board Deck, slides 5 e 6 |
+| **Negócios · ROI da retenção (40%)** | [Vitaliza_ROI.xlsx](saidas/roi/Vitaliza_ROI.xlsx) (fórmulas abertas: LTV, custo por canal, tokens e servidor, três cenários, payback, KPIs e plano em ondas) · [ROI_Plano_Retencao.md](docs/relatorios/ROI_Plano_Retencao.md) · Board Deck, slides 5 e 6 |
 | **Negócios · Alinhamento ambidestro (20%)** | O mesmo score, segmento e oferta passam por [regra_contato.json](src/modelo/regra_contato.json), [briefing.json](src/app/briefing.json) (briefing de GenAI editado por Negócios) e o app · [Diario_Decisoes.md](docs/relatorios/Diario_Decisoes.md) |
+| **Diagnóstico · Por que o churn subiu** | [Diagnostico_Causas_Churn.md](docs/relatorios/Diagnostico_Causas_Churn.md): preço do mensal, mais anuais no aniversário e falha de GPS no Android; Board Deck, anexo A5 |
 | **Tecnologia · Visão executiva** | [Resumo_Executivo_Tecnologia.md](docs/relatorios/Resumo_Executivo_Tecnologia.md): do grupo e do score até a mensagem, em duas páginas |
 | **Tecnologia · Modelo preditivo de churn (40%)** | [Modelo_Preditivo.md](docs/relatorios/Modelo_Preditivo.md) com 7 gráficos em `saidas/modelo/`: [comparação e AUC](docs/relatorios/Modelo_Preditivo.md#comparação-dos-modelos), matriz de confusão, [importância das variáveis](docs/relatorios/Modelo_Preditivo.md#o-que-mais-pesa), [análise de erros](docs/relatorios/Modelo_Preditivo.md#onde-o-modelo-erra) e [precisão × recall](docs/relatorios/Modelo_Preditivo.md#precisão-e-recall-qual-corte-usar), com o corte no público que recebe contato ([corte_contatavel.csv](saidas/modelo/corte_contatavel.csv)) · código em `src/modelo/` · Board Deck, anexo A1 |
 | **Tecnologia · Integração preditivo-generativo (40%)** | [App_Mensagens.md](docs/relatorios/App_Mensagens.md#mensagem-com-ia): o prompt é montado em [mensagem.py](src/app/mensagem.py) com persona, faixa e score de risco, plano, uso e objetivo; validação de tom e termos proibidos · [mensagens geradas](src/app/demonstracao/mensagens.json) |
@@ -25,6 +26,7 @@ Projeto do MBA IA for Business do Inteli (Módulo 2) sobre a saída de assinante
 
 | Peça | Arquivo | Como gerar |
 | --- | --- | --- |
+| Diagnóstico das causas | [saidas/diagnostico/](saidas/diagnostico/) | `python src/diagnostico/painel_churn.py` e `causas_churn.py` |
 | Resumo executivo de Tecnologia | [docs/relatorios/Resumo_Executivo_Tecnologia.md](docs/relatorios/Resumo_Executivo_Tecnologia.md) | — |
 | Board Deck (6 slides e anexos) | [saidas/apresentacao/Vitaliza_Board_Deck.pptx](saidas/apresentacao/Vitaliza_Board_Deck.pptx) | `python src/apresentacao/board_deck.py` |
 | Planilha do ROI, com fórmulas | [saidas/roi/Vitaliza_ROI.xlsx](saidas/roi/Vitaliza_ROI.xlsx) · resumo em [ROI_Plano_Retencao.md](docs/relatorios/ROI_Plano_Retencao.md) | `python src/roi/planilha.py` |
@@ -69,7 +71,7 @@ O app usa uma amostra sintética (`src/app/demonstracao/`), porque o repositóri
 
 **Testes:** `python -m unittest discover -s tests`. Sem os dados brutos, um teste é pulado.
 
-**Modelo, ROI e deck a partir dos dados:** copie o data room para `dados/brutos/` e rode, nesta ordem, `src/segmentacao/kmeans_3_3.py`, `src/modelo/base.py`, `treinar.py`, `src/segmentacao/classificar_3009.py`, `src/modelo/pontuar.py`, `corte_referencia.py`, `corte_contatavel.py`, `segmentos_acao.py` e `graficos.py`; depois `src/roi/planilha.py` e `src/apresentacao/board_deck.py`.
+**Modelo, ROI e deck a partir dos dados:** copie o data room para `dados/brutos/` e rode, nesta ordem, `src/segmentacao/kmeans_3_3.py`, `src/modelo/base.py`, `treinar.py`, `src/segmentacao/classificar_3009.py`, `src/modelo/pontuar.py`, `corte_referencia.py`, `corte_contatavel.py`, `segmentos_acao.py` e `graficos.py`; depois `src/diagnostico/painel_churn.py`, `causas_churn.py`, `src/roi/ondas_publico.py`, `src/roi/planilha.py` e `src/apresentacao/board_deck.py`.
 
 ## Dados e colaboração
 

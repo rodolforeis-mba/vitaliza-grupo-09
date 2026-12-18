@@ -17,6 +17,7 @@ from pptx.util import Inches, Pt
 ROOT = Path(__file__).resolve().parents[2]
 SAIDA = ROOT / 'saidas/apresentacao/Vitaliza_Board_Deck.pptx'
 TELA = ROOT / 'saidas/apresentacao/app_tela_whatsapp.png'
+GRAF_CHURN = ROOT / 'saidas/diagnostico/churn_por_plano_sistema.png'
 
 ESCURO, VERDE, MENTA, TINTA = RGBColor(0x0B, 0x3D, 0x2E), RGBColor(0x00, 0x70, 0x4A), RGBColor(0xE6, 0xF4, 0xEC), RGBColor(0x1A, 0x1F, 0x1C)
 CINZA, LINHA, BRANCO = RGBColor(0x5A, 0x66, 0x60), RGBColor(0xC9, 0xD8, 0xCF), RGBColor(0xFF, 0xFF, 0xFF)
@@ -119,13 +120,14 @@ caixa(s, 0, 0, 13.333, 7.5, fundo=ESCURO, forma=MSO_SHAPE.RECTANGLE)
 texto(s, 0.9, 1.5, 11, 0.4, 'VITALIZA · CONSELHO DE ADMINISTRAÇÃO · PLANO DE RETENÇÃO OUT–NOV 2026', tam=14, cor=RGBColor(0x9F, 0xE0, 0xC0), negrito=True)
 texto(s, 0.9, 2.1, 11.4, 2.2, 'Agir antes do cancelamento, em quem a mensagem ainda muda a decisão', tam=44, cor=BRANCO, negrito=True, fonte=TITULO)
 texto(s, 0.9, 4.45, 11, 1.0, ['Recomendação: Caminho B, com score de 60 dias, um desafio por perfil e grupo de controle.',
-                              'R$ 2,7 mil por ciclo de 60 dias (3,4% do orçamento de CRM); no cenário base, ROI de 5,3x e churn de 6,6% para 5,9% ao mês.'], tam=18, cor=RGBColor(0xD8, 0xEF, 0xE3))
+                              'R$ 2,7 mil por ciclo de 60 dias (3,4% do orçamento de CRM); no cenário base, ROI de 5,3x e churn de 6,6% para 5,9% ao mês.',
+                              'Com o saldo, mais duas ondas em piloto: se passarem, o churn volta a 5,6%, o nível de 2025.'], tam=18, cor=RGBColor(0xD8, 0xEF, 0xE3))
 texto(s, 0.9, 6.3, 11.5, 0.6, 'Grupo 8 · MBA Inteli · dados até 30/09/2026', tam=12, cor=RGBColor(0x9F, 0xE0, 0xC0))
 
 # ------------------------------------------------------------------ 1. diagnóstico
 s = novo('1 · DIAGNÓSTICO — O que está acontecendo e por que agir agora?',
          'Perdemos cerca de 970 assinantes por mês, e 7 em cada 10 saem onde não vemos',
-         'enunciado do case v1 (seções 01 e 03); saidas/validacao/validacao.md; conta do grupo: 6,6% × 14.753 e 970 × R$ 118.', 1)
+         'enunciado do case v1 (seções 01 e 03); saidas/validacao/validacao.md; conta do grupo: 6,6% × 14.753 e 970 × R$ 118; saidas/diagnostico/decomposicao_alta_churn.csv.', 1)
 for i, (v, r) in enumerate([('6,6%', 'churn mensal em 2026, contra 5,6% em 2025; pico de 8,1% em abril'),
                             ('~970', 'assinaturas perdidas por mês (6,6% × 14.753 pagantes)'),
                             ('R$ 115 mil', 'por mês para repor essas saídas, a R$ 118 de CAC cada'),
@@ -133,7 +135,7 @@ for i, (v, r) in enumerate([('6,6%', 'churn mensal em 2026, contra 5,6% em 2025;
     numero_grande(s, 0.6 + i * 3.08, 1.85, 2.88, v, r, cor=CORAL if i == 3 else ESCURO, fundo=AREIA if i == 3 else MENTA, h=1.75)
 texto(s, 0.6, 3.95, 5.9, 0.4, 'Por que agir agora', tam=18, cor=ESCURO, negrito=True)
 texto(s, 0.6, 4.45, 5.9, 2.4, [
-    [('O churn subiu sem causa conhecida. ', {'negrito': True}), ('A pesquisa de saída teve 353 respostas para 3.389 saídas (cerca de 10%).', {})],
+    [('A alta tem causa (anexo A5). ', {'negrito': True}), ('Preço do mensal (+0,59 pp), mais anuais no aniversário (+0,51 pp) e falha de GPS no Android (+0,26 pp).', {})],
     [('Esperar o cancelamento é tarde. ', {'negrito': True}), ('Na loja, a decisão chega pronta e sem motivo.', {})],
     [('O Strava disputa o mesmo corredor ', {'negrito': True}), ('com personalização (Athlete Intelligence e a compra do Runna).', {})]], tam=14)
 caixa(s, 7.0, 3.95, 5.73, 2.75, fundo=ESCURO)
@@ -228,7 +230,7 @@ texto(s, 0.6, 5.08, 7.4, 1.9, [
     [('Sinais antecipados: ', {'negrito': True}), ('entrada no desafio e desligamento da renovação.', {})],
     [('Retenção em 60 dias do mensal com renovação ligada: ', {'negrito': True}), ('88,9% no controle; meta de 92,4% no tratado (cenário base).', {})],
     [('Churn mensal da base: ', {'negrito': True}), ('de 6,6% para 5,9% no cenário base, dois terços da distância até os 5,6% de 2025.', {})],
-    [('Reavaliação na semana 10: ', {'negrito': True}), ('se o tratado não sair menos que o controle, o plano para.', {})]], tam=12)
+    [('Próximas etapas (anexo A6): ', {'negrito': True}), ('com o saldo, as ondas 2 e 3 entram como piloto e só escalam acima do efeito mínimo; na semana 10, sem diferença, o plano para.', {})]], tam=12)
 cd = CategoryChartData()
 cd.categories = ['Pessimista (−1,0 pp)', 'Base (−3,5 pp)', 'Otimista (−5,9 pp)']
 cd.add_series('ROI', (0.8, 5.3, 9.6))
@@ -269,7 +271,7 @@ tabela(s, 0.6, 1.75, 12.13, [
      'Mais desligamentos no tratado que no controle do piloto', 'Não extrapolar para perda efetiva; manter o piloto controlado e o anual fora da janela sem contato'],
     ['Modelo erra no mensal: AUC de 0,66, score acima do real', 'Até R$ 600 por ciclo em WhatsApp para quem ficaria, e 1.500 contatos do teto',
      'Saída do grupo do WhatsApp igual à do push', 'Sortear o WhatsApp entre os mensais e medir; retreinar com o resultado'],
-    ['Churn de 2026 sem causa conhecida: o modelo envelhece', 'Contatos fora de quem ia sair; o ROI cai junto com a precisão',
+    ['O modelo envelhece: o treino de 2026 tem choques pontuais (preço e GPS)', 'Contatos fora de quem ia sair; o ROI cai junto com a precisão',
      'AUC do retrato seguinte abaixo de 0,60 no mensal', 'Retreinar a cada retrato de 60 dias, com a saída observada'],
 ], [3.2, 3.15, 2.85, 2.93], tam=12, alturas=[0.42, 0.95, 0.95, 0.85, 0.85])
 texto(s, 0.6, 6.0, 12.1, 0.9, [[('Por que estes e não outros: ', {'negrito': True}), ('cada um derruba uma premissa do ROI. Os 3,5 pp foram medidos sobre um controle com 14,6% de saída; o público do plano sai 11,1%. O teto do CRM é respeitado pelo desenho. A demonstração limita os campos enviados à IA, mas isso, por si só, não comprova conformidade com a LGPD: uma operação real exige validação de base legal, governança, acesso e retenção.', {})]], tam=11)
@@ -280,7 +282,8 @@ caixa(s, 0, 0, 13.333, 7.5, fundo=ESCURO, forma=MSO_SHAPE.RECTANGLE)
 texto(s, 0.9, 2.4, 11, 1.0, 'Anexos', tam=44, cor=BRANCO, negrito=True, fonte=TITULO)
 texto(s, 0.9, 3.5, 11, 2.5, ['A1 · O modelo: comparação, matriz de confusão e corte', 'A1b · As cinco personas em 30/09', 'A2 · Três clientes reais e a mensagem do app',
                              'A3 · Diário de decisões (Anexo A do guia)', 'A4 · Registro de uso de IA (Anexo B do guia)',
-                             'Planilha do ROI com fórmulas: saidas/roi/Vitaliza_ROI.xlsx'], tam=17, cor=RGBColor(0xD8, 0xEF, 0xE3))
+                             'A5 · Por que o churn subiu em 2026', 'A6 · Plano em ondas: como usar o saldo do orçamento',
+                             'Planilha do ROI com fórmulas: saidas/roi/Vitaliza_ROI.xlsx'], tam=16, cor=RGBColor(0xD8, 0xEF, 0xE3))
 
 s = novo('A1 · O MODELO', 'A regressão logística empata com os modelos de árvore e explica o risco de cada pessoa',
          'docs/relatorios/Modelo_Preditivo.md; saidas/modelo/comparacao_modelos.csv e precisao_recall_por_corte.csv. Treino: retrato de 31/05; teste: 31/07 (14.032 assinantes, 1.469 saídas).', 'A1')
@@ -368,6 +371,44 @@ tabela(s, 0.6, 1.75, 12.13, [
     ['Claude Code · ROI e deck', 'Corte de referência de 50% para comparar com o adotado', 'Manteve como referência no anexo', 'Sem registro da frase de 24/11, a comparação usa dados do teste'],
     ['Claude Code · revisão de 18/12', 'Medir o corte e o KPI só no público contatado; personas de 30/09', 'Manteve; ROI sem mudança', 'Na base toda, precisão e AUC ficavam infladas'],
 ], [3.0, 3.2, 3.1, 2.83], tam=11, alturas=[0.42, 0.62, 0.62, 0.62, 0.55, 0.55, 0.62, 0.62])
+
+s = novo('A5 · POR QUE O CHURN SUBIU', 'Três choques explicam a alta de 1,0 pp: preço do mensal, mais anuais no aniversário e o GPS do Android',
+         'saidas/diagnostico/decomposicao_alta_churn.csv e evidencias.csv (src/diagnostico/causas_churn.py): cada mês de 2026 contra o mesmo mês de 2025, de janeiro a setembro.', 'A5')
+tabela(s, 0.6, 1.75, 12.13, [
+    ['Causa', 'Peso na alta', 'O que os dados mostram', 'Resposta'],
+    ['Preço do mensal: R$ 34,90 → R$ 39,90 em 01/03', '+0,59 pp (747 saídas)', 'A saída do mensal sobe de março a maio no Android e no iOS, com pico de 14,5% em abril', 'Próximo reajuste com aviso e preço mantido para quem religar'],
+    ['Mais anuais chegando ao aniversário', '+0,51 pp (643)', 'Não renovam 44% no aniversário, como em 2025 (43%); há mais anuais vendidos desde meados de 2024', 'Onda 3 antes de jan/2027 (955 renovações)'],
+    ['Falha de GPS no Android em maio e junho', '+0,26 pp (331)', '16% dos treinos no app sem GPS; chamados técnicos de 20 para 383 por mês, 67% sem solução', 'Fechar os chamados e testar a versão antes de publicar'],
+    ['Ajudaram: menos mensais na base; ago-set abaixo de 2025', '−0,45 pp (−570)', 'Quem sairia pelo preço saiu antes; a base tem mais anuais, que saem menos fora do aniversário', '—'],
+], [3.0, 1.75, 4.48, 2.9], tam=11, alturas=[0.38, 0.6, 0.6, 0.6, 0.6])
+s.shapes.add_picture(str(GRAF_CHURN), Inches(0.6), Inches(4.75), height=Inches(2.2))
+texto(s, 5.85, 4.8, 6.9, 2.1, [
+    [('Não é causa: ', {'negrito': True}), ('falha de pagamento (7,8% das saídas em 2025, 6,9% em 2026) e canal de aquisição (mesma mistura nos dois anos). A renovação do anual subiu só 0,09 pp.', {})],
+    [('A pesquisa engana: ', {'negrito': True}), ('"preço" é o motivo mais marcado, mas 52% dos comentários falam de objetivo cumprido ("já fiz a prova") e nenhum fala de preço. Assinar por um objetivo é o churn de fundo; a resposta é de produto: o próximo objetivo.', {})],
+    [('Limite: ', {'negrito': True}), ('associação no tempo, não prova de causa; a pesquisa cobre só o site, desde 01/06.', {})]], tam=11)
+s.notes_slide.notes_text_frame.text = ('Onde está cada número. Decomposição: src/diagnostico/causas_churn.py -> saidas/diagnostico/decomposicao_alta_churn.csv '
+    '(painel de src/diagnostico/painel_churn.py). Evidências (preço cobrado, GPS, chamados, pesquisa, renovação do anual): saidas/diagnostico/evidencias.csv. '
+    'Renovações de jan/2027: saidas/roi/renovacoes_anual_por_mes.csv.')
+
+s = novo('A6 · PLANO EM ONDAS', 'O saldo financia duas ondas a mais, em piloto: cada uma só escala se pagar a si mesma',
+         'saidas/roi/Vitaliza_ROI.xlsx, aba Plano em ondas; públicos e taxas de base: saidas/roi/ondas_publico.csv (src/roi/ondas_publico.py).', 'A6')
+tabela(s, 0.6, 1.75, 12.13, [
+    ['', 'Onda 1 · já aprovada', 'Onda 2 · mensal que acabou de desligar', 'Onda 3 · anual desligado perto do vencimento'],
+    ['Por que nesta ordem', 'Ainda não decidiram sair; efeito medido', 'Decidiram há pouco; 99% saem', 'Decidiram há meses; 96% saem; ligação custa R$ 18'],
+    ['Canal e oferta', 'WhatsApp e push com o desafio; CS no anual', 'WhatsApp: religue a renovação e ganhe 30% por 3 meses', 'CS: religue a renovação e ganhe 1 mês grátis'],
+    ['Público por ciclo', '5.621', '730 (657 depois de escalar)', '533 (480, no teto do CS)'],
+    ['Efeito para se pagar', 'Medido: −3,5 pp', '1,9 pp a mais de religação que o controle', '10,6 pp a mais de religação que o controle'],
+    ['Custo por ciclo', 'R$ 2.730', 'R$ 1.984 (piloto: R$ 368)', 'R$ 10.886 (piloto: R$ 5.199)'],
+    ['Churn mensal, se escalar', '−0,65 pp', '−0,12 pp (com 5,6 pp de efeito)', '−0,24 pp (com 15 pp de efeito)'],
+    ['Quando e o que destrava', 'Out-nov/2026', 'Meados de nov, se a semana 6 da onda 1 mostrar mais adesão e desligamento igual ou menor', 'Dez/2026, se o piloto do CS não aumentar o desligamento'],
+], [2.4, 2.6, 3.55, 3.58], tam=11, alturas=[0.4, 0.45, 0.55, 0.42, 0.45, 0.42, 0.42, 0.62])
+for i, (v, r) in enumerate([('R$ 15,6 mil', 'por ciclo com as três ondas: 19,5% do CRM; saldo de R$ 64 mil'),
+                            ('5,6%', 'churn mensal se as três escalarem, o nível de 2025 (hoje 6,6%)'),
+                            ('R$ 5,6 mil', 'perda máxima se os dois pilotos falharem: o plano para na hora')]):
+    numero_grande(s, 0.6 + i * 4.1, 5.65, 3.9, v, r, h=1.3)
+s.notes_slide.notes_text_frame.text = ('Onde está cada número. Tudo na aba Plano em ondas de saidas/roi/Vitaliza_ROI.xlsx: efeito mínimo = '
+    '(contato + IA + religação sem contato x oferta) / (valor da saída evitada - oferta); 5,6 pp é o efeito do cupom no mensal em agosto e 15 pp é meta, '
+    'ambos a testar. Fora do CRM, sem custo de campanha: aviso de reajuste, teste de versão no Android e o próximo objetivo para quem cumpriu a meta (anexo A5).')
 
 
 # ------------------------------------------------------------------ notas: onde está cada número

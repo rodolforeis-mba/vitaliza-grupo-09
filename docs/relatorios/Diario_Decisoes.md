@@ -15,6 +15,7 @@ As decisões que definem o plano final, com as opções consideradas, a escolha 
 | 6 | 17/12/2026 | D3. Contatar os Frequentes ao ar livre | Só os mensais; anuais só no piloto do CS |
 | 7 | 17/12/2026 | D4. Que oferta cada segmento recebe | Um desafio por perfil, sempre com grupo de controle |
 | 8 | 18/12/2026 | Revisão final: corte, KPI e persona de 30/09 | Corte e KPI medidos no público contatado; persona pelo K-Means aplicado a 30/09 |
+| 9 | 18/12/2026 | Causas da alta e uso do saldo | Três choques explicam a alta; o saldo financia duas ondas em piloto, que só escalam se se pagarem |
 
 ## 0. Antes das decisões D1 a D4: a trajetória
 
@@ -94,3 +95,20 @@ As decisões que definem o plano final, com as opções consideradas, a escolha 
 - **O que não mudou:** custo (R$ 2.730), ROI (0,8x, 5,3x e 9,6x) e público por canal (1.500, 4.013, 108 e 702).
 - **Evidência:** [`corte_contatavel.csv`](../../saidas/modelo/corte_contatavel.csv); [`Modelo_Preditivo.md`](Modelo_Preditivo.md); `decisoes.md` (18/12).
 - **Quem:** grupo, a partir da revisão de Negócios e Tecnologia de 18/12.
+
+## 9. Causas da alta e uso do saldo
+
+- **Pergunta do grupo:** por que o churn subiu, e como usar o saldo do orçamento para reduzir mais o churn, começando por quem é mais fácil de reter.
+- **Opções para o saldo:** gastar o saldo em cupom para todos os mensais; manter só a onda 1; acrescentar ondas por ordem de dificuldade, cada uma com piloto e gatilho.
+- **Escolha:** ondas em piloto.
+  - **Onda 2:** mensal que acabou de desligar recebe WhatsApp com a oferta de religar e ganhar 30% por 3 meses.
+  - **Onda 3:** anual desligado perto do vencimento recebe uma ligação do CS com 1 mês grátis para religar.
+
+  Cada onda escala só acima do efeito mínimo para se pagar (1,9 pp e 10,6 pp de religação a mais que o controle).
+- **Por quê:**
+  - Cupom para todos estoura o orçamento (248%).
+  - Na campanha, quem já tinha desligado não voltou com push e e-mail, então é preciso testar outro canal e outra oferta.
+  - O diagnóstico mostra que a causa que vai continuar é a chegada de mais anuais ao aniversário, com pico em janeiro de 2027.
+- **Resultado esperado:** com as três ondas escaladas, R$ 15,6 mil por ciclo (19,5% do CRM) e churn de 6,6% para 5,6%. Se os pilotos falharem, a perda é de R$ 5,6 mil.
+- **Evidência:** [`Diagnostico_Causas_Churn.md`](Diagnostico_Causas_Churn.md); [`ROI_Plano_Retencao.md`](ROI_Plano_Retencao.md), plano em ondas; `Vitaliza_ROI.xlsx`, aba Plano em ondas.
+- **Quem:** grupo, a partir da avaliação de negócio de 18/12.
