@@ -1,6 +1,6 @@
 # Revisão do roteiro de configuração do grupo 8
 
-A revisão confrontou o Word de instruções, o ZIP recebido, o projeto neste ambiente Linux e o repositório privado publicado. A estrutura e a publicação estão verificadas. O roteiro ainda não está integralmente concluído: faltam documentação do case, esclarecimento da contagem de CSVs e configuração nos computadores dos participantes.
+A revisão confrontou o Word de instruções, o ZIP recebido, o projeto neste ambiente Linux e o repositório publicado (privado em outubro, público desde a entrega). A estrutura e a publicação estão verificadas. O roteiro ainda não está integralmente concluído: faltam documentação do case, esclarecimento da contagem de CSVs e configuração nos computadores dos participantes.
 
 ## Conferência das etapas
 
@@ -14,7 +14,7 @@ A revisão confrontou o Word de instruções, o ZIP recebido, o projeto neste am
 | 4. Python | Concluída neste ambiente | .venv isolado; pandas, pyarrow 26, matplotlib e JupyterLab importados; pip check sem incompatibilidades; requisitos com versões fixadas. |
 | 4. Leitura das bases | Verificada | atividades.parquet: 1.254.475 linhas; usuarios.csv: 64.948 linhas. Inventário reproduzido após a revisão. |
 | 5 e 6. Autenticação | Fluxo adaptado | Conta autenticada pela integração GitHub e navegador. Não foram criados .env/token nem instalado/autenticado gh. O fluxo literal de terminal do Word não foi executado; git fetch/pull/push pelo terminal ainda requer credencial própria. Não é necessário criar token para operar pela integração disponível. |
-| 6. Publicação | Verificada | Repositório privado rodolforeis-mba/vitaliza-grupo-09, branch main; estrutura, regras, dependências, código e inventário publicados. O primeiro commit remoto tem a mensagem exigida. |
+| 6. Publicação | Verificada | Repositório (privado em outubro, hoje público) rodolforeis-mba/vitaliza-grupo-09, branch main; estrutura, regras, dependências, código e inventário publicados. O primeiro commit remoto tem a mensagem exigida. |
 | 6. Exclusões | Verificadas | dados/, .venv/ e .env são ignorados e não constam da árvore remota. |
 | 7. Entrada do grupo | Pendente | Convites ainda não enviados. Cada colega precisa aceitar o convite, obter os dados separadamente e configurar seu computador. |
 | 8. Inventário | Parcial | Contagens, colunas, tipos detectados e vazios dos arquivos recebidos; contagem e exemplo por data dos heatmaps. Comparação com o dicionário e decisões sobre diferenças semânticas aguardam documentação. |

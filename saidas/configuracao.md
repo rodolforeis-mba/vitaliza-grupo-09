@@ -13,7 +13,7 @@
 - usuarios.csv lido: 64.948 linhas.
 - Inventário de linhas, colunas, tipos detectados e vazios em saidas/inventario.md; código em src/inventario.py.
 - Git na branch main; dados/, .venv/ e .env ignorados.
-- Repositório privado do grupo: https://github.com/rodolforeis-mba/vitaliza-grupo-09. Autenticação concluída; estrutura, código e inventário publicados pela integração GitHub.
+- Repositório do grupo (público desde a entrega; este registro é de outubro, quando era privado): https://github.com/rodolforeis-mba/vitaliza-grupo-09. Autenticação concluída; estrutura, código e inventário publicados pela integração GitHub.
 
 ## Pendente
 
