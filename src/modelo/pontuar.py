@@ -18,7 +18,6 @@ from base import ATRIBUTOS, GRUPOS, OUT, PROC, ROOT
 
 REGRA = json.loads((Path(__file__).parent / 'regra_contato.json').read_text(encoding='utf-8'))
 TOTAL = 14753
-NOVO = 'Novo em setembro'
 ORDEM_FAIXA = ['alto', 'médio', 'baixo']
 
 
@@ -115,12 +114,11 @@ def executar():
     pac = joblib.load(PROC / 'modelo.joblib')
     x = pd.read_parquet(PROC / 'base_aplicacao.parquet')
     x['score'] = pac['modelo'].predict_proba(x[pac['atributos']])[:, 1]
-    g = pd.read_csv(ROOT / 'dados/processados/segmentacao/grupos_assinantes.csv', usecols=['user_id', 'grupo']).set_index('user_id').grupo
+    # Persona de 30/09: o K-Means de 01/09 aplicado a agosto e setembro (src/segmentacao/classificar_3009.py)
+    g = pd.read_csv(ROOT / 'dados/processados/segmentacao/grupos_3009.csv', usecols=['user_id', 'grupo']).set_index('user_id').grupo
     x['persona'] = x.user_id.map(g)
-    novos = x.ini.ge('2026-09-01')
-    if (x.persona.isna() != novos).any():
-        raise ValueError('Assinante antigo sem persona, ou novo com persona')
-    x['persona'] = x.persona.fillna(NOVO)
+    if x.persona.isna().any():
+        raise ValueError('Assinante de 30/09 sem persona; rodar classificar_3009.py antes')
     x['faixa'], x['situacao'] = faixa(x.score), situacao(x)
     x = decidir(x)
     x['motivos'] = motivos(pac['modelo'], x)
