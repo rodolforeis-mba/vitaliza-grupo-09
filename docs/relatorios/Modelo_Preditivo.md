@@ -9,6 +9,18 @@
 - **Onde a mensagem funciona, a previsão é mais fraca.** Entre os mensais com renovação ligada, a AUC é de 0,66. Os 1.500 maiores riscos desse grupo saíram 18,7%, contra 8,3% dos demais.
 - **No anual, quase ninguém sai fora da renovação** (8 de 6.940). O risco existe só nos 60 dias antes do vencimento.
 
+## Como ler as medidas
+
+| Medida | O que quer dizer |
+| --- | --- |
+| **AUC** (área sob a curva ROC) | A chance de o modelo dar score maior a quem saiu do que a quem ficou, sorteando um de cada. 0,5 é o acaso; 1 é acertar sempre. |
+| **AUC-PR** | Resume a precisão em todos os cortes. Serve melhor quando poucos saem, porque não se deixa levar pelos muitos que ficam. |
+| **Precisão** | Dos contatados, quantos sairiam. Mede o desperdício de contato. |
+| **Recall** | De quem saiu, quantos foram contatados. Mede quem passa sem contato. |
+| **Lift** | Quantas vezes a saída do grupo contatado supera a do público todo. |
+| **Validação cruzada** | O treino é dividido em partes; o modelo aprende com umas e é medido nas outras, várias vezes, antes de olhar o teste. |
+| **Calibração** | Se um score de 20% corresponde de fato a 20% de saída. |
+
 ## Como foi feito
 
 | Base | Retrato | Assinantes | Saíram em 60 dias |
@@ -33,6 +45,10 @@ Parâmetros e modelo foram escolhidos por validação cruzada no treino, pela AU
 | Árvore de decisão | 0,678 | 0,912 | 0,703 | 53,1% | 65,0% |
 | Regra: renovação desligada | | 0,688 | 0,238 | 31,7% | 38,8% |
 
+![AUC dos modelos com intervalo de 95%](../../saidas/modelo/comparacao_modelos.png)
+
+Os quatro modelos ficam dentro do mesmo intervalo; a regra simples fica muito abaixo.
+
 **Ficamos com a regressão logística.** Ela empata com o Random Forest (a diferença de AUC vai de −0,003 a +0,003, com 95% de confiança) e mostra o peso de cada fator por assinante, o que o app usa para explicar o risco.
 
 Matriz de confusão nos 1.800 maiores riscos:
@@ -41,6 +57,10 @@ Matriz de confusão nos 1.800 maiores riscos:
 | --- | ---: | ---: |
 | **No topo** | 1.001 | 799 |
 | **Fora do topo** | 468 | 11.764 |
+
+![Matriz de confusão na base toda e no público contatado](../../saidas/modelo/matriz_confusao.png)
+
+No público que recebe contato, o mesmo modelo acerta 281 de 1.500: a maior parte dos 1.001 acertos da base toda vem de quem já desligou a renovação.
 
 ## O que mais pesa
 
@@ -54,6 +74,8 @@ Queda da AUC quando o grupo de atributos é embaralhado entre as pessoas:
 | Tempo de assinatura | 0,008 |
 | Os outros seis, cada um | até 0,005 |
 
+![Importância por grupo de atributos](../../saidas/modelo/importancia_grupos.png)
+
 O contrato diz **quando** a pessoa pode sair; a frequência de treino ajuda pouco depois disso. Esses pesos mostram associação, não causa.
 
 ## Onde o modelo erra
@@ -65,9 +87,15 @@ O contrato diz **quando** a pessoa pode sair; a frequência de treino ajuda pouc
 | Anual que renova em 60 dias, renovação ligada | 800 | 11,5% | 0,763 |
 | Mensal com renovação ligada | 5.511 | 11,1% | 0,658 |
 
+![AUC por recorte](../../saidas/modelo/auc_por_recorte.png)
+
 - **Das 468 saídas fora dos 1.800, 409 são de mensais com renovação ligada.** Eles saem sem aviso forte nos dados.
 - **Tirar a renovação desligada** reduz a AUC de 0,926 para 0,903. Um modelo treinado só com a renovação ligada não melhora a previsão nesse grupo.
-- **O score fica acima do real no mensal.** Para os mensais com renovação ligada, o score médio é 16,4% e a saída foi de 11,1%. No controle da campanha, que não recebeu mensagem, a distância é menor. Por isso, o ROI deve usar a **taxa observada no teste** por faixa, e não o score.
+- **O score fica acima do real no mensal.** Para os mensais com renovação ligada, o score médio é 16,4% e a saída foi de 11,1%, e isso vale em todos os decis. No controle da campanha, que não recebeu mensagem, a distância é menor.
+
+![Calibração por decil](../../saidas/modelo/calibracao_decis.png)
+
+**Decisão (opção A, 18/12):** o modelo não é recalibrado. O score serve para **ordenar** quem contatar; para estimar volume, o ROI e os KPIs usam a **taxa observada** no teste (11,1% no mensal com renovação ligada). Recalibrar mudaria o piloto do anual, o ROI e o deck a dois dias da entrega; fica para o próximo treino.
 
 ## Precisão e recall: qual corte usar
 
@@ -77,6 +105,26 @@ O contrato diz **quando** a pessoa pode sair; a frequência de treino ajuda pouc
 | 1.200 | 74,1% | 60,5% |
 | **1.800** | **55,6%** | **68,1%** |
 | 3.600 | 33,9% | 83,2% |
+
+Essa tabela é da base toda, só como referência: ela inclui quem já desligou a renovação, que não recebe contato.
+
+### O corte no público que recebe contato
+
+Medido como a regra filtra a base de 30/09 ([`corte_contatavel.csv`](../../saidas/modelo/corte_contatavel.csv), gerado por `src/modelo/corte_contatavel.py`):
+
+| Público no teste | Assinantes | Saída em 60 dias | Lift | Recall no público | Score mínimo |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Mensal com renovação ligada | 5.511 | 11,1% | 1,00 | 100% | |
+| **1.500 maiores scores (WhatsApp)** | **1.500** | **18,7%** | **1,69** | **45,9%** | **20,0%** |
+| Demais (push e e-mail) | 4.011 | 8,3% | 0,74 | 54,1% | |
+| Anual que renova em 30 a 60 dias | 466 | 15,5% | 1,00 | 100% | |
+| **Score de 10% ou mais (piloto do CS)** | **236** | **25,0%** | **1,62** | **81,9%** | **10,0%** |
+
+O **threshold do WhatsApp** é, portanto, "score de cerca de 20% ou mais, os 1.500 maiores do mensal com renovação ligada"; o do CS é score de 10% ou mais. A AUC nesse público é 0,66, e é ela que vale para a decisão; o 0,926 da base toda é puxado por quem já desligou a renovação.
+
+![Precisão e recall por corte](../../saidas/modelo/corte_precisao_recall.png)
+
+![Curvas ROC e de precisão e recall](../../saidas/modelo/curvas_roc_pr.png)
 
 O corte vem da capacidade do mês (1.500 WhatsApp e 300 CS). Um corte menor parece melhor pela precisão, mas escolhe quase só quem já desligou a renovação. Como um contato por WhatsApp custa R$ 0,40, deixar passar quem sairia custa mais que contatar quem ficaria. No anual a conta se inverte, porque a mensagem pode lembrar a pessoa de cancelar.
 
@@ -94,7 +142,7 @@ O modelo prevê cerca de 1.440 saídas até 29/11, pela taxa observada no teste.
 | Demais anuais | Não contatar | 6.180 | |
 | **Total** | | **14.753** | **R$ 2.584,13** |
 
-O desafio do perfil segue a decisão D4 (`Diario_Decisoes.md`): ao ar livre para Frequentes e Esporádicos ao ar livre (2.174 mensais), em casa ou na academia para Treino em ambiente fechado (1.819), boas-vindas para Novos e Novo em setembro (1.510) e recomeço para Sem treino (10).
+O desafio do perfil segue a decisão D4 (`Diario_Decisoes.md`): ao ar livre para Frequentes e Esporádicos ao ar livre (2.445 mensais), em casa ou na academia para Treino em ambiente fechado (2.023), boas-vindas para Novos (1.043) e recomeço para Sem treino (2). A persona é a de 30/09: o K-Means de 01/09 aplicado a agosto e setembro (`src/segmentacao/classificar_3009.py`); dos 1.148 que entraram em setembro, 1.133 caem em Novos.
 
 Os valores ficam em [`regra_contato.json`](../../src/modelo/regra_contato.json) e podem mudar sem retreinar o modelo.
 
@@ -102,7 +150,7 @@ Os valores ficam em [`regra_contato.json`](../../src/modelo/regra_contato.json) 
 1. **Quem já desligou a renovação.** As personas (item 3.4) propõem contato do CS; o uplift mostra que a mensagem não mudou a saída. A regra segue o uplift.
 2. **Oferta e canal.** O efeito medido em agosto foi por push e e-mail. No WhatsApp e no CS ele ainda é hipótese.
 3. **Piloto do anual.** Com 108 pessoas em cada grupo, só aparece um efeito grande. É um teste exploratório.
-4. **Novos de setembro** (1.148) seguem a regra do plano deles, com mensagem de boas-vindas.
+4. **Novos de setembro** (1.148) seguem a regra do plano deles; com a classificação de 30/09, quase todos são Novos e recebem a mensagem de boas-vindas.
 
 ## Limites
 
@@ -118,7 +166,10 @@ Os valores ficam em [`regra_contato.json`](../../src/modelo/regra_contato.json) 
 ```
 python src/modelo/base.py       # base dos três retratos
 python src/modelo/treinar.py    # treino, comparação e métricas
+python src/segmentacao/classificar_3009.py   # persona de 30/09 (depois de kmeans_3_3.py)
 python src/modelo/pontuar.py    # score de 30/09 e regra de contato
+python src/modelo/corte_referencia.py; python src/modelo/corte_contatavel.py   # cortes
+python src/modelo/graficos.py   # gráficos da avaliação
 python -m unittest discover -s tests
 ```
 
