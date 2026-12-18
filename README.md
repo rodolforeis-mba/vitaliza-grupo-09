@@ -28,7 +28,7 @@ Projeto do MBA IA for Business do Inteli (Módulo 2) sobre a saída de assinante
 | --- | --- | --- |
 | Diagnóstico das causas | [saidas/diagnostico/](saidas/diagnostico/) | `python src/diagnostico/painel_churn.py` e `causas_churn.py` |
 | Resumo executivo de Tecnologia | [docs/relatorios/Resumo_Executivo_Tecnologia.md](docs/relatorios/Resumo_Executivo_Tecnologia.md) | — |
-| Board Deck (6 slides e anexos) | [saidas/apresentacao/Vitaliza_Board_Deck.pptx](saidas/apresentacao/Vitaliza_Board_Deck.pptx) | `python src/apresentacao/board_deck.py` |
+| Board Deck (6 slides e anexos) | [saidas/apresentacao/Vitaliza_Board_Deck.pptx](saidas/apresentacao/Vitaliza_Board_Deck.pptx) · [PDF para leitura](saidas/apresentacao/Vitaliza_Board_Deck.pdf) | `python src/apresentacao/board_deck.py` |
 | Planilha do ROI, com fórmulas | [saidas/roi/Vitaliza_ROI.xlsx](saidas/roi/Vitaliza_ROI.xlsx) · resumo em [ROI_Plano_Retencao.md](docs/relatorios/ROI_Plano_Retencao.md) | `python src/roi/planilha.py` |
 | Anexo A · Diário de decisões | [docs/relatorios/Diario_Decisoes.md](docs/relatorios/Diario_Decisoes.md) | — |
 | Anexo B · Registro de uso de IA | [docs/relatorios/Registro_Uso_IA.md](docs/relatorios/Registro_Uso_IA.md) | — |
