@@ -157,7 +157,7 @@ def _(atual, html, icone, mo, simulado):
 @app.cell(hide_code=True)
 def _(N, atual, html, icone, mo, original, pct, simulado):
     _t = N.taxa_observada(atual)
-    # Opção A da revisão de 18/12: o score ordena; o número principal é a saída observada de pessoas parecidas
+    # Opção A da revisão de 17/12: o score ordena; o número principal é a saída observada de pessoas parecidas
     if _t:
         _titulo, _num = "Saída de pessoas parecidas em 60 dias", pct(_t[0])
         _obs = (f"No teste com dados reais, {100 * _t[0]:.0f} de cada 100 pessoas parecidas saíram. "
