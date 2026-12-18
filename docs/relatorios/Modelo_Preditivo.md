@@ -95,7 +95,7 @@ O contrato diz **quando** a pessoa pode sair; a frequência de treino ajuda pouc
 
 ![Calibração por decil](../../saidas/modelo/calibracao_decis.png)
 
-**Decisão (opção A, 18/12):** o modelo não é recalibrado. O score serve para **ordenar** quem contatar; para estimar volume, o ROI e os KPIs usam a **taxa observada** no teste (11,1% no mensal com renovação ligada). Recalibrar mudaria o piloto do anual, o ROI e o deck a dois dias da entrega; fica para o próximo treino.
+**Decisão (opção A, 17/12):** o modelo não é recalibrado. O score serve para **ordenar** quem contatar; para estimar volume, o ROI e os KPIs usam a **taxa observada** no teste (11,1% no mensal com renovação ligada). Recalibrar mudaria o piloto do anual, o ROI e o deck a dois dias da entrega; fica para o próximo treino.
 
 ## Precisão e recall: qual corte usar
 

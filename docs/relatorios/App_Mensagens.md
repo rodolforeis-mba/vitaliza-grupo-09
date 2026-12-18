@@ -51,7 +51,7 @@ O CSV publicado contém 135 registros inteiramente sintéticos, gerados do zero 
 
 A amostra foi gerada antes da classificação de 30/09 e ainda usa o rótulo "Novo em setembro" (22 linhas). Na base real, quem entrou em setembro agora é classificado como Novos (`src/segmentacao/classificar_3009.py`). A amostra e as mensagens pré-geradas ficaram como estão, porque regerar as mensagens exigiria a API.
 
-**Número principal do cartão de risco (18/12):** o app mostra a saída observada no teste para pessoas parecidas (mesma situação do contrato e faixa de score). O score do modelo aparece no texto, como critério de ordem, porque no mensal ele fica acima da saída real (`Modelo_Preditivo.md`, calibração).
+**Número principal do cartão de risco (17/12):** o app mostra a saída observada no teste para pessoas parecidas (mesma situação do contrato e faixa de score). O score do modelo aparece no texto, como critério de ordem, porque no mensal ele fica acima da saída real (`Modelo_Preditivo.md`, calibração).
 
 ## Arquivos
 

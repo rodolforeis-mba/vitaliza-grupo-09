@@ -16,7 +16,7 @@ from pptx.util import Inches, Pt
 
 ROOT = Path(__file__).resolve().parents[2]
 SAIDA = ROOT / 'saidas/apresentacao/Vitaliza_Board_Deck.pptx'
-TELA = ROOT / 'saidas/apresentacao/app_tela_whatsapp.png'
+TELA = ROOT / 'saidas/apresentacao/app_tela_cliente_real.png'
 GRAF_CHURN = ROOT / 'saidas/diagnostico/churn_por_plano_sistema.png'
 
 ESCURO, VERDE, MENTA, TINTA = RGBColor(0x0B, 0x3D, 0x2E), RGBColor(0x00, 0x70, 0x4A), RGBColor(0xE6, 0xF4, 0xEC), RGBColor(0x1A, 0x1F, 0x1C)
@@ -117,11 +117,11 @@ def numero_grande(s, x, y, w, valor, rotulo, cor=ESCURO, fundo=MENTA, h=1.55):
 # ------------------------------------------------------------------ capa
 s = prs.slides.add_slide(BRANCO_LAYOUT)
 caixa(s, 0, 0, 13.333, 7.5, fundo=ESCURO, forma=MSO_SHAPE.RECTANGLE)
-texto(s, 0.9, 1.5, 11, 0.4, 'VITALIZA · CONSELHO DE ADMINISTRAÇÃO · PLANO DE RETENÇÃO OUT–NOV 2026', tam=14, cor=RGBColor(0x9F, 0xE0, 0xC0), negrito=True)
+texto(s, 0.9, 1.5, 11, 0.4, 'VITALIZA · CONSELHO DE ADMINISTRAÇÃO · PLANO DE RETENÇÃO: ONDA 1 EM OUT–NOV, PILOTOS EM NOV–DEZ 2026', tam=14, cor=RGBColor(0x9F, 0xE0, 0xC0), negrito=True)
 texto(s, 0.9, 2.1, 11.4, 2.2, 'Agir antes do cancelamento, em quem a mensagem ainda muda a decisão', tam=44, cor=BRANCO, negrito=True, fonte=TITULO)
 texto(s, 0.9, 4.45, 11, 1.0, ['Recomendação: Caminho B, com score de 60 dias, um desafio por perfil e grupo de controle.',
                               'R$ 2,7 mil por ciclo de 60 dias (3,4% do orçamento de CRM); no cenário base, ROI de 5,3x e churn de 6,6% para 5,9% ao mês.',
-                              'Com o saldo, mais duas ondas em piloto: se passarem, o churn volta a 5,6%, o nível de 2025.'], tam=18, cor=RGBColor(0xD8, 0xEF, 0xE3))
+                              'Com o saldo, dois pilotos de religação em nov–dez. Só se passarem do efeito mínimo, ainda não medido, o churn chega a 5,6%, o nível de 2025.'], tam=18, cor=RGBColor(0xD8, 0xEF, 0xE3))
 texto(s, 0.9, 6.3, 11.5, 0.6, 'Grupo 8 · MBA Inteli · dados até 30/09/2026', tam=12, cor=RGBColor(0x9F, 0xE0, 0xC0))
 
 # ------------------------------------------------------------------ 1. diagnóstico
@@ -135,7 +135,7 @@ for i, (v, r) in enumerate([('6,6%', 'churn mensal em 2026, contra 5,6% em 2025;
     numero_grande(s, 0.6 + i * 3.08, 1.85, 2.88, v, r, cor=CORAL if i == 3 else ESCURO, fundo=AREIA if i == 3 else MENTA, h=1.75)
 texto(s, 0.6, 3.95, 5.9, 0.4, 'Por que agir agora', tam=18, cor=ESCURO, negrito=True)
 texto(s, 0.6, 4.45, 5.9, 2.4, [
-    [('A alta tem causa (anexo A5). ', {'negrito': True}), ('Preço do mensal (+0,59 pp), mais anuais no aniversário (+0,51 pp) e falha de GPS no Android (+0,26 pp).', {})],
+    [('A alta tem três explicações prováveis (anexo A5). ', {'negrito': True}), ('Preço do mensal (+0,59 pp), mais anuais no aniversário (+0,51 pp) e falha de GPS no Android (+0,26 pp).', {})],
     [('Esperar o cancelamento é tarde. ', {'negrito': True}), ('Na loja, a decisão chega pronta e sem motivo.', {})],
     [('O Strava disputa o mesmo corredor ', {'negrito': True}), ('com personalização (Athlete Intelligence e a compra do Runna).', {})]], tam=14)
 caixa(s, 7.0, 3.95, 5.73, 2.75, fundo=ESCURO)
@@ -148,24 +148,25 @@ s = novo('2 · QUEM CANCELA — O que os dados dizem?',
          'saidas/modelo/segmentos_acao.csv (src/modelo/segmentos_acao.py: base de 30/09 e teste de 31/07 com a mesma regra); Uplift_Campanha_Agosto.md.', 2)
 C = {'negrito': True, 'cor': CORAL}
 tabela(s, 0.6, 1.75, 8.1, [
-    ['Segmento de ação', 'Assinantes em 30/09', 'Score médio', 'Saída no teste*', 'Receita mensal', 'Decisão'],
-    ['1 · Mensal, renovação ligada, maior risco', '1.663', [('27,9%', C)], [('18,7%', C)], 'R$ 66,4 mil', 'WhatsApp (1.500)'],
-    ['2 · Mensal, renovação ligada, demais', '4.444', '11,5%', '8,3%', 'R$ 177,3 mil', 'Push e e-mail (4.013)'],
-    ['3 · Anual a 30–60 dias da renovação, score ≥ 10%', '216', [('20,1%', C)], [('25,0%', C)], 'R$ 5,4 mil', 'Piloto do CS (108)'],
-    ['4 · Renovação desligada e demais anuais', '8.430', '8,6%', '9,6%', 'R$ 213,2 mil', 'Não contatar'],
-    [[('Total', {'negrito': True})], [('14.753', {'negrito': True})], '', '', [('R$ 462,3 mil', {'negrito': True})], [('5.621 contatos', {'negrito': True})]],
-], [2.55, 1.0, 0.85, 0.95, 1.1, 1.65], tam=11, alturas=[0.42, 0.5, 0.42, 0.5, 0.5, 0.38])
-texto(s, 0.6, 4.6, 8.1, 0.75, '*Saída em 60 dias no teste de 31/07, com a mesma regra. No segmento 4, quem já desligou a renovação saiu 32,3%, com ou sem mensagem. Os segmentos 1 a 3 guardam um grupo de controle (10% do mensal, 50% do piloto). As cinco personas e a oferta de cada uma estão no anexo A1b.', tam=10, cor=CINZA)
-texto(s, 0.6, 5.4, 8.1, 0.4, 'O que mudou desde o Artefato 1', tam=15, cor=ESCURO, negrito=True)
-texto(s, 0.6, 5.8, 8.1, 1.15, [
+    ['Segmento de ação', 'Assinantes em 30/09', 'Score médio', 'Saída no teste*', 'Receita mensal', 'Valor × risco · por que sai (hipótese)', 'Decisão'],
+    ['1 · Mensal, renovação ligada, maior risco', '1.663', [('27,9%', C)], [('18,7%', C)], 'R$ 66,4 mil', 'Risco alto, valor médio · hábito novo (48% com menos de 90 dias) e mais Android ao ar livre (GPS)', 'WhatsApp (1.500)'],
+    ['2 · Mensal, renovação ligada, demais', '4.444', '11,5%', '8,3%', 'R$ 177,3 mil', 'Risco médio, valor médio · preço do mensal', 'Push e e-mail (4.013)'],
+    ['3 · Anual a 30–60 dias da renovação, score ≥ 10%', '216', [('20,1%', C)], [('25,0%', C)], 'R$ 5,4 mil', 'Risco alto, valor alto · decide no aniversário do plano', 'Piloto do CS (108)'],
+    ['4 · Renovação desligada e demais anuais', '8.430', '8,6%', '9,6%', 'R$ 213,2 mil', 'Decisão já tomada, ou contrato longe da renovação', 'Não contatar na onda 1'],
+    [[('Total', {'negrito': True})], [('14.753', {'negrito': True})], '', '', [('R$ 462,3 mil', {'negrito': True})], '', [('5.621 contatos', {'negrito': True})]],
+], [1.85, 0.8, 0.7, 0.75, 0.9, 1.85, 1.25], tam=10, alturas=[0.5, 0.55, 0.45, 0.55, 0.55, 0.34])
+texto(s, 0.6, 4.95, 8.1, 0.8, ['*Saída em 60 dias no teste de 31/07, com a mesma regra. Valor: anual vale R$ 204,52 de margem no ano; mensal, R$ 89,16 em 3 meses. Hipóteses do anexo A5, a testar. Controle: 10% do mensal e 50% do piloto. Personas no anexo A1b.',
+                               'Quem desligou a renovação: 28,6% saíram na janela da campanha (10/08 a 30/09); 32,3% em 60 dias no teste; 96% a 99% entre quem vence nos 60 dias seguintes. Por isso a onda 1 não fala com eles, e as ondas 2 e 3 testam só uma oferta de religação (anexo A6).'], tam=9, cor=CINZA)
+texto(s, 0.6, 5.85, 8.1, 0.3, 'O que mudou desde o Artefato 1', tam=13, cor=ESCURO, negrito=True)
+texto(s, 0.6, 6.15, 8.1, 0.85, [
     [('Antes: ', {'negrito': True}), ('4 personas de K=5, com um risco que misturava quem já tinha desligado a renovação (452 das 714 saídas).', {})],
-    [('Depois (devolutiva de 08/12): ', {'negrito': True}), ('ar livre separado de ambiente fechado, personas classificadas em 30/09, risco medido pelo modelo de 60 dias e contato decidido pelo contrato.', {})]], tam=12)
+    [('Depois (devolutiva de 08/12): ', {'negrito': True}), ('ar livre separado de ambiente fechado, personas classificadas em 30/09, risco medido pelo modelo de 60 dias e contato decidido pelo contrato.', {})]], tam=10)
 caixa(s, 9.0, 1.75, 3.73, 5.15, fundo=ESCURO)
 texto(s, 9.3, 1.95, 3.2, 0.4, 'Quem recebe contato (Siegel)', tam=15, cor=BRANCO, negrito=True)
 texto(s, 9.3, 2.45, 3.2, 4.4, [
     [('Persuadíveis: mensais com renovação ligada. ', {'negrito': True, 'cor': RGBColor(0x9F, 0xE0, 0xC0)}), ('O desafio reduziu a saída em 3,5 pp na campanha. Recebem contato.', {'cor': BRANCO})],
     [('Não acordar: anuais fora do aniversário. ', {'negrito': True, 'cor': RGBColor(0xFF, 0xC9, 0xB0)}), ('O cupom aumentou o desligamento da renovação em 3,5 pp. Ficam sem contato.', {'cor': BRANCO})],
-    [('Causa perdida: renovação já desligada. ', {'negrito': True, 'cor': RGBColor(0xFF, 0xC9, 0xB0)}), ('28,6% saíram com ou sem mensagem. As 2.250 pessoas ficam sem contato.', {'cor': BRANCO})]], tam=13)
+    [('Causa perdida: renovação já desligada. ', {'negrito': True, 'cor': RGBColor(0xFF, 0xC9, 0xB0)}), ('28,6% saíram com ou sem mensagem. As 2.250 pessoas ficam fora do desafio; quem vence em até 60 dias entra só nos pilotos de religação (A6).', {'cor': BRANCO})]], tam=13)
 
 # ------------------------------------------------------------------ 3. as duas apostas
 s = novo('3 · AS DUAS APOSTAS — O que cada caminho entrega?',
@@ -218,19 +219,20 @@ s = novo('5 · PLANO E MÉTRICAS — Quanto custa, quanto volta e como acompanha
          'O plano custa R$ 2,7 mil por ciclo (R$ 1,4 mil por mês) e se paga nos três cenários',
          'saidas/roi/Vitaliza_ROI.xlsx (uplift: campanha de agosto; valor: margem de R$ 29,72 × 3 meses, Aula 9; IA: R$ 0,0016 por chamada; servidor: US$ 12 por mês); regra_contato.json.', 5)
 tabela(s, 0.6, 1.75, 7.4, [
-    ['Segmento', 'Canal', 'Oferta (decisão D4)', 'Base do efeito'],
-    ['Mensal, 1.500 maiores scores', 'WhatsApp', 'Desafio do perfil', [('Premissa: ', {'negrito': True}), ('o efeito do push vale no WhatsApp', {})]],
-    ['Demais mensais, renovação ligada', 'Push e e-mail (4.013)', 'Ar livre · casa ou academia · boas-vindas · recomeço', [('Medido: ', {'negrito': True}), ('−3,5 pp em agosto; desafio por perfil é premissa', {})]],
-    ['Anual a 30–60 dias da renovação, score ≥ 10%', 'CS, piloto (108)', 'Plano personalizado ou pausa de até 60 dias', [('A testar: ', {'negrito': True}), ('efeito zero no ROI', {})]],
-    ['Renovação desligada; anual fora da janela', 'Sem contato', '—', [('Medido: ', {'negrito': True}), ('a mensagem não mudou a saída', {})]],
-], [2.05, 1.35, 2.15, 1.85], tam=10, alturas=[0.38, 0.52, 0.66, 0.62, 0.52])
-texto(s, 0.6, 4.68, 7.4, 0.4, 'Como acompanhamos', tam=15, cor=ESCURO, negrito=True)
-texto(s, 0.6, 5.08, 7.4, 1.9, [
+    ['Segmento', 'Sinal de risco', 'Gatilho', 'Canal', 'Oferta (D4)', 'Prazo de resposta', 'Base'],
+    ['Mensal, 1.500 maiores scores', 'Score ≥ 20%, renovação ligada', 'Entrar no top 1.500 do retrato', 'WhatsApp', 'Desafio do perfil', 'Adesão em 2 semanas; saída em 60 dias', [('P', {'negrito': True})]],
+    ['Demais mensais, renovação ligada', 'Score < 20%, renovação ligada', 'Retrato de 60 dias', 'Push e e-mail (4.013)', 'Ar livre · casa ou academia · boas-vindas · recomeço', 'Adesão em 2 semanas; saída em 60 dias', [('M', {'negrito': True})]],
+    ['Anual a 30–60 dias da renovação', 'Score ≥ 10%', 'Faltar 60 dias para renovar', 'CS, piloto (108)', 'Plano personalizado ou pausa de até 60 dias', 'Desligamento em 30 dias; renovação', [('T', {'negrito': True})]],
+    ['Renovação desligada; anual fora da janela', 'Renovação desligada ou anual longe do aniversário', '—', 'Sem contato na onda 1', 'Ondas 2 e 3: só piloto (A6)', '—', [('M', {'negrito': True})]],
+], [1.3, 1.15, 1.0, 0.9, 1.3, 1.25, 0.5], tam=9, alturas=[0.34, 0.6, 0.72, 0.6, 0.6])
+texto(s, 0.6, 4.7, 7.4, 0.35, 'Base do efeito. M: medido na campanha de agosto (−3,5 pp no mensal; nenhum efeito em quem desligou). P: premissa (o efeito do push vale no WhatsApp; o desafio por perfil vale o desafio único). T: a testar, com efeito zero no ROI.', tam=9, cor=CINZA)
+texto(s, 0.6, 5.12, 7.4, 0.35, 'Como acompanhamos', tam=14, cor=ESCURO, negrito=True)
+texto(s, 0.6, 5.45, 7.4, 1.55, [
     [('Uplift: ', {'negrito': True}), ('saída em 60 dias, tratado × controle, por segmento e por oferta.', {})],
     [('Sinais antecipados: ', {'negrito': True}), ('entrada no desafio e desligamento da renovação.', {})],
     [('Retenção em 60 dias do mensal com renovação ligada: ', {'negrito': True}), ('88,9% no controle; meta de 92,4% no tratado (cenário base).', {})],
     [('Churn mensal da base: ', {'negrito': True}), ('de 6,6% para 5,9% no cenário base, dois terços da distância até os 5,6% de 2025.', {})],
-    [('Próximas etapas (anexo A6): ', {'negrito': True}), ('com o saldo, as ondas 2 e 3 entram como piloto e só escalam acima do efeito mínimo; na semana 10, sem diferença, o plano para.', {})]], tam=12)
+    [('Próximas etapas (anexo A6): ', {'negrito': True}), ('com o saldo, as ondas 2 e 3 entram como piloto e só escalam acima do efeito mínimo; na semana 10, sem diferença, o plano para.', {})]], tam=10)
 cd = CategoryChartData()
 cd.categories = ['Pessimista (−1,0 pp)', 'Base (−3,5 pp)', 'Otimista (−5,9 pp)']
 cd.add_series('ROI', (0.8, 5.3, 9.6))
@@ -295,7 +297,7 @@ tabela(s, 0.6, 1.75, 7.3, [
     ['Árvore de decisão', '0,912', '0,703', '53,1%', '65,0%'],
     ['Regra: renovação desligada', '0,688', '0,238', '31,7%', '38,8%'],
 ], [2.9, 1.1, 1.0, 1.15, 1.15], tam=12, alturas=0.4)
-texto(s, 0.6, 4.25, 7.3, 0.3, '*Nos 1.800 maiores riscos, a capacidade do mês.', tam=10, cor=CINZA)
+texto(s, 0.6, 4.25, 7.3, 0.3, '*Nos 1.800 maiores riscos da base toda, só para comparar os modelos; o corte do plano, por canal, está no slide 4.', tam=10, cor=CINZA)
 tabela(s, 0.6, 4.7, 7.3, [
     ['Recorte do teste', 'Assinantes', 'Saíram', 'AUC'],
     ['Renovação desligada', '2.344', '32,3%', '0,992'],
@@ -329,23 +331,22 @@ texto(s, 0.6, 5.0, 12.13, 1.8, [
     [('*Saída em setembro na base de 01/09: ', {'negrito': True}), ('anual no mês do aniversário do plano, mensal no mês. A oferta muda por persona; o canal não: ele depende do score, do plano e da renovação.', {})]], tam=12, cor=CINZA)
 
 s = novo('A2 · TRÊS CLIENTES REAIS', 'Três clientes de 30/09 mostram como o score e o contrato decidem o contato',
-         'dados/processados/modelo/score_3009.parquet (IDs do data room, fora do Git); corte do WhatsApp: saidas/modelo/segmentos_acao.csv; prompt: src/app/mensagem.py; mensagem: src/app/demonstracao/mensagens.json (A-003).', 'A2')
-tabela(s, 0.6, 1.75, 7.0, [
+         'dados/processados/modelo/score_3009.parquet (IDs do data room, fora do Git); corte do WhatsApp: saidas/modelo/segmentos_acao.csv; prompt: src/app/mensagem.py; tela: saidas/apresentacao/app_tela_cliente_real.png.', 'A2')
+tabela(s, 0.6, 1.75, 7.4, [
     ['Cliente', 'Persona · situação', 'Score', 'Decisão e oferta'],
     ['u_5e8497a6', 'Esporádicos ao ar livre · mensal, renovação ligada, 18 dias sem treinar', '25,5%: acima do corte do WhatsApp (19,5%)', 'WhatsApp · desafio ao ar livre'],
     ['u_eeeda003', 'Treino em ambiente fechado · mensal, renovação ligada', '15,8%: abaixo do corte do WhatsApp', 'Push e e-mail · desafio em casa ou na academia'],
     ['u_8278ddf9', 'Novos · mensal, assina há 9 dias, renovação já desligada', '99,4%: risco máximo', 'Não contatar: a mensagem não mudou esse grupo em agosto'],
-], [1.2, 2.3, 1.75, 1.75], tam=10, alturas=[0.38, 0.72, 0.62, 0.72])
-caixa(s, 0.6, 4.4, 7.0, 2.1, fundo=MENTA)
-texto(s, 0.8, 4.5, 6.6, 2.35, [
-    [('O que o app envia à IA para o cliente u_5e8497a6: ', {'negrito': True}), ('persona Esporádicos ao ar livre · risco alto · score de 26% · plano mensal · até 1 treino por semana nos últimos 30 dias, menos que no mês anterior · objetivo: bem-estar · oferta: desafio ao ar livre · WhatsApp, até 300 caracteres.', {})],
-    [('Mensagem que a IA escreveu, com a mesma instrução, para um perfil sintético igual (persona, canal e oferta): ', {'negrito': True}),
+], [1.2, 2.4, 1.9, 1.9], tam=10, alturas=[0.38, 0.72, 0.62, 0.72])
+caixa(s, 0.6, 4.4, 7.4, 2.05, fundo=MENTA)
+texto(s, 0.8, 4.5, 7.0, 2.35, [
+    [('O que entrou no prompt para o cliente u_5e8497a6: ', {'negrito': True}), ('persona Esporádicos ao ar livre · risco alto · score de 26% · plano mensal · até 1 treino por semana nos últimos 30 dias, menos que no mês anterior · objetivo: bem-estar · oferta: desafio ao ar livre · WhatsApp, até 300 caracteres.', {})],
+    [('Mensagem gerada para este cliente (variante A, dentro das regras do app): ', {'negrito': True}),
      ('"Que tal um passo pequeno esta semana? O desafio ao ar livre tem 6 semanas de corrida, pedal ou caminhada, no seu ritmo. Abra o app e escolha o primeiro treino."', {'cor': ESCURO})],
-    [('Sem chave da API nesta entrega, a mensagem do cliente real não foi gerada; com a chave no .env, o app a gera e valida.', {'cor': CINZA})]], tam=10)
-s.shapes.add_picture(str(TELA), Inches(7.9), Inches(1.75), width=Inches(4.83))
-texto(s, 7.9, 5.25, 4.83, 1.6, 'Tela do app com a amostra sintética pública (código A-012). O app mostra persona, score, motivos e decisão, prepara a mensagem e exige revisão humana; não envia mensagens.', tam=11, cor=CINZA)
+    [('Escrita pela IA no Claude Code com o prompt do app (src/app/mensagem.py), sem chamada à API, como as demais mensagens do app. A tela ao lado é o app rodando numa cópia local com este cliente; a amostra pública continua sintética.', {'cor': CINZA})]], tam=10)
+s.shapes.add_picture(str(TELA), Inches(8.3), Inches(1.75), height=Inches(5.15))
 
-s = novo('A3 · DIÁRIO DE DECISÕES', 'Oito decisões que definem o plano, da devolutiva de 08/12 à revisão de 18/12',
+s = novo('A3 · DIÁRIO DE DECISÕES', 'Oito decisões que definem o plano, da devolutiva de 08/12 à revisão de 17/12',
          'docs/relatorios/Diario_Decisoes.md (alternativas, evidência e quem decidiu em cada entrada); decisoes.md para as decisões de limpeza.', 'A3')
 tabela(s, 0.6, 1.75, 12.13, [
     ['Data', 'Decisão', 'Escolha', 'Alternativa descartada', 'Evidência'],
@@ -354,9 +355,9 @@ tabela(s, 0.6, 1.75, 12.13, [
     ['12/12', 'CS no anual', 'Piloto com controle, efeito zero no ROI', 'Contar o anual como ganho', 'Revisão do PR 6; cupom acordou o anual'],
     ['16–17/12', 'Uso da API de IA', 'Mensagens salvas no app', 'Chamar a API a cada mensagem', 'Orientação do professor de Tecnologia'],
     ['17/12', 'D1 · Quando agir', 'Antes, pelo score (B)', 'No cancelamento (A)', 'A alcança 30% das saídas'],
-    ['17/12', 'D2 · Renovação desligada', 'Não contatar', 'Ligação do CS', '28,6% saem com ou sem mensagem'],
+    ['17/12', 'D2 · Renovação desligada', 'Sem desafio na onda 1; religação só em piloto (A6)', 'Ligação do CS para todos', '28,6% saem com ou sem mensagem'],
     ['17/12', 'D4 · Oferta', 'Um desafio por perfil', 'Mesmo desafio para todos', 'Rubrica penaliza oferta única'],
-    ['18/12', 'Corte e KPI', 'Medidos no público contatado', 'Base toda (AUC 0,926)', '96% dos 600 maiores já desligaram'],
+    ['17/12', 'Corte e KPI', 'Medidos no público contatado', 'Base toda (AUC 0,926)', '96% dos 600 maiores já desligaram'],
 ], [1.0, 2.2, 3.05, 2.9, 2.98], tam=11, alturas=0.46)
 
 s = novo('A4 · REGISTRO DE USO DE IA', 'A IA propôs; o grupo manteve, mudou ou descartou, e registrou o motivo',
@@ -369,8 +370,9 @@ tabela(s, 0.6, 1.75, 12.13, [
     ['Claude Code · simulador', 'Tirar a cobrança recusada, com peso de sinal trocado', 'Manteve, sem retreinar o modelo', 'Só 238 casos no treino'],
     ['Claude Code · decisões D1 a D4', 'Desafio de recomeço para Sem treino', 'Manteve (17/12)', 'Desafio longo é demais para quem está parado'],
     ['Claude Code · ROI e deck', 'Corte de referência de 50% para comparar com o adotado', 'Manteve como referência no anexo', 'Sem registro da frase de 24/11, a comparação usa dados do teste'],
-    ['Claude Code · revisão de 18/12', 'Medir o corte e o KPI só no público contatado; personas de 30/09', 'Manteve; ROI sem mudança', 'Na base toda, precisão e AUC ficavam infladas'],
-], [3.0, 3.2, 3.1, 2.83], tam=11, alturas=[0.42, 0.62, 0.62, 0.62, 0.55, 0.55, 0.62, 0.62])
+    ['Claude Code · revisão de 17/12', 'Medir o corte e o KPI só no público contatado; personas de 30/09', 'Manteve; ROI sem mudança', 'Na base toda, precisão e AUC ficavam infladas'],
+    ['Claude Code · mensagem do cliente real (A2)', 'Escrever a mensagem do u_5e8497a6 com o prompt do app e capturar a tela numa cópia local', 'Manteve; a amostra pública segue sintética', 'O guia pede a mensagem de um dos três clientes'],
+], [3.0, 3.2, 3.1, 2.83], tam=10, alturas=[0.4, 0.55, 0.55, 0.55, 0.5, 0.5, 0.55, 0.55, 0.55])
 
 s = novo('A5 · POR QUE O CHURN SUBIU', 'Três choques explicam a alta de 1,0 pp: preço do mensal, mais anuais no aniversário e o GPS do Android',
          'saidas/diagnostico/decomposicao_alta_churn.csv e evidencias.csv (src/diagnostico/causas_churn.py): cada mês de 2026 contra o mesmo mês de 2025, de janeiro a setembro.', 'A5')
@@ -414,7 +416,7 @@ s.notes_slide.notes_text_frame.text = ('Onde está cada número. Tudo na aba Pla
 # ------------------------------------------------------------------ notas: onde está cada número
 ONDE = {
     1: 'Churn de 6,6% e 5,6%, saídas de jun. a set. e base de 14.753: src/validacao/recalculo_valores.py -> saidas/validacao/validacao.md. 970 = 6,6% x 14.753; R$ 115 mil = 970 x R$ 118 de CAC (enunciado, seção 03). 70% pela loja: enunciado, seção 01.',
-    2: 'Segmentos, assinantes, score, saída no teste e receita: src/modelo/segmentos_acao.py -> saidas/modelo/segmentos_acao.csv. 32,3% da renovação desligada: saidas/modelo/erros_por_recorte.csv. 3,5 pp e 28,6%: Uplift_Campanha_Agosto.md.',
+    2: 'Segmentos, assinantes, score, saída no teste e receita: src/modelo/segmentos_acao.py -> saidas/modelo/segmentos_acao.csv. 32,3% da renovação desligada: saidas/modelo/erros_por_recorte.csv. 96% e 99% de quem vence em 60 dias: saidas/roi/ondas_publico.csv. 3,5 pp e 28,6%: Uplift_Campanha_Agosto.md. Valor: margem de R$ 204,52 (anual) e R$ 89,16 (mensal), aba Premissas de Vitaliza_ROI.xlsx. Hipóteses de causa: anexo A5 (src/diagnostico/causas_churn.py); perfil do segmento 1 contra o 2 em score_3009.parquet: 48% contra 23% com menos de 90 dias de casa, 41% contra 30% no Google Play, 70% contra 46% de treinos ao ar livre.',
     3: 'Saídas pela loja e pelo site: validacao.md. 193 saídas evitadas, R$ 17,2 mil e ROI: src/roi/planilha.py -> saidas/roi/Vitaliza_ROI.xlsx, aba Cenários. Precisão e AUC: Modelo_Preditivo.md.',
     4: 'Corte no público contatado (1.500 com 18,7%, recall 45,9%, lift 1,7x; CS com 25,0%; AUC 0,66): src/modelo/corte_contatavel.py -> saidas/modelo/corte_contatavel.csv. 96% dos 600 maiores (578): src/modelo/corte_referencia.py -> saidas/modelo/corte_referencia.csv. R$ 1,4 mil e 3,4%: Vitaliza_ROI.xlsx. Regra: src/modelo/regra_contato.json.',
     5: 'Todos os números: saidas/roi/Vitaliza_ROI.xlsx (aba Cenários; premissas com fonte na aba Premissas), inclusive retenção de 88,9% e 92,4% (base de 11,1%: corte_contatavel.csv) e churn de 6,6% para 5,9%. Público por canal: saidas/modelo/plano_contato.csv.',

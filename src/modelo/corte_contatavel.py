@@ -1,4 +1,4 @@
-"""Precisão, recall e lift do corte medidos só no público que de fato recebe contato (revisão de 18/12).
+"""Precisão, recall e lift do corte medidos só no público que de fato recebe contato (revisão de 17/12).
 
 Quem já desligou a renovação não recebe contato (decisão D2). Medir o corte na base toda mistura essas
 pessoas, que o modelo acerta com facilidade, e infla precisão e AUC. Aqui o teste de 31/07 é filtrado como a
