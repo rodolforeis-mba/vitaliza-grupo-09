@@ -157,15 +157,20 @@ def _(atual, html, icone, mo, simulado):
 @app.cell(hide_code=True)
 def _(N, atual, html, icone, mo, original, pct, simulado):
     _t = N.taxa_observada(atual)
-    _obs = f"No teste com dados reais, {100 * _t[0]:.0f} de cada 100 pessoas parecidas saíram." if _t else "Há poucas pessoas parecidas no teste para comparar."
-    if _t and atual["score"] > 1.5 * _t[0]:
-        _obs += " O modelo exagera aqui: use o número para ordenar, não para prever."
+    # Opção A da revisão de 18/12: o score ordena; o número principal é a saída observada de pessoas parecidas
+    if _t:
+        _titulo, _num = "Saída de pessoas parecidas em 60 dias", pct(_t[0])
+        _obs = (f"No teste com dados reais, {100 * _t[0]:.0f} de cada 100 pessoas parecidas saíram. "
+                f"Score do modelo: {pct(atual['score'])}, usado para ordenar quem contatar primeiro.")
+    else:
+        _titulo, _num = "Chance de sair em 60 dias (score do modelo)", pct(atual["score"])
+        _obs = "Há poucas pessoas parecidas no teste para comparar; o score serve só para ordenar."
     _antes = f'<p class="forte">Antes da simulação: {pct(original["score"])}</p>' if simulado else ""
     _f = atual["faixa"]
     _motivos = "".join(f"<li>{html.escape(m)}</li>" for m in atual["motivos"].split(" · "))
     b_risco = mo.Html(f"""<div class="vt vt-dupla">
-      <div class="vt-cartao"><p class="apoio">Chance de sair em 60 dias</p>
-        <div class="vt-linha"><span class="vt-num">{pct(atual['score'])}</span><span class="vt-nivel {_f.replace('é', 'e')}">{icone(_f, 18)}risco {_f}</span></div>
+      <div class="vt-cartao"><p class="apoio">{_titulo}</p>
+        <div class="vt-linha"><span class="vt-num">{_num}</span><span class="vt-nivel {_f.replace('é', 'e')}">{icone(_f, 18)}risco {_f}</span></div>
         <div class="vt-barra"><i style="width:{max(1, 100 * atual['score']):.1f}%"></i></div>{_antes}<p class="apoio">{_obs}</p></div>
       <div class="vt-cartao"><p class="apoio">O que mais pesa neste risco</p><ul class="vt-motivos">{_motivos}</ul>
         <p class="apoio">{html.escape(atual['persona'])} · {html.escape(atual['situacao'])}</p></div></div>""")

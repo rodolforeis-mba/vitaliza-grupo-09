@@ -1,0 +1,5 @@
+segmento,assinantes_3009,score_medio,score_minimo,contatados,controle,receita_mensal,assinantes_teste,saida_teste,decisao
+"1 · Mensal, renovação ligada, maior risco",1663,0.2793,0.1949,1500,163,66353.7,1500,0.1873,WhatsApp com o desafio do perfil
+"2 · Mensal, renovação ligada, demais",4444,0.1149,0.01,4013,431,177315.6,4011,0.0825,Push e e-mail com o desafio do perfil
+"3 · Anual a 30–60 dias da renovação, score ≥ 10%",216,0.2008,0.1002,108,108,5398.2,236,0.25,Piloto do CS: plano personalizado ou pausa
+4 · Sem contato,8430,0.086,0.0,0,0,213184.35,8285,0.0963,Não contatar

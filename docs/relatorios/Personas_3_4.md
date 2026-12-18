@@ -72,6 +72,20 @@ Entre parênteses, o intervalo de confiança de 95%. A receita estimada fica per
 
 As ações são propostas para o plano de intervenção. Por enquanto, o modelo de saída e o ponto de corte não as validam. Pela análise da Gabriela, push e e-mail não reduziram a saída de quem já desligou a renovação; por isso a proposta usa o CS para esse público.
 
+## Produto, conteúdo e comunicação por persona
+
+O que cada persona significa além da retenção (devolutiva 3.4, item 3, e 3.5, item 2). Todas as linhas são **hipóteses a testar**: nenhuma foi medida. Os números são medianas de julho e agosto, base de 01/09 ([`perfil_grupos.csv`](../../saidas/segmentacao/perfil_grupos.csv) e [`descritores_grupos.csv`](../../saidas/segmentacao/descritores_grupos.csv)).
+
+O cadastro quase não separa as personas: em todas, cerca de 38% têm relógio, a meta declarada é de 3 dias por semana e cerca de 30% não deram objetivo útil. O que as separa é o comportamento: quantos treinos, onde e há quanto tempo assinam.
+
+| Persona | O que os dados dizem | Produto | Conteúdo | Comunicação |
+| --- | --- | --- | --- | --- |
+| Frequentes ao ar livre | 25 treinos em 2 meses, 80% ao ar livre; 52% anuais | Metas de prova e séries de corrida, pedal e caminhada ligadas ao relógio | Planos de evolução (5 km a 10 km, base de pedal) | Pouca e de conquista: marcos e recordes, sem oferta de desconto |
+| Treino em ambiente fechado | 18 treinos, 10% ao ar livre; 54% anuais | Treinos de força e em casa com progressão de carga | Séries de academia e de casa, por grupo muscular | Rotina semanal; lembrar o que falta para a meta de 3 a 4 dias |
+| Esporádicos ao ar livre | 6 treinos, 90% ao ar livre; 75% anuais, 328 dias de casa | Treinos curtos ao ar livre que cabem na semana | Rotas e sessões de 20 a 30 minutos | Convite para um passo pequeno, sem comentar a baixa frequência |
+| Novos | 10 treinos; 24 dias de casa; 37% anuais | Primeiras 4 semanas guiadas e escolha da modalidade | Começo por nível (iniciante e intermediário) | Boas-vindas e primeiros passos; cuidar da primeira cobrança |
+| Sem treino | Nenhum treino em 2 meses; 99% anuais, 380 dias de casa | Recomeço com 2 treinos curtos por semana | Sessões de 10 a 15 minutos, sem equipamento | Só perto da renovação e com controle, para não lembrar de cancelar |
+
 ## Próximas renovações do plano anual
 
 ![Próximas renovações](../../saidas/personas/proximas_renovacoes.png)

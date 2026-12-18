@@ -38,6 +38,12 @@ PREMISSAS = [
     ('saida60_mensal', 'Saída do plano mensal em 60 dias', 0.1469, PCT, 'dos assinantes', 'Modelo, base de teste (31/07 a 29/09): 844 de 5.746. saidas/modelo/base_contagens.csv'),
     ('churn_mensal', 'Saída do plano mensal por mês', '=1-(1-saida60_mensal)^(1/2)', PCT, 'ao mês', 'Cálculo: taxa de 60 dias convertida para 30 dias'),
     ('ltv_mensal', 'LTV do assinante mensal', '=margem_mensal/churn_mensal', REAIS, 'R$', 'Cálculo: margem mensal ÷ saída mensal (vida média de 1 ÷ saída meses)'),
+    ('saida60_ligada', 'Saída em 60 dias do mensal com renovação ligada (o público do plano)', 0.1111, PCT, 'dos assinantes',
+     'Modelo, base de teste: 612 de 5.511. saidas/modelo/corte_contatavel.csv. Base dos KPIs: o controle é sorteado neste público'),
+    ('Métrica do Conselho', None),
+    ('churn_2026', 'Churn mensal de 2026', 0.066, PCT, 'ao mês', 'Enunciado do case, seção 01'),
+    ('churn_2025', 'Churn mensal de 2025', 0.056, PCT, 'ao mês', 'Enunciado do case, seção 01'),
+    ('pagantes', 'Assinantes pagantes em 30/09', 14753, INT, 'assinantes', 'saidas/modelo/score_por_situacao.csv (base de 30/09)'),
     ('Canais de contato', None),
     ('custo_push_email', 'Push e e-mail, por contato', 0.01, REAIS, 'R$', 'Enunciado, seção 03 (push desprezível, e-mail R$ 0,01)'),
     ('custo_whats', 'WhatsApp, por mensagem', 0.40, REAIS, 'R$', 'Enunciado, seção 03'),
@@ -59,6 +65,8 @@ PREMISSAS = [
     ('desconto_cupom', 'Cupom: desconto', 0.30, PCT, 'do preço', 'Enunciado, seção 03'),
     ('meses_cupom', 'Cupom: duração', 3, INT, 'meses', 'Enunciado, seção 03'),
     ('custo_cupom', 'Cupom: custo por pessoa que usa', '=preco_mensal*desconto_cupom*meses_cupom', REAIS, 'R$', 'Cálculo: R$ 35,91'),
+    ('mes_gratis_anual', 'Anual: um mês grátis, custo por pessoa que usa', '=liquido_anual/12', REAIS, 'R$',
+     'Oferta 1_mes_gratis do anual (campanha de agosto). Cálculo: receita líquida do anual ÷ 12 = R$ 21,24'),
     ('Orçamento', None),
     ('orcamento', 'Orçamento mensal de CRM', 40000, REAIS0, 'R$ por mês', 'Enunciado, seção 03. Já inclui descontos e IA'),
 ]
@@ -115,6 +123,8 @@ def main():
         ('Premissas: preços, taxas, margem, LTV, canais, IA, ofertas e orçamento, cada um com a fonte.', texto),
         ('Público: quantas pessoas cada decisão alcança, vindo do plano de contato do modelo para 30/09.', texto),
         ('Cenários: saídas evitadas, valor retido, custos, ROI, payback, efeito mínimo para se pagar e a comparação com o cupom.', texto),
+        ('Plano em ondas: como usar o saldo do orçamento. A onda 1 é o plano acima; as ondas 2 e 3 começam como piloto com controle '
+         'e só escalam se passarem do efeito mínimo para se pagar.', texto),
         ('', None),
         ('Cores', secao),
         ('Azul: número digitado (premissa ou dado). Fundo amarelo: premissa-chave, que vale a pena testar. '
@@ -260,10 +270,18 @@ def main():
     linha('payback', 'Payback (meses de margem para cobrir o custo)',
           lambda c: f'=IFERROR({R("custo", c)}/({R("ev_m", c)}*margem_mensal+{R("ev_a", c)}*margem_anual/12),0)', '0.0',
           'Custo ÷ margem mensal das pessoas que ficaram', bold=True)
-    linha('ret_ctrl', 'KPI · Retenção em 60 dias do mensal, controle', lambda c: '=1-saida60_mensal', PCT, 'Base do teste do modelo')
-    linha('ret_trat', 'KPI · Retenção em 60 dias do mensal, tratado', lambda c: f'=1-saida60_mensal+{R("ef_m", c)}', PCT,
-          'Meta: o tratado reter mais que o controle pelo efeito do cenário')
-    linha('orc', 'Uso do orçamento de CRM', lambda c: f'={R("custo", c)}/orcamento', PCT, 'Orçamento de R$ 40 mil por mês')
+    linha('ret_ctrl', 'KPI · Retenção em 60 dias do mensal com renovação ligada, controle', lambda c: '=1-saida60_ligada', PCT,
+          'O controle é sorteado entre os mensais com renovação ligada')
+    linha('ret_trat', 'KPI · Retenção em 60 dias do mensal com renovação ligada, tratado', lambda c: f'=1-saida60_ligada+{R("ef_m", c)}', PCT,
+          'Premissa: o efeito medido sobre um controle com 14,6% de saída vale para uma base de 11,1%')
+    linha('custo_mes', 'Custo por mês (ciclo de 2 meses)', lambda c: f'={R("custo", c)}/meses_ciclo', REAIS)
+    linha('orc', 'Uso do orçamento de CRM no ciclo', lambda c: f'={R("custo", c)}/(orcamento*meses_ciclo)', PCT,
+          'Orçamento de R$ 40 mil por mês × 2 meses do ciclo')
+    linha('churn_pp', 'Redução do churn mensal da base (pontos percentuais)', lambda c: f'={R("ev", c)}/meses_ciclo/pagantes', '0.00%',
+          'Saídas evitadas por mês ÷ assinantes pagantes')
+    linha('churn_novo', 'Churn mensal com o plano', lambda c: f'=churn_2026-{R("churn_pp", c)}', PCT,
+          'Métrica do Conselho: 6,6% em 2026 contra 5,6% em 2025', bold=True)
+    linha('churn_gap', 'Parte da distância até 2025 que o plano fecha', lambda c: f'={R("churn_pp", c)}/(churn_2026-churn_2025)', PCT)
     linha('v_ltv', 'Valor retido pelo LTV (teto)', lambda c: f'={R("ev_m", c)}*ltv_mensal+{R("ev_a", c)}*margem_anual', REAIS,
           'Se cada pessoa retida ficar a vida média do mensal')
     linha('roi_ltv', 'ROI pelo LTV', lambda c: f'=IFERROR(({R("v_ltv", c)}-{R("custo", c)})/{R("custo", c)},0)', VEZES)
@@ -289,9 +307,139 @@ def main():
     linha('resg_eq', 'Resgate máximo para o cupom empatar com o desafio',
           lambda c: f'=MAX(0,({R("n_m", c)}*{R("ef_cup", c)}*valor_retido_mensal-{R("custo_m", c)}-({R("ev_m", c)}*valor_retido_mensal-{R("custo_m", c)}))/({R("n_m", c)}*custo_cupom))',
           PCT, 'Acima disso, o desafio rende mais que o cupom')
-    linha('orc_cup', 'Uso do orçamento de CRM com cupom', lambda c: f'={R("custo_cup", c)}/orcamento', PCT,
+    linha('orc_cup', 'Uso do orçamento de CRM no ciclo, com cupom', lambda c: f'={R("custo_cup", c)}/(orcamento*meses_ciclo)', PCT,
           'Cupom para todos os mensais contatados estoura o orçamento', bold=True)
 
+    ws.freeze_panes(4, 1)
+
+    # ---------------- Plano em ondas
+    ondas = pd.read_csv(SAIDA.parent / 'ondas_publico.csv').set_index('onda')
+    ws = wb.add_worksheet('Plano em ondas')
+    ws.set_column('A:A', 50)
+    ws.set_column('B:D', 24)
+    ws.set_column('E:E', 15)
+    ws.set_column('F:F', 62)
+    ws.write('A1', 'Plano em ondas: usar o saldo do orçamento por etapas, de quem é mais fácil de reter para quem é mais difícil', titulo)
+    ws.write('A2', 'A onda 1 é o plano da aba Cenários (cenário base). As ondas 2 e 3 começam como piloto (metade em controle) e só '
+             'escalam se o efeito medido passar do efeito mínimo para se pagar. Amarelo: premissa a testar.', nota)
+    ws.write_row('A4', ['', 'Onda 1 · mensal com renovação ligada', 'Onda 2 · mensal que acabou de desligar',
+                        'Onda 3 · anual desligado perto do vencimento', 'Total', 'Como ler'], cab)
+    wcol = 'BCD'
+    lin = [5]
+    rq = {}
+    base_c = lambda k: f"='Cenários'!C{ref[k]}"
+
+    def linha_o(chave, rotulo, valores, fmt, explica='', total=None, bold=False, amarela=(), verde=()):
+        n = lin[0]
+        ws.write(n - 1, 0, rotulo, negrito if bold else texto)
+        for j, c in enumerate(wcol):
+            v = valores[j]
+            if v is None:
+                continue
+            if isinstance(v, str) and v.startswith('='):
+                ws.write_formula(n - 1, j + 1, v, formula(fmt, VERDE if c in verde else '#000000', bold))
+            elif isinstance(v, str):
+                ws.write(n - 1, j + 1, v, texto)
+            else:
+                ws.write_number(n - 1, j + 1, v, entrada(fmt, c in amarela))
+        if total:
+            ws.write_formula(n - 1, 4, total.replace('#', str(n)), formula(fmt, bold=True))
+        ws.write(n - 1, 5, explica, nota)
+        rq[chave] = n
+        lin[0] += 1
+
+    def secao_o(t):
+        lin[0] += 1
+        ws.write(lin[0] - 1, 0, t, secao)
+        lin[0] += 1
+
+    Q = lambda k, c: f'{c}{rq[k]}'
+    soma = '=SUM(B#:D#)'
+
+    secao_o('Quem e como')
+    linha_o('quem', 'Público', ['Mensais com a renovação ligada (5.513) e piloto do CS no anual (108)',
+                                'Mensal que desligou a renovação nos últimos dias, ainda dentro do mês pago',
+                                'Anual que já desligou a renovação e vence em até 60 dias'], None)
+    linha_o('como', 'Canal e oferta', ['WhatsApp e push com o desafio do perfil; CS no anual',
+                                       'WhatsApp no dia seguinte: religue a renovação e ganhe 30% por 3 meses',
+                                       'Ligação do CS: religue a renovação e ganhe 1 mês grátis'], None)
+    linha_o('facil', 'Por que nesta ordem', ['Ainda não decidiram sair; efeito medido (−3,5 pp)',
+                                             'Decidiram há pouco; quase todos saem (99%); precisa de oferta',
+                                             'Decidiram há meses; 96% saem; ligação custa R$ 18'], None)
+
+    secao_o('Público por ciclo de 60 dias')
+    linha_o('eleg', 'Elegíveis por ciclo', [f"='Cenários'!C{ref['n_m']}+'Cenários'!C{ref['n_cs']}",
+                                            float(ondas.loc[2, 'elegiveis_ciclo']), float(ondas.loc[3, 'elegiveis_ciclo'])],
+            INT, 'Onda 2: desligamentos de mensais em ago-set/2026. Onda 3: anuais desligados que vencem em 60 dias (30/09). '
+                 'saidas/roi/ondas_publico.csv', verde='B')
+    linha_o('p_pil', 'Parte tratada no piloto', [None, 0.5, 0.5], PCT, 'A outra metade é o controle sorteado', amarela='CD')
+    linha_o('p_esc', 'Parte tratada depois de escalar', [None, 0.9, 0.9], PCT, '10% ficam como controle permanente', amarela='CD')
+    linha_o('n_pil', 'Tratados no piloto', [None, f'={Q("eleg", "C")}*{Q("p_pil", "C")}', f'={Q("eleg", "D")}*{Q("p_pil", "D")}'], INT)
+    linha_o('n_esc', 'Tratados por ciclo, depois de escalar',
+            [f"=B{rq['eleg']}", f'=MIN({Q("eleg", "C")}*{Q("p_esc", "C")},teto_whats*meses_ciclo-\'Cenários\'!C{ref["n_zap"]})',
+             f'=MIN({Q("eleg", "D")}*{Q("p_esc", "D")},teto_cs*meses_ciclo-\'Cenários\'!C{ref["n_cs"]})'], INT,
+            'Limitado pelas vagas que sobram no teto: WhatsApp 3.000 e CS 600 por ciclo, menos o que a onda 1 usa')
+
+    secao_o('Custo e efeito por pessoa tratada')
+    linha_o('c_cont', 'Custo do contato', [None, '=custo_whats', '=custo_cs'], REAIS)
+    linha_o('c_of', 'Custo da oferta, para quem religa', [None, '=custo_cupom', '=mes_gratis_anual'], REAIS,
+            'Só paga quem religa a renovação, inclusive quem religaria sem contato')
+    linha_o('rel', 'Religam sem contato em 60 dias', [None, float(ondas.loc[2, 'religa_sem_contato_60d']),
+                                                     float(ondas.loc[3, 'religa_sem_contato_60d'])], PCT,
+            'Desligamentos de jul/2025 a jul/2026 (eventos_assinatura.csv). É o que o controle deve mostrar')
+    linha_o('v', 'Valor de uma saída evitada', [None, '=valor_retido_mensal', '=margem_anual'], REAIS,
+            'Mensal: margem de 3 meses (Aula 9). Anual: margem de um ano')
+    linha_o('ef_min', 'Efeito mínimo para se pagar (religação a mais que o controle)',
+            [None] + [f'=({Q("c_cont", c)}+custo_ia_msg+{Q("rel", c)}*{Q("c_of", c)})/({Q("v", c)}-{Q("c_of", c)})' for c in 'CD'],
+            PCT, 'Regra para escalar: o piloto precisa passar disso', bold=True)
+    linha_o('ef', 'Efeito usado para dimensionar (a testar)', [base_c('ef_m'), 0.056, 0.15], PCT,
+            'Onda 1: medido. Onda 2: referência do cupom no mensal em agosto (−5,6 pp). Onda 3: meta do piloto; nada medido',
+            amarela='CD', verde='B')
+
+    secao_o('Resultado por ciclo, depois de escalar')
+    linha_o('ev', 'Saídas evitadas', [base_c('ev')] + [f'={Q("n_esc", c)}*{Q("ef", c)}' for c in 'CD'], DEC1, total=soma, verde='B')
+    linha_o('custo', 'Custo', [base_c('custo')] + [f'={Q("n_esc", c)}*({Q("c_cont", c)}+custo_ia_msg+({Q("rel", c)}+{Q("ef", c)})*{Q("c_of", c)})'
+                                                   for c in 'CD'], REAIS, total=soma, verde='B')
+    linha_o('valor', 'Valor retido', [base_c('valor')] + [f'={Q("ev", c)}*{Q("v", c)}' for c in 'CD'], REAIS, total=soma, verde='B')
+    linha_o('roi', 'ROI', [f'=IFERROR(({Q("valor", c)}-{Q("custo", c)})/{Q("custo", c)},0)' for c in wcol], VEZES,
+            total='=IFERROR((E{v}-E{c})/E{c},0)'.format(v='{v}', c='{c}'), bold=True)
+    linha_o('pp', 'Redução do churn mensal (pontos percentuais)', [f'={Q("ev", c)}/meses_ciclo/pagantes' for c in wcol],
+            '0.00%', total=soma, bold=True)
+    linha_o('pil', 'Custo do piloto (se falhar, é o que se perde)',
+            [None] + [f'={Q("n_pil", c)}*({Q("c_cont", c)}+custo_ia_msg+{Q("rel", c)}*{Q("c_of", c)})' for c in 'CD'], REAIS,
+            'Sem efeito, só paga o contato e a oferta de quem religaria de qualquer jeito')
+
+    secao_o('Orçamento e churn com as três ondas')
+    linha_o('orc', 'Uso do orçamento de CRM no ciclo', [f'={Q("custo", c)}/(orcamento*meses_ciclo)' for c in wcol], PCT,
+            total=soma, bold=True)
+    linha_o('saldo', 'Saldo do orçamento no ciclo', [None, None, None], REAIS0,
+            'O saldo não é meta de gasto: os tetos de WhatsApp e CS limitam o alcance antes do dinheiro',
+            total='=orcamento*meses_ciclo-E{c}')
+    linha_o('churn', 'Churn mensal com o plano', [None, None, None], PCT, 'Partindo de 6,6% (jan-set/2026)',
+            total='=churn_2026-E{p}', bold=True)
+    linha_o('gap', 'Parte da alta desde 2025 que o plano reverte', [None, None, None], PCT,
+            total='=E{p}/(churn_2026-churn_2025)')
+
+    secao_o('Etapas e gatilhos')
+    linha_o('quando', 'Quando', ['Out-nov/2026 (aprovada)', 'Piloto de meados de nov a meados de jan; escala em jan/2027',
+                                 'Piloto em dez/2026, antes do pico de jan/2027 (955 anuais renovam)'], None)
+    linha_o('destrava', 'O que destrava o piloto', ['—', 'Semana 6 da onda 1: mais adesão ao desafio no tratado e desligamento igual ou menor que no controle',
+                                                     'Piloto do CS da onda 1 sem aumento de desligamento no tratado'], None)
+    linha_o('escala', 'Escala se', ['Semana 10: retenção do tratado acima da do controle',
+                                    'Religação do tratado menos a do controle acima do efeito mínimo',
+                                    'Religação do tratado menos a do controle acima do efeito mínimo'], None)
+    linha_o('para', 'Para se', ['Sem diferença na semana 10: volta ao desafio único medido',
+                                'Abaixo do mínimo: encerra; a perda é o custo do piloto',
+                                'Abaixo do mínimo: encerra; a perda é o custo do piloto'], None)
+    # totais que dependem de outras linhas
+    for k, fx in [('roi', f'=IFERROR((E{rq["valor"]}-E{rq["custo"]})/E{rq["custo"]},0)'),
+                  ('saldo', f'=orcamento*meses_ciclo-E{rq["custo"]}'),
+                  ('churn', f'=churn_2026-E{rq["pp"]}'),
+                  ('gap', f'=E{rq["pp"]}/(churn_2026-churn_2025)')]:
+        fm = {'roi': VEZES, 'saldo': REAIS0, 'churn': PCT, 'gap': PCT}[k]
+        ws.write_formula(rq[k] - 1, 4, fx, formula(fm, bold=True))
+    for k in ['quem', 'como', 'facil', 'quando', 'destrava', 'escala', 'para']:
+        ws.set_row(rq[k] - 1, 42)
     ws.freeze_panes(4, 1)
     wb.close()
     print('Gerada:', SAIDA.relative_to(ROOT))

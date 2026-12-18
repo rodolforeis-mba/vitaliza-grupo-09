@@ -1,6 +1,6 @@
 # Vitaliza: dicionário de dados
 
-Versão em Markdown de `docs/Vitaliza - Dicionário de dados.pdf` (MBA Inteli · Business Case · Módulo 2), para consulta pelo agente. Quadros de colunas, valores de categoria e contagens estão transcritos como no PDF; os textos descritivos estão resumidos em alguns trechos. Em caso de dúvida, o PDF é a referência.
+Versão em Markdown de `docs/Vitaliza - Dicionário de dados.pdf` (MBA Inteli · Business Case · Módulo 2), para consulta no projeto. Quadros de colunas, valores de categoria e contagens estão transcritos como no PDF; os textos descritivos estão resumidos em alguns trechos. Em caso de dúvida, o PDF é a referência.
 
 ## 01 Sobre este documento
 

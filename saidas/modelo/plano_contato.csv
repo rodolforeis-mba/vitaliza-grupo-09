@@ -1,12 +1,11 @@
 decisao,canal_contato,oferta,assinantes,score_medio,saidas_esperadas_60d,custo_contato_rs
-contatar,WhatsApp,desafio ao ar livre,682,0.2749,123.8079,272.8
-contatar,WhatsApp,desafio de boas-vindas,665,0.283,121.4061,266.0
-contatar,WhatsApp,desafio de recomeço,7,0.3325,1.3078,2.8
-contatar,WhatsApp,desafio em casa ou na academia,146,0.2846,26.5036,58.4
-contatar,push e e-mail,desafio ao ar livre,1492,0.1216,126.3834,14.92
-contatar,push e e-mail,desafio de boas-vindas,845,0.1366,77.4312,8.45
-contatar,push e e-mail,desafio de recomeço,3,0.1236,0.2537,0.03
-contatar,push e e-mail,desafio em casa ou na academia,1673,0.0977,122.862,16.73
+contatar,WhatsApp,desafio ao ar livre,830,0.2797,151.1154,332.0
+contatar,WhatsApp,desafio de boas-vindas,493,0.2789,90.1308,197.2
+contatar,WhatsApp,desafio de recomeço,2,0.5155,0.3737,0.8
+contatar,WhatsApp,desafio em casa ou na academia,175,0.2795,31.4056,70.0
+contatar,push e e-mail,desafio ao ar livre,1615,0.124,138.4892,16.15
+contatar,push e e-mail,desafio de boas-vindas,550,0.14,51.1533,5.5
+contatar,push e e-mail,desafio em casa ou na academia,1848,0.0992,137.2878,18.48
 contatar (piloto),CS,plano de treino personalizado ou pausa de até 60 dias,108,0.2002,22.268,1944.0
 controle (sem contato),,,702,0.1661,89.8545,0.0
 não contatar,,,8430,0.086,723.8046,0.0
