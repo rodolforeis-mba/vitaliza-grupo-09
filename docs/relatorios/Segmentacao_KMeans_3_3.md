@@ -86,6 +86,25 @@ O que mudou em relação à etapa 1:
 - **Pouco ativos** se dividiram: 54% não treinaram, 25% são Esporádicos ao ar livre e 18% treinam em ambiente fechado. Na etapa 1, o painel do BI não contava os treinos do relógio, e parte dessas pessoas treinava: entre os antigos Pouco ativos que agora aparecem treinando, 72% têm relógio cadastrado, contra 38% na base toda.
 - **Frequentes** se dividiram entre quem treina fora e quem treina em ambiente fechado.
 
+## Base de 30/09
+
+O score de contato é de 30/09, então a persona também precisa ser. O mesmo modelo de 01/09 (mesma padronização, mesmos centros e nomes) foi aplicado a agosto e setembro, sem treinar de novo (`src/segmentacao/classificar_3009.py`).
+
+- **Conferência:** o ajuste refeito reproduz os grupos de 01/09 para os 14.319 assinantes.
+- **Quem entrou em setembro:** dos 1.148, 1.133 caem em Novos, 6 em Frequentes ao ar livre, 5 em Sem treino e 4 em Treino em ambiente fechado.
+- **Migração:** 81% dos assinantes antigos ficam no mesmo grupo. A maior troca é de Novos para Frequentes ao ar livre (456) e para Treino em ambiente fechado (380): ganharam tempo de casa.
+
+| Grupo | 01/09 (dos 14.753) | 30/09 |
+| --- | ---: | ---: |
+| Treino em ambiente fechado | 4.513 | 4.882 |
+| Frequentes ao ar livre | 4.002 | 4.506 |
+| Esporádicos ao ar livre | 2.427 | 2.399 |
+| Novos | 1.656 | 1.893 |
+| Sem treino | 1.007 | 1.073 |
+| Entrou em setembro | 1.148 | — |
+
+Tabela completa: [`migracao_0109_3009.csv`](../../saidas/segmentacao/migracao_0109_3009.csv).
+
 ## Limites
 
 - Os grupos descrevem julho e agosto; uma pessoa pode mudar de grupo nos meses seguintes.
