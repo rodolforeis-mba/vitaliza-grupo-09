@@ -1,0 +1,7 @@
+publico,grupo,assinantes,sairam,saida,lift,recall_no_publico,score_minimo,score_medio,auc_no_publico
+mensal com renovação ligada,todos,5511,612,0.1111,1.0,1.0,0.0126,0.1641,0.658
+mensal com renovação ligada,1500 maiores scores (WhatsApp),1500,281,0.1873,1.69,0.4592,0.2002,0.2896,
+mensal com renovação ligada,demais (push e e-mail),4011,331,0.0825,0.74,0.5408,0.0126,0.1171,
+anual que renova em 30 a 60 dias,todos,466,72,0.1545,1.0,1.0,0.0139,0.1401,0.759
+anual que renova em 30 a 60 dias,score de 10% ou mais (piloto do CS),236,59,0.25,1.62,0.8194,0.1,0.2185,
+base toda,todos,14032,1469,0.1047,1.0,1.0,0.0,0.126,0.926

@@ -17,9 +17,14 @@ O plano contata 5.513 mensais (1.500 por WhatsApp e 4.013 por push e e-mail) e 1
 | Payback | 1,7 mês | 0,5 mês | 0,3 mês |
 | Custo por saída evitada | R$ 49,52 | R$ 14,15 | R$ 8,39 |
 | ROI pelo LTV (teto) | 6,9x | 26,5x | 45,4x |
-| Retenção em 60 dias do mensal (controle → tratado) | 85,3% → 86,3% | 85,3% → 88,8% | 85,3% → 91,2% |
+| Retenção em 60 dias do mensal com renovação ligada (controle → tratado) | 88,9% → 89,9% | 88,9% → 92,4% | 88,9% → 94,8% |
+| Churn mensal da base (hoje 6,6%; 5,6% em 2025) | 6,4% | 5,9% | 5,5% |
 
-O plano se paga nos três cenários. O custo usa 6,8% do orçamento de CRM de R$ 40 mil.
+O plano se paga nos três cenários. Um ciclo dura 60 dias: o custo de R$ 2.730 equivale a cerca de R$ 1,4 mil por mês, ou 3,4% do orçamento de CRM (R$ 40 mil por mês). No cenário base, o plano leva o churn mensal de 6,6% para 5,9% e fecha cerca de dois terços da distância até os 5,6% de 2025.
+
+**Base dos KPIs.** O controle é sorteado entre os mensais com a renovação ligada, que saem 11,1% em 60 dias no teste (`saidas/modelo/corte_contatavel.csv`), e não 14,7% como o mensal inteiro. Os 14,7% continuam só no LTV. Aplicar a esse público o efeito de 3,5 pp, medido em agosto sobre um controle com 14,6% de saída, é uma premissa: a semana 6 do piloto confere se ela se sustenta.
+
+**Capacidade de WhatsApp.** O teto é de 1.500 mensagens por mês, e o ciclo usa 1.500 em dois meses: metade da capacidade, porque o efeito do canal não foi medido. Se, na semana 6, o grupo do WhatsApp sair menos que o de push e e-mail, o segundo mês usa as outras 1.500.
 
 ## O que os números mostram
 

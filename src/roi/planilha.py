@@ -38,6 +38,12 @@ PREMISSAS = [
     ('saida60_mensal', 'Saída do plano mensal em 60 dias', 0.1469, PCT, 'dos assinantes', 'Modelo, base de teste (31/07 a 29/09): 844 de 5.746. saidas/modelo/base_contagens.csv'),
     ('churn_mensal', 'Saída do plano mensal por mês', '=1-(1-saida60_mensal)^(1/2)', PCT, 'ao mês', 'Cálculo: taxa de 60 dias convertida para 30 dias'),
     ('ltv_mensal', 'LTV do assinante mensal', '=margem_mensal/churn_mensal', REAIS, 'R$', 'Cálculo: margem mensal ÷ saída mensal (vida média de 1 ÷ saída meses)'),
+    ('saida60_ligada', 'Saída em 60 dias do mensal com renovação ligada (o público do plano)', 0.1111, PCT, 'dos assinantes',
+     'Modelo, base de teste: 612 de 5.511. saidas/modelo/corte_contatavel.csv. Base dos KPIs: o controle é sorteado neste público'),
+    ('Métrica do Conselho', None),
+    ('churn_2026', 'Churn mensal de 2026', 0.066, PCT, 'ao mês', 'Enunciado do case, seção 01'),
+    ('churn_2025', 'Churn mensal de 2025', 0.056, PCT, 'ao mês', 'Enunciado do case, seção 01'),
+    ('pagantes', 'Assinantes pagantes em 30/09', 14753, INT, 'assinantes', 'saidas/modelo/score_por_situacao.csv (base de 30/09)'),
     ('Canais de contato', None),
     ('custo_push_email', 'Push e e-mail, por contato', 0.01, REAIS, 'R$', 'Enunciado, seção 03 (push desprezível, e-mail R$ 0,01)'),
     ('custo_whats', 'WhatsApp, por mensagem', 0.40, REAIS, 'R$', 'Enunciado, seção 03'),
@@ -260,10 +266,18 @@ def main():
     linha('payback', 'Payback (meses de margem para cobrir o custo)',
           lambda c: f'=IFERROR({R("custo", c)}/({R("ev_m", c)}*margem_mensal+{R("ev_a", c)}*margem_anual/12),0)', '0.0',
           'Custo ÷ margem mensal das pessoas que ficaram', bold=True)
-    linha('ret_ctrl', 'KPI · Retenção em 60 dias do mensal, controle', lambda c: '=1-saida60_mensal', PCT, 'Base do teste do modelo')
-    linha('ret_trat', 'KPI · Retenção em 60 dias do mensal, tratado', lambda c: f'=1-saida60_mensal+{R("ef_m", c)}', PCT,
-          'Meta: o tratado reter mais que o controle pelo efeito do cenário')
-    linha('orc', 'Uso do orçamento de CRM', lambda c: f'={R("custo", c)}/orcamento', PCT, 'Orçamento de R$ 40 mil por mês')
+    linha('ret_ctrl', 'KPI · Retenção em 60 dias do mensal com renovação ligada, controle', lambda c: '=1-saida60_ligada', PCT,
+          'O controle é sorteado entre os mensais com renovação ligada')
+    linha('ret_trat', 'KPI · Retenção em 60 dias do mensal com renovação ligada, tratado', lambda c: f'=1-saida60_ligada+{R("ef_m", c)}', PCT,
+          'Premissa: o efeito medido sobre um controle com 14,6% de saída vale para uma base de 11,1%')
+    linha('custo_mes', 'Custo por mês (ciclo de 2 meses)', lambda c: f'={R("custo", c)}/meses_ciclo', REAIS)
+    linha('orc', 'Uso do orçamento de CRM no ciclo', lambda c: f'={R("custo", c)}/(orcamento*meses_ciclo)', PCT,
+          'Orçamento de R$ 40 mil por mês × 2 meses do ciclo')
+    linha('churn_pp', 'Redução do churn mensal da base (pontos percentuais)', lambda c: f'={R("ev", c)}/meses_ciclo/pagantes', '0.00%',
+          'Saídas evitadas por mês ÷ assinantes pagantes')
+    linha('churn_novo', 'Churn mensal com o plano', lambda c: f'=churn_2026-{R("churn_pp", c)}', PCT,
+          'Métrica do Conselho: 6,6% em 2026 contra 5,6% em 2025', bold=True)
+    linha('churn_gap', 'Parte da distância até 2025 que o plano fecha', lambda c: f'={R("churn_pp", c)}/(churn_2026-churn_2025)', PCT)
     linha('v_ltv', 'Valor retido pelo LTV (teto)', lambda c: f'={R("ev_m", c)}*ltv_mensal+{R("ev_a", c)}*margem_anual', REAIS,
           'Se cada pessoa retida ficar a vida média do mensal')
     linha('roi_ltv', 'ROI pelo LTV', lambda c: f'=IFERROR(({R("v_ltv", c)}-{R("custo", c)})/{R("custo", c)},0)', VEZES)
@@ -289,7 +303,7 @@ def main():
     linha('resg_eq', 'Resgate máximo para o cupom empatar com o desafio',
           lambda c: f'=MAX(0,({R("n_m", c)}*{R("ef_cup", c)}*valor_retido_mensal-{R("custo_m", c)}-({R("ev_m", c)}*valor_retido_mensal-{R("custo_m", c)}))/({R("n_m", c)}*custo_cupom))',
           PCT, 'Acima disso, o desafio rende mais que o cupom')
-    linha('orc_cup', 'Uso do orçamento de CRM com cupom', lambda c: f'={R("custo_cup", c)}/orcamento', PCT,
+    linha('orc_cup', 'Uso do orçamento de CRM no ciclo, com cupom', lambda c: f'={R("custo_cup", c)}/(orcamento*meses_ciclo)', PCT,
           'Cupom para todos os mensais contatados estoura o orçamento', bold=True)
 
     ws.freeze_panes(4, 1)
