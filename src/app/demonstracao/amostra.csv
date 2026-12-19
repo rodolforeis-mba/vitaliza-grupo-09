@@ -3,133 +3,133 @@ A-001,SINTÉTICO,mensal,Treino em ambiente fechado,saude,0,0,30,690,14,10,-0.153
 A-002,SINTÉTICO,mensal,Frequentes ao ar livre,estetica,0,0,20,1080,14,9,-0.2000,1,0,1.0000,30,0,0,0,0,1,0,0,35,0,1,0,0,0
 A-003,SINTÉTICO,mensal,Esporádicos ao ar livre,performance,0,0,15,1020,5,4,-0.0909,13,0,0.7500,10,0,0,0,0,0,1,0,45,0,0,1,0,0
 A-004,SINTÉTICO,mensal,Novos,social,0,0,15,90,7,8,0.0588,12,0,0.2500,10,0,0,0,1,0,0,0,55,0,0,0,1,0
-A-005,SINTÉTICO,mensal,Novo em setembro,mente,0,0,5,4,3,0,-0.6000,10,0,0.0000,5,0,0,0,0,1,0,1,65,0,0,0,0,1
+A-005,SINTÉTICO,mensal,Novos,mente,0,0,5,4,3,0,-0.6000,10,0,0.0000,5,0,0,0,0,1,0,1,65,0,0,0,0,1
 A-006,SINTÉTICO,mensal,Sem treino,saude,0,0,10,630,0,0,0.0000,60,1,0.5000,0,0,0,0,0,0,1,0,25,1,0,0,0,0
 A-007,SINTÉTICO,mensal,Treino em ambiente fechado,estetica,0,0,30,450,9,15,0.2308,1,0,0.2500,30,0,0,0,1,0,0,0,35,0,1,0,0,0
 A-008,SINTÉTICO,mensal,Frequentes ao ar livre,performance,0,0,15,780,11,10,-0.0435,3,0,1.0000,25,0,0,0,0,1,0,0,45,0,0,1,0,0
 A-009,SINTÉTICO,mensal,Esporádicos ao ar livre,social,0,0,10,870,4,2,-0.2500,14,0,0.7500,10,0,0,0,0,0,1,0,55,0,0,0,1,0
 A-010,SINTÉTICO,mensal,Novos,mente,0,0,15,150,3,9,0.4286,8,0,0.2500,10,0,0,0,1,0,0,0,65,0,0,0,0,1
-A-011,SINTÉTICO,mensal,Novo em setembro,saude,0,0,20,15,5,0,-0.7143,8,0,0.2500,0,0,0,0,0,1,0,0,25,1,0,0,0,0
+A-011,SINTÉTICO,mensal,Novos,saude,0,0,20,15,5,0,-0.7143,8,0,0.2500,0,0,0,0,0,1,0,0,25,1,0,0,0,0
 A-012,SINTÉTICO,mensal,Sem treino,estetica,0,0,25,540,0,0,0.0000,60,1,0.5000,0,0,0,0,0,0,1,0,35,0,1,0,0,0
 A-013,SINTÉTICO,mensal,Treino em ambiente fechado,performance,0,0,20,570,10,9,-0.0476,4,0,0.0000,30,0,0,0,1,0,0,0,45,0,0,1,0,0
 A-014,SINTÉTICO,mensal,Frequentes ao ar livre,social,0,0,20,270,15,12,-0.1034,5,0,0.7500,30,0,0,0,0,1,0,0,55,0,0,0,1,0
 A-015,SINTÉTICO,mensal,Esporádicos ao ar livre,mente,0,0,5,1050,5,1,-0.5000,7,0,0.7500,0,0,0,0,0,0,1,0,65,0,0,0,0,1
 A-016,SINTÉTICO,mensal,Novos,saude,0,0,30,90,6,4,-0.1667,10,0,0.0000,5,0,0,0,1,0,0,0,25,1,0,0,0,0
-A-017,SINTÉTICO,mensal,Novo em setembro,estetica,0,0,15,10,0,0,0.0000,10,1,0.7500,5,0,0,0,0,1,0,0,35,0,1,0,0,0
+A-017,SINTÉTICO,mensal,Novos,estetica,0,0,15,10,0,0,0.0000,10,1,0.7500,5,0,0,0,0,1,0,0,35,0,1,0,0,0
 A-018,SINTÉTICO,mensal,Sem treino,performance,0,0,15,960,0,0,0.0000,60,1,0.5000,5,0,0,0,0,0,1,0,45,0,0,1,0,0
 A-019,SINTÉTICO,mensal,Treino em ambiente fechado,social,0,0,5,600,14,15,0.0323,3,0,0.2500,30,0,0,0,1,0,0,0,55,0,0,0,1,0
 A-020,SINTÉTICO,mensal,Frequentes ao ar livre,mente,0,0,10,570,11,9,-0.0909,4,0,1.0000,25,0,0,0,0,1,0,1,65,0,0,0,0,1
 A-021,SINTÉTICO,mensal,Esporádicos ao ar livre,saude,0,0,15,990,5,2,-0.3333,12,0,1.0000,0,0,0,0,0,0,1,0,25,1,0,0,0,0
 A-022,SINTÉTICO,mensal,Novos,estetica,0,0,5,180,5,6,0.0769,12,0,0.0000,5,0,0,0,1,0,0,0,35,0,1,0,0,0
-A-023,SINTÉTICO,mensal,Novo em setembro,performance,0,0,10,17,2,0,-0.5000,6,0,0.2500,0,0,0,0,0,1,0,0,45,0,0,1,0,0
+A-023,SINTÉTICO,mensal,Novos,performance,0,0,10,17,2,0,-0.5000,6,0,0.2500,0,0,0,0,0,1,0,0,45,0,0,1,0,0
 A-024,SINTÉTICO,mensal,Sem treino,social,0,0,30,420,0,0,0.0000,60,1,0.5000,0,0,0,0,0,0,1,0,55,0,0,0,1,0
 A-025,SINTÉTICO,mensal,Treino em ambiente fechado,mente,0,0,30,1050,16,9,-0.2593,4,0,0.0000,15,0,0,0,1,0,0,0,65,0,0,0,0,1
 A-026,SINTÉTICO,mensal,Frequentes ao ar livre,saude,0,0,15,540,10,8,-0.1000,3,0,0.7500,25,0,0,0,0,1,0,0,25,1,0,0,0,0
 A-027,SINTÉTICO,mensal,Esporádicos ao ar livre,estetica,0,0,15,1050,1,2,0.2000,7,0,1.0000,5,0,0,0,0,0,1,0,35,0,1,0,0,0
 A-028,SINTÉTICO,mensal,Novos,performance,0,0,15,60,8,8,0.0000,10,0,0.0000,15,0,0,0,1,0,0,0,45,0,0,1,0,0
-A-029,SINTÉTICO,mensal,Novo em setembro,social,0,0,25,11,6,0,-0.7500,7,0,1.0000,20,0,0,0,0,1,0,0,55,0,0,0,1,0
+A-029,SINTÉTICO,mensal,Novos,social,0,0,25,11,6,0,-0.7500,7,0,1.0000,20,0,0,0,0,1,0,0,55,0,0,0,1,0
 A-030,SINTÉTICO,mensal,Sem treino,mente,0,0,15,420,0,0,0.0000,60,1,0.5000,0,0,1,0,0,0,1,1,65,0,0,0,0,1
 A-031,SINTÉTICO,mensal,Treino em ambiente fechado,saude,0,0,10,690,9,15,0.2308,0,0,0.0000,10,0,0,0,1,0,0,0,25,1,0,0,0,0
 A-032,SINTÉTICO,mensal,Frequentes ao ar livre,estetica,0,0,20,1050,16,15,-0.0303,3,0,1.0000,15,0,1,0,0,1,0,0,35,0,1,0,0,0
 A-033,SINTÉTICO,mensal,Esporádicos ao ar livre,performance,0,0,20,930,3,5,0.2000,12,0,0.7500,10,0,0,0,0,0,1,1,45,0,0,1,0,0
 A-034,SINTÉTICO,mensal,Novos,social,0,0,5,150,9,10,0.0476,1,0,0.5000,15,0,0,0,1,0,0,0,55,0,0,0,1,0
-A-035,SINTÉTICO,mensal,Novo em setembro,mente,0,0,30,19,6,0,-0.7500,4,0,0.2500,20,0,0,0,0,1,0,0,65,0,0,0,0,1
+A-035,SINTÉTICO,mensal,Novos,mente,0,0,30,19,6,0,-0.7500,4,0,0.2500,20,0,0,0,0,1,0,0,65,0,0,0,0,1
 A-036,SINTÉTICO,mensal,Sem treino,saude,0,0,10,420,0,0,0.0000,60,1,0.5000,5,0,0,0,0,0,1,0,25,1,0,0,0,0
 A-037,SINTÉTICO,mensal,Treino em ambiente fechado,estetica,0,0,30,540,11,15,0.1429,0,0,0.0000,15,1,0,0,1,0,0,0,35,0,1,0,0,0
 A-038,SINTÉTICO,mensal,Frequentes ao ar livre,performance,0,0,15,390,16,15,-0.0303,0,0,1.0000,15,1,0,0,0,1,0,0,45,0,0,1,0,0
 A-039,SINTÉTICO,mensal,Esporádicos ao ar livre,social,0,0,30,720,5,4,-0.0909,25,0,1.0000,0,1,0,0,0,0,1,0,55,0,0,0,1,0
 A-040,SINTÉTICO,mensal,Novos,mente,0,0,15,150,5,6,0.0769,11,0,0.5000,5,1,0,0,1,0,0,0,65,0,0,0,0,1
-A-041,SINTÉTICO,mensal,Novo em setembro,saude,0,0,15,18,5,0,-0.7143,11,0,1.0000,15,1,0,0,0,1,0,0,25,1,0,0,0,0
+A-041,SINTÉTICO,mensal,Novos,saude,0,0,15,18,5,0,-0.7143,11,0,1.0000,15,1,0,0,0,1,0,0,25,1,0,0,0,0
 A-042,SINTÉTICO,mensal,Sem treino,estetica,0,0,15,1080,0,0,0.0000,60,1,0.5000,0,1,0,0,0,0,1,0,35,0,1,0,0,0
 A-043,SINTÉTICO,mensal,Treino em ambiente fechado,performance,0,0,20,690,14,14,0.0000,0,0,0.0000,15,1,1,0,1,0,0,0,45,0,0,1,0,0
 A-044,SINTÉTICO,mensal,Frequentes ao ar livre,social,0,0,25,630,13,15,0.0667,5,0,0.7500,10,1,0,0,0,1,0,0,55,0,0,0,1,0
 A-045,SINTÉTICO,mensal,Esporádicos ao ar livre,mente,0,0,5,720,3,3,0.0000,7,0,1.0000,0,1,0,0,0,0,1,0,65,0,0,0,0,1
 A-046,SINTÉTICO,mensal,Novos,saude,0,0,25,210,6,6,0.0000,1,0,0.7500,10,1,0,0,1,0,0,0,25,1,0,0,0,0
-A-047,SINTÉTICO,mensal,Novo em setembro,estetica,0,0,25,13,6,0,-0.7500,5,0,0.0000,15,1,0,0,0,1,0,0,35,0,1,0,0,0
+A-047,SINTÉTICO,mensal,Novos,estetica,0,0,25,13,6,0,-0.7500,5,0,0.0000,15,1,0,0,0,1,0,0,35,0,1,0,0,0
 A-048,SINTÉTICO,mensal,Sem treino,performance,0,0,25,690,0,0,0.0000,60,1,0.5000,5,1,0,0,0,0,1,0,45,0,0,1,0,0
 A-049,SINTÉTICO,anual,Treino em ambiente fechado,social,1,1,50,930,13,16,0.0968,3,0,0.0000,10,0,0,0,1,0,0,0,55,0,0,0,1,0
 A-050,SINTÉTICO,anual,Frequentes ao ar livre,mente,1,1,40,930,15,13,-0.0667,3,0,0.7500,15,0,0,0,0,1,0,1,65,0,0,0,0,1
 A-051,SINTÉTICO,anual,Esporádicos ao ar livre,saude,1,1,30,510,4,1,-0.4286,20,0,1.0000,0,0,0,0,0,0,1,0,25,1,0,0,0,0
 A-052,SINTÉTICO,anual,Novos,estetica,1,1,55,180,8,10,0.1000,5,0,0.5000,10,0,0,0,1,0,0,0,35,0,1,0,0,0
-A-053,SINTÉTICO,anual,Novo em setembro,performance,1,0,335,26,7,0,-0.7778,6,0,1.0000,5,0,0,0,0,1,0,0,45,0,0,1,0,0
+A-053,SINTÉTICO,anual,Novos,performance,1,0,335,26,7,0,-0.7778,6,0,1.0000,5,0,0,0,0,1,0,0,45,0,0,1,0,0
 A-054,SINTÉTICO,anual,Sem treino,social,1,1,55,960,0,0,0.0000,60,1,0.5000,5,0,0,0,0,0,1,1,55,0,0,0,1,0
 A-055,SINTÉTICO,anual,Treino em ambiente fechado,mente,1,1,45,570,11,15,0.1429,1,0,0.0000,30,0,0,0,1,0,0,0,65,0,0,0,0,1
 A-056,SINTÉTICO,anual,Frequentes ao ar livre,saude,1,1,50,810,14,9,-0.2000,3,0,1.0000,30,0,0,0,0,1,0,0,25,1,0,0,0,0
 A-057,SINTÉTICO,anual,Esporádicos ao ar livre,estetica,1,1,55,540,1,1,0.0000,10,0,1.0000,10,0,0,0,0,0,1,0,35,0,1,0,0,0
 A-058,SINTÉTICO,anual,Novos,performance,1,1,30,90,8,6,-0.1250,8,0,0.2500,15,0,0,0,1,0,0,0,45,0,0,1,0,0
-A-059,SINTÉTICO,anual,Novo em setembro,social,1,0,340,22,4,0,-0.6667,9,0,0.0000,10,0,0,0,0,1,0,0,55,0,0,0,1,0
+A-059,SINTÉTICO,anual,Novos,social,1,0,340,22,4,0,-0.6667,9,0,0.0000,10,0,0,0,0,1,0,0,55,0,0,0,1,0
 A-060,SINTÉTICO,anual,Sem treino,mente,1,1,40,1080,0,0,0.0000,60,1,0.5000,5,0,0,0,0,0,1,0,65,0,0,0,0,1
 A-061,SINTÉTICO,anual,Treino em ambiente fechado,saude,1,1,50,630,10,10,0.0000,0,0,0.0000,20,0,0,0,1,0,0,0,25,1,0,0,0,0
 A-062,SINTÉTICO,anual,Frequentes ao ar livre,estetica,1,1,45,330,9,14,0.2000,3,0,1.0000,20,0,0,0,0,1,0,0,35,0,1,0,0,0
 A-063,SINTÉTICO,anual,Esporádicos ao ar livre,performance,1,1,30,690,1,1,0.0000,17,0,0.7500,5,0,0,0,0,0,1,0,45,0,0,1,0,0
 A-064,SINTÉTICO,anual,Novos,social,1,1,45,240,8,7,-0.0588,11,0,1.0000,10,0,0,0,1,0,0,0,55,0,0,0,1,0
-A-065,SINTÉTICO,anual,Novo em setembro,mente,1,0,355,9,4,0,-0.6667,13,0,0.0000,10,0,0,0,0,1,0,0,65,0,0,0,0,1
+A-065,SINTÉTICO,anual,Novos,mente,1,0,355,9,4,0,-0.6667,13,0,0.0000,10,0,0,0,0,1,0,0,65,0,0,0,0,1
 A-066,SINTÉTICO,anual,Sem treino,saude,1,1,35,990,0,0,0.0000,60,1,0.5000,0,0,0,0,0,0,1,0,25,1,0,0,0,0
 A-067,SINTÉTICO,anual,Treino em ambiente fechado,estetica,1,0,190,450,8,10,0.1000,1,0,0.2500,15,0,0,0,1,0,0,0,35,0,1,0,0,0
 A-068,SINTÉTICO,anual,Frequentes ao ar livre,performance,1,0,205,540,9,12,0.1304,5,0,0.7500,10,0,0,0,0,1,0,0,45,0,0,1,0,0
 A-069,SINTÉTICO,anual,Esporádicos ao ar livre,social,1,0,180,750,2,5,0.3333,16,0,0.7500,10,0,0,0,0,0,1,0,55,0,0,0,1,0
 A-070,SINTÉTICO,anual,Novos,mente,1,0,105,120,7,5,-0.1429,8,0,1.0000,5,0,0,0,1,0,0,0,65,0,0,0,0,1
-A-071,SINTÉTICO,anual,Novo em setembro,saude,1,0,360,4,5,0,-0.7143,6,0,0.7500,10,0,0,0,0,1,0,0,25,1,0,0,0,0
+A-071,SINTÉTICO,anual,Novos,saude,1,0,360,4,5,0,-0.7143,6,0,0.7500,10,0,0,0,0,1,0,0,25,1,0,0,0,0
 A-072,SINTÉTICO,anual,Sem treino,estetica,1,0,150,810,0,0,0.0000,60,1,0.5000,5,0,0,0,0,0,1,1,35,0,1,0,0,0
 A-073,SINTÉTICO,anual,Treino em ambiente fechado,performance,1,0,320,360,8,10,0.1000,5,0,0.2500,30,0,0,0,1,0,0,0,45,0,0,1,0,0
 A-074,SINTÉTICO,anual,Frequentes ao ar livre,social,1,0,135,570,16,16,0.0000,1,0,1.0000,10,0,0,0,0,1,0,0,55,0,0,0,1,0
 A-075,SINTÉTICO,anual,Esporádicos ao ar livre,mente,1,0,280,420,5,2,-0.3333,8,0,0.7500,5,0,0,0,0,0,1,0,65,0,0,0,0,1
 A-076,SINTÉTICO,anual,Novos,saude,1,0,245,240,10,7,-0.1579,5,0,0.5000,5,0,0,0,1,0,0,1,25,1,0,0,0,0
-A-077,SINTÉTICO,anual,Novo em setembro,estetica,1,0,355,9,4,0,-0.6667,11,0,0.7500,20,0,0,0,0,1,0,1,35,0,1,0,0,0
+A-077,SINTÉTICO,anual,Novos,estetica,1,0,355,9,4,0,-0.6667,11,0,0.7500,20,0,0,0,0,1,0,1,35,0,1,0,0,0
 A-078,SINTÉTICO,anual,Sem treino,performance,1,0,300,660,0,0,0.0000,60,1,0.5000,5,0,0,0,0,0,1,0,45,0,0,1,0,0
 A-079,SINTÉTICO,anual,Treino em ambiente fechado,social,1,0,180,630,15,15,0.0000,2,0,0.0000,25,0,0,0,1,0,0,0,55,0,0,0,1,0
 A-080,SINTÉTICO,anual,Frequentes ao ar livre,mente,1,0,85,840,16,12,-0.1333,4,0,1.0000,15,0,0,0,0,1,0,0,65,0,0,0,0,1
 A-081,SINTÉTICO,anual,Esporádicos ao ar livre,saude,1,0,130,660,1,2,0.2000,15,0,1.0000,5,0,0,0,0,0,1,0,25,1,0,0,0,0
 A-082,SINTÉTICO,anual,Novos,estetica,1,0,270,210,4,10,0.3750,14,0,0.5000,15,0,0,0,1,0,0,0,35,0,1,0,0,0
-A-083,SINTÉTICO,anual,Novo em setembro,performance,1,0,350,13,3,0,-0.6000,0,0,1.0000,15,0,1,0,0,1,0,0,45,0,0,1,0,0
+A-083,SINTÉTICO,anual,Novos,performance,1,0,350,13,3,0,-0.6000,0,0,1.0000,15,0,1,0,0,1,0,0,45,0,0,1,0,0
 A-084,SINTÉTICO,anual,Sem treino,social,1,0,165,600,0,0,0.0000,60,1,0.5000,0,0,0,0,0,0,1,0,55,0,0,0,1,0
 A-085,SINTÉTICO,anual,Treino em ambiente fechado,mente,1,0,210,690,9,10,0.0476,4,0,0.0000,30,0,0,0,1,0,0,0,65,0,0,0,0,1
 A-086,SINTÉTICO,anual,Frequentes ao ar livre,saude,1,0,65,630,13,14,0.0345,5,0,0.7500,10,0,0,0,0,1,0,0,25,1,0,0,0,0
 A-087,SINTÉTICO,anual,Esporádicos ao ar livre,estetica,1,0,140,990,2,2,0.0000,15,0,1.0000,10,0,0,0,0,0,1,0,35,0,1,0,0,0
 A-088,SINTÉTICO,anual,Novos,performance,1,0,335,180,6,3,-0.2727,10,0,0.2500,15,0,0,0,1,0,0,0,45,0,0,1,0,0
-A-089,SINTÉTICO,anual,Novo em setembro,social,1,0,340,23,2,0,-0.5000,9,0,1.0000,15,0,0,0,0,1,0,1,55,0,0,0,1,0
+A-089,SINTÉTICO,anual,Novos,social,1,0,340,23,2,0,-0.5000,9,0,1.0000,15,0,0,0,0,1,0,1,55,0,0,0,1,0
 A-090,SINTÉTICO,anual,Sem treino,mente,1,0,205,570,0,0,0.0000,60,1,0.5000,5,0,0,0,0,0,1,0,65,0,0,0,0,1
 A-091,SINTÉTICO,anual,Treino em ambiente fechado,saude,1,0,220,960,11,13,0.0769,5,0,0.0000,20,0,0,0,1,0,0,0,25,1,0,0,0,0
 A-092,SINTÉTICO,anual,Frequentes ao ar livre,estetica,1,0,285,570,14,13,-0.0345,3,0,1.0000,30,0,0,0,0,1,0,0,35,0,1,0,0,0
 A-093,SINTÉTICO,anual,Esporádicos ao ar livre,performance,1,0,275,1050,3,1,-0.3333,23,0,1.0000,0,0,0,0,0,0,1,0,45,0,0,1,0,0
 A-094,SINTÉTICO,anual,Novos,social,1,0,345,120,4,10,0.3750,1,0,1.0000,5,0,0,0,1,0,0,1,55,0,0,0,1,0
-A-095,SINTÉTICO,anual,Novo em setembro,mente,1,0,340,22,1,0,-0.3333,0,0,0.2500,5,0,0,0,0,1,0,0,65,0,0,0,0,1
+A-095,SINTÉTICO,anual,Novos,mente,1,0,340,22,1,0,-0.3333,0,0,0.2500,5,0,0,0,0,1,0,0,65,0,0,0,0,1
 A-096,SINTÉTICO,anual,Sem treino,saude,1,0,300,330,0,0,0.0000,60,1,0.5000,0,0,0,0,0,0,1,0,25,1,0,0,0,0
 A-097,SINTÉTICO,anual,Treino em ambiente fechado,estetica,1,0,195,660,9,10,0.0476,0,0,0.0000,30,0,0,0,1,0,0,0,35,0,1,0,0,0
 A-098,SINTÉTICO,anual,Frequentes ao ar livre,performance,1,0,125,930,9,9,0.0000,2,0,1.0000,10,0,1,0,0,1,0,0,45,0,0,1,0,0
 A-099,SINTÉTICO,anual,Esporádicos ao ar livre,social,1,0,165,540,3,3,0.0000,24,0,1.0000,5,0,0,0,0,0,1,0,55,0,0,0,1,0
 A-100,SINTÉTICO,anual,Novos,mente,1,0,100,180,4,3,-0.1111,0,0,0.5000,10,0,0,0,1,0,0,0,65,0,0,0,0,1
-A-101,SINTÉTICO,anual,Novo em setembro,saude,1,0,355,6,7,0,-0.7778,3,0,1.0000,5,0,0,0,0,1,0,0,25,1,0,0,0,0
+A-101,SINTÉTICO,anual,Novos,saude,1,0,355,6,7,0,-0.7778,3,0,1.0000,5,0,0,0,0,1,0,0,25,1,0,0,0,0
 A-102,SINTÉTICO,anual,Sem treino,estetica,1,0,145,840,0,0,0.0000,60,1,0.5000,0,0,0,0,0,0,1,0,35,0,1,0,0,0
 A-103,SINTÉTICO,anual,Treino em ambiente fechado,performance,1,0,240,810,13,13,0.0000,2,0,0.0000,20,0,0,0,1,0,0,0,45,0,0,1,0,0
 A-104,SINTÉTICO,anual,Frequentes ao ar livre,social,1,0,230,450,12,16,0.1333,4,0,1.0000,20,0,0,0,0,1,0,1,55,0,0,0,1,0
 A-105,SINTÉTICO,anual,Esporádicos ao ar livre,mente,1,0,85,480,5,2,-0.3333,23,0,0.7500,5,0,1,0,0,0,1,1,65,0,0,0,0,1
 A-106,SINTÉTICO,anual,Novos,saude,1,0,205,240,3,10,0.4667,4,0,0.0000,15,0,0,0,1,0,0,0,25,1,0,0,0,0
-A-107,SINTÉTICO,anual,Novo em setembro,estetica,1,0,360,1,8,0,-0.8000,10,0,0.2500,15,0,0,0,0,1,0,0,35,0,1,0,0,0
+A-107,SINTÉTICO,anual,Novos,estetica,1,0,360,1,8,0,-0.8000,10,0,0.2500,15,0,0,0,0,1,0,0,35,0,1,0,0,0
 A-108,SINTÉTICO,anual,Sem treino,performance,1,0,155,300,0,0,0.0000,60,1,0.5000,0,0,0,0,0,0,1,1,45,0,0,1,0,0
 A-109,SINTÉTICO,anual,Treino em ambiente fechado,social,1,0,215,630,15,13,-0.0667,4,0,0.0000,10,0,0,0,1,0,0,0,55,0,0,0,1,0
 A-110,SINTÉTICO,anual,Frequentes ao ar livre,mente,1,0,190,390,16,11,-0.1724,1,0,1.0000,20,0,0,0,0,1,0,0,65,0,0,0,0,1
 A-111,SINTÉTICO,anual,Esporádicos ao ar livre,saude,1,0,295,390,1,4,0.4286,21,0,0.7500,10,0,0,0,0,0,1,0,25,1,0,0,0,0
 A-112,SINTÉTICO,anual,Novos,estetica,1,0,315,240,8,3,-0.3846,14,0,0.7500,20,0,0,0,1,0,0,0,35,0,1,0,0,0
-A-113,SINTÉTICO,anual,Novo em setembro,performance,1,0,355,8,5,0,-0.7143,4,0,1.0000,5,0,0,0,0,1,0,0,45,0,0,1,0,0
+A-113,SINTÉTICO,anual,Novos,performance,1,0,355,8,5,0,-0.7143,4,0,1.0000,5,0,0,0,0,1,0,0,45,0,0,1,0,0
 A-114,SINTÉTICO,anual,Sem treino,social,1,0,245,360,0,0,0.0000,60,1,0.5000,0,0,0,0,0,0,1,0,55,0,0,0,1,0
 A-115,SINTÉTICO,anual,Treino em ambiente fechado,mente,1,0,175,390,10,11,0.0435,2,0,0.2500,25,0,0,0,1,0,0,1,65,0,0,0,0,1
 A-116,SINTÉTICO,anual,Frequentes ao ar livre,saude,1,0,190,330,13,14,0.0345,1,0,1.0000,30,0,0,0,0,1,0,0,25,1,0,0,0,0
 A-117,SINTÉTICO,anual,Esporádicos ao ar livre,estetica,1,0,220,630,3,5,0.2000,6,0,1.0000,5,0,1,0,0,0,1,0,35,0,1,0,0,0
 A-118,SINTÉTICO,anual,Novos,performance,1,0,360,90,10,10,0.0000,15,0,0.5000,20,0,0,0,1,0,0,0,45,0,0,1,0,0
-A-119,SINTÉTICO,anual,Novo em setembro,social,1,0,345,17,3,0,-0.6000,15,0,0.7500,5,0,0,0,0,1,0,0,55,0,0,0,1,0
+A-119,SINTÉTICO,anual,Novos,social,1,0,345,17,3,0,-0.6000,15,0,0.7500,5,0,0,0,0,1,0,0,55,0,0,0,1,0
 A-120,SINTÉTICO,anual,Sem treino,mente,1,0,310,690,0,0,0.0000,60,1,0.5000,0,0,0,0,0,0,1,0,65,0,0,0,0,1
 A-121,SINTÉTICO,anual,Treino em ambiente fechado,saude,1,0,250,1050,12,15,0.1034,4,0,0.0000,30,1,0,0,1,0,0,0,25,1,0,0,0,0
 A-122,SINTÉTICO,anual,Frequentes ao ar livre,estetica,1,1,30,840,14,16,0.0625,1,0,1.0000,20,1,0,0,0,1,0,0,35,0,1,0,0,0
 A-123,SINTÉTICO,anual,Esporádicos ao ar livre,performance,1,0,250,300,4,3,-0.1111,6,0,0.7500,5,1,0,0,0,0,1,0,45,0,0,1,0,0
 A-124,SINTÉTICO,anual,Novos,social,1,0,175,90,4,3,-0.1111,10,0,0.7500,10,1,0,0,1,0,0,0,55,0,0,0,1,0
-A-125,SINTÉTICO,anual,Novo em setembro,mente,1,0,345,19,3,0,-0.6000,6,0,0.7500,10,1,0,0,0,1,0,0,65,0,0,0,0,1
+A-125,SINTÉTICO,anual,Novos,mente,1,0,345,19,3,0,-0.6000,6,0,0.7500,10,1,0,0,0,1,0,0,65,0,0,0,0,1
 A-126,SINTÉTICO,anual,Sem treino,saude,1,0,65,450,0,0,0.0000,60,1,0.5000,0,1,0,0,0,0,1,0,25,1,0,0,0,0
 A-127,SINTÉTICO,anual,Treino em ambiente fechado,estetica,1,0,85,1050,15,15,0.0000,2,0,0.2500,30,1,0,0,1,0,0,0,35,0,1,0,0,0
 A-128,SINTÉTICO,anual,Frequentes ao ar livre,performance,1,0,85,900,9,15,0.2308,2,0,0.7500,25,1,0,0,0,1,0,0,45,0,0,1,0,0
 A-129,SINTÉTICO,anual,Esporádicos ao ar livre,social,1,0,330,690,5,2,-0.3333,20,0,1.0000,0,1,1,0,0,0,1,1,55,0,0,0,1,0
 A-130,SINTÉTICO,anual,Novos,mente,1,0,265,150,3,8,0.3846,13,0,0.5000,20,1,0,0,1,0,0,0,65,0,0,0,0,1
-A-131,SINTÉTICO,anual,Novo em setembro,saude,1,0,360,5,7,0,-0.7778,14,0,0.2500,20,1,0,0,0,1,0,0,25,1,0,0,0,0
+A-131,SINTÉTICO,anual,Novos,saude,1,0,360,5,7,0,-0.7778,14,0,0.2500,20,1,0,0,0,1,0,0,25,1,0,0,0,0
 A-132,SINTÉTICO,anual,Sem treino,estetica,1,1,10,1080,0,0,0.0000,60,1,0.5000,0,1,0,0,0,0,1,0,35,0,1,0,0,0
 A-133,SINTÉTICO,anual,Treino em ambiente fechado,performance,1,0,320,750,12,9,-0.1304,3,0,0.2500,30,1,0,0,1,0,0,0,45,0,0,1,0,0
 A-134,SINTÉTICO,anual,Frequentes ao ar livre,social,1,0,180,450,10,12,0.0833,2,0,1.0000,10,1,0,0,0,1,0,0,55,0,0,0,1,0

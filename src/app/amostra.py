@@ -21,6 +21,10 @@ N = 135
 SEMENTE = 20261217
 PERSONAS = ['Treino em ambiente fechado', 'Frequentes ao ar livre',
             'Esporádicos ao ar livre', 'Novos', 'Novo em setembro', 'Sem treino']
+# 'Novo em setembro' é só um subtipo interno do gerador (menos de 30 dias de casa).
+# Na base real, quem entrou em setembro é classificado como Novos (classificar_3009.py),
+# então o rótulo publicado na amostra é 'Novos': são cinco personas, como no deck.
+ROTULO = {'Novo em setembro': 'Novos'}
 OBJETIVOS = ['saude', 'estetica', 'performance', 'social', 'mente']
 
 
@@ -53,7 +57,7 @@ PERFIL = {
 
 
 def gerar_sinteticos(n=N, semente=SEMENTE):
-    """Perfis fictícios coerentes com a persona: quem é Sem treino não treina, quem é Novo em setembro tem menos de 30 dias."""
+    """Perfis fictícios coerentes com a persona: quem é Sem treino não treina; parte dos Novos tem menos de 30 dias."""
     g, linhas = Gerador(semente), []
     for i in range(n):
         persona, sit = PERSONAS[i % len(PERSONAS)], SITUACOES[(i // len(PERSONAS)) % len(SITUACOES)]
@@ -84,7 +88,7 @@ def gerar_sinteticos(n=N, semente=SEMENTE):
         canal = ['canal_app_store', 'canal_google_play', 'canal_web_cartao'][i % 3]
         row = {
             'codigo': f'A-{i + 1:03d}', 'origem_dados': 'SINTÉTICO',
-            'plano': plano, 'persona': persona, 'objetivo': objetivo,
+            'plano': plano, 'persona': ROTULO.get(persona, persona), 'objetivo': objetivo,
             'plano_anual': int(plano == 'anual'), 'anual_renova_60d': int(plano == 'anual' and dias <= 60),
             'dias_ate_renovacao': dias, 'tempo_casa_dias': tempo,
             'treinos_30d': atual, 'treinos_31_60d': anterior,

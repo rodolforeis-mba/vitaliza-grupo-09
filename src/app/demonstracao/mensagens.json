@@ -65,14 +65,14 @@
  },
  "A-005": {
   "variante_a": {
-   "titulo": "Boas-vindas à Vitaliza",
-   "texto": "Comece com o desafio de boas-vindas: 4 semanas de treinos guiados para deixar a sua rotina mais leve."
+   "titulo": "Um respiro na sua semana",
+   "texto": "O desafio de boas-vindas tem 4 semanas de treinos guiados, leves e no seu ritmo. Abra o app e comece pelo primeiro."
   },
   "variante_b": {
-   "titulo": "Um momento só seu",
-   "texto": "No desafio de boas-vindas, cada semana traz treinos guiados para aliviar a rotina. Abra o app e comece."
+   "titulo": "Sua rotina começa aqui",
+   "texto": "Abra o app e entre no desafio de boas-vindas: 4 semanas de treinos guiados para encaixar um momento seu na rotina."
   },
-  "prompt": "b96d033c3d91",
+  "prompt": "9d21ae7456be",
   "erros": {
    "variante_a": [],
    "variante_b": []
@@ -168,7 +168,7 @@
    "titulo": "Seus primeiros passos",
    "texto": "Abra o app e conheça o desafio de boas-vindas: um treino guiado de cada vez, por 4 semanas."
   },
-  "prompt": "6a3919c555b2",
+  "prompt": "4d1708ae80a2",
   "erros": {
    "variante_a": [],
    "variante_b": []
@@ -257,14 +257,14 @@
  },
  "A-017": {
   "variante_a": {
-   "titulo": "Boas-vindas! Por onde começar?",
-   "texto": "O desafio de boas-vindas mostra o primeiro passo: 4 semanas de treinos guiados no seu tempo."
+   "titulo": "Que tal o primeiro treino guiado?",
+   "texto": "O desafio de boas-vindas tem 4 semanas de treinos guiados para criar sua rotina, um passo de cada vez. Comece pelo app."
   },
   "variante_b": {
-   "titulo": "Seu primeiro treino guiado",
-   "texto": "Comece pelo desafio de boas-vindas e sinta-se bem desde a primeira semana. São 4 semanas no app."
+   "titulo": "Um começo do seu jeito",
+   "texto": "Entre no desafio de boas-vindas: 4 semanas de treinos guiados para você encontrar o seu ritmo. É só abrir o app."
   },
-  "prompt": "8c2d7593ae98",
+  "prompt": "fedae8f41ce5",
   "erros": {
    "variante_a": [],
    "variante_b": []
@@ -338,13 +338,13 @@
  "A-023": {
   "variante_a": {
    "titulo": "",
-   "texto": "Boas-vindas à Vitaliza! Para começar bem, o desafio de boas-vindas tem 4 semanas de treinos guiados que ajudam a criar a base para evoluir. Abra o app e veja o primeiro treino."
+   "texto": "Oi! Preparamos o desafio de boas-vindas: 4 semanas de treinos guiados para criar sua rotina e evoluir no seu ritmo. O primeiro passo é simples: abra o app e escolha o treino de hoje. 💪"
   },
   "variante_b": {
    "titulo": "",
-   "texto": "Começar com um plano faz diferença 👟 No desafio de boas-vindas, você recebe treinos guiados nas primeiras 4 semanas, um passo de cada vez. Topa começar pelo app?"
+   "texto": "Que tal começar com um treino guiado? No desafio de boas-vindas são 4 semanas para montar sua rotina, um treino de cada vez. Abra o app e veja o primeiro."
   },
-  "prompt": "b31d59801675",
+  "prompt": "31099d63a702",
   "erros": {
    "variante_a": [],
    "variante_b": []
@@ -418,13 +418,13 @@
  "A-029": {
   "variante_a": {
    "titulo": "",
-   "texto": "Boas-vindas à Vitaliza! O desafio de boas-vindas tem 4 semanas de treinos guiados para criar sua rotina. Que tal chamar alguém para começar junto? Abra o app e escolham o primeiro."
+   "texto": "Oi! O desafio de boas-vindas tem 4 semanas de treinos guiados para criar sua rotina. Que tal chamar alguém para treinar junto? Abra o app e comece pelo primeiro treino."
   },
   "variante_b": {
    "titulo": "",
-   "texto": "Começar é mais fácil com um roteiro 😉 No desafio de boas-vindas, cada uma das primeiras 4 semanas tem treinos guiados, no seu ritmo. Topa ver no app?"
+   "texto": "Começar fica mais leve com um plano: no desafio de boas-vindas são 4 semanas de treinos guiados, no seu ritmo. Abra o app e escolha o treino de hoje."
   },
-  "prompt": "0f73f6f0390f",
+  "prompt": "9421e564f0e5",
   "erros": {
    "variante_a": [],
    "variante_b": []
@@ -481,14 +481,14 @@
  },
  "A-035": {
   "variante_a": {
-   "titulo": "Boas-vindas, no seu tempo",
-   "texto": "O desafio de boas-vindas tem 4 semanas de treinos guiados para trazer leveza à sua rotina."
+   "titulo": "Um momento seu na semana",
+   "texto": "No desafio de boas-vindas são 4 semanas de treinos guiados para criar uma rotina leve. Abra o app e comece."
   },
   "variante_b": {
-   "titulo": "Comece pelo mais simples",
-   "texto": "Abra o app e entre no desafio de boas-vindas. Um treino guiado por vez, para relaxar."
+   "titulo": "Comece no seu ritmo",
+   "texto": "O desafio de boas-vindas guia seus primeiros treinos por 4 semanas. Escolha o primeiro no app."
   },
-  "prompt": "d879053631c2",
+  "prompt": "2bb8175634f0",
   "erros": {
    "variante_a": [],
    "variante_b": []

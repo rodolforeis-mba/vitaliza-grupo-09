@@ -120,7 +120,8 @@ class TestMensagem(unittest.TestCase):
         bruto = pd.read_csv(N.DEMO / 'amostra.csv')
         sem = bruto[bruto.persona.eq('Sem treino')]
         self.assertTrue(sem.treinos_30d.add(sem.treinos_31_60d).eq(0).all())
-        self.assertTrue(bruto[bruto.persona.eq('Novo em setembro')].tempo_casa_dias.lt(30).all())
+        self.assertEqual(set(bruto.persona), {'Treino em ambiente fechado', 'Frequentes ao ar livre', 'Esporádicos ao ar livre', 'Novos', 'Sem treino'})
+        self.assertTrue(bruto[bruto.tempo_casa_dias.lt(30)].persona.eq('Novos').all())
         self.assertTrue(bruto[bruto.plano.eq('mensal')].dias_ate_renovacao.le(30).all())
         self.assertEqual(set(X.canal_contato) - {''}, {'WhatsApp', 'push e e-mail', 'CS'})
 
