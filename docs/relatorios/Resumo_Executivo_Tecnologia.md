@@ -64,4 +64,4 @@ Exemplo (pessoa fictícia A-003, Esporádicos ao ar livre, mensal, risco alto, W
 
 - O score fica acima da saída real no mensal. Por isso ele serve para ordenar quem contatar, e o volume esperado usa a taxa observada.
 - O efeito no WhatsApp, o desafio por perfil e o piloto do anual ainda não foram medidos: são premissas a testar.
-- As mensagens da demonstração foram geradas antes e salvas, porque o professor dispensou a chamada à API nesta entrega.
+- As mensagens da demonstração foram geradas antes e salvas, porque o professor de Tecnologia, Prof. Cesar, dispensou a chamada à API nesta entrega.

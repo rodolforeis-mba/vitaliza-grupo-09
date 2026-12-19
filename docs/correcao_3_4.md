@@ -16,4 +16,4 @@ python src/personas/personas_3_4.py
 - [x] Todas as 714 saídas com motivo identificado nos eventos de setembro.
 - [x] Receita estimada (R$ 441,9 mil) próxima da receita líquida de setembro (R$ 436,4 mil).
 - [x] Somente tabelas agregadas.
-- [ ] Ações propostas para cada persona: aprovação da Gabriela e ligação com o plano de intervenção de Negócios.
+- [x] Ações propostas para cada persona: [revisão da Gabriela em 12/12](https://github.com/rodolforeis-mba/vitaliza-grupo-09/pull/7#pullrequestreview-6314829864) e aprovação em 18/12, com as ações alinhadas ao plano de intervenção (Board Deck, slide 3: personas; slide 5: segmento × persona).

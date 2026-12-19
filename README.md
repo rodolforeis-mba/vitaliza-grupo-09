@@ -20,7 +20,7 @@ Projeto do MBA IA for Business do Inteli (Módulo 2) sobre a saída de assinante
 | **Tecnologia · Adequação ao problema (20%)** | App em `src/app/` (abre sem chave e sem dados brutos, ver abaixo) · testes em `tests/` · Board Deck, anexo A2 (captura da tela) |
 | **Anexos do Board Deck** | A · [Diario_Decisoes.md](docs/relatorios/Diario_Decisoes.md) · B · [Registro_Uso_IA.md](docs/relatorios/Registro_Uso_IA.md) · planilha do ROI acima |
 
-**Sobre a API de IA:** o professor de Tecnologia dispensou a chamada à API na entrega. As mensagens da demonstração foram geradas antes, com o mesmo prompt do app, e ficam salvas em `src/app/demonstracao/mensagens.json`. Com uma chave `ANTHROPIC_API_KEY` no `.env`, o app também gera ao vivo (Diário, entrada 3).
+**Sobre a API de IA:** o professor de Tecnologia, Prof. Cesar, dispensou em aula a chamada à API na entrega (16–17/12). As mensagens da demonstração foram geradas antes, com o mesmo prompt do app, e ficam salvas em `src/app/demonstracao/mensagens.json`. Com uma chave `ANTHROPIC_API_KEY` no `.env`, o app também gera ao vivo (Diário, entrada 3). Essa chamada ao vivo usa o mesmo prompt e a mesma validação; nos testes, ela roda com um cliente simulado, porque nenhuma chave real foi usada na entrega.
 
 ## Entrega final (20/12/2026)
 

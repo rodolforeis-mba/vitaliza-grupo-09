@@ -18,4 +18,4 @@ Leva cerca de seis minutos, porque também reproduz o K-Means da etapa 1 para co
 - [x] Estabilidade, sensibilidade à tendência e comparação com a etapa 1.
 - [x] Saída de setembro cruzada só depois de formar os grupos, separando a renovação desligada.
 - [x] Somente tabelas agregadas, sem identificadores.
-- [ ] Análise e aprovação da Gabriela, inclusive dos nomes dos grupos.
+- [x] Análise e aprovação da Gabriela, inclusive dos nomes dos grupos: [PR #4 aprovado em 12/12](https://github.com/rodolforeis-mba/vitaliza-grupo-09/pull/4#pullrequestreview-6314552166), com o ajuste do texto sobre a escolha do K.

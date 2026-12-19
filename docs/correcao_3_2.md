@@ -28,5 +28,5 @@ Leva cerca de quatro minutos. As saídas são agregadas; dados individuais não 
 - [x] Gráficos conferidos e resultados interpretados no relatório.
 - [x] Somente tabelas agregadas, sem textos originais nem identificadores.
 - [x] Gabriel leu 200 objetivos classificados em 10/12 e não apontou correções.
-- [ ] O grupo aprova as três medidas propostas para o item 3.3.
-- [ ] Revisão formal da Gabriela.
+- [x] O grupo aprova as três medidas propostas para o item 3.3: aplicadas no PR #4, aprovado pela Gabriela em 12/12 e integrado à main.
+- [x] Revisão formal da Gabriela: [PR #3 aprovado em 10/12](https://github.com/rodolforeis-mba/vitaliza-grupo-09/pull/3#pullrequestreview-6291236799), com a reprodução das saídas e a conferência dos números do relatório.

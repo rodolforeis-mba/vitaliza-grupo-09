@@ -386,7 +386,8 @@ tabela(s, 0.6, 1.75, 12.13, [
     ['O modelo envelhece: o treino de 2026 tem choques pontuais (preço e GPS)', 'Contatos fora de quem ia sair; o ROI cai junto com a precisão',
      'AUC do retrato seguinte abaixo de 0,60 no mensal', 'Retreinar a cada retrato de 60 dias, com a saída observada'],
 ], [3.2, 3.15, 2.85, 2.93], tam=12, alturas=[0.42, 0.95, 0.95, 0.85, 0.85])
-texto(s, 0.6, 6.0, 12.1, 0.9, [[('Por que estes e não outros: ', {'negrito': True}), ('cada um derruba uma premissa do ROI. Os 3,5 pp foram medidos sobre um controle com 14,6% de saída; o público do plano sai 11,1%. O teto do CRM é respeitado pelo desenho. A demonstração limita os campos enviados à IA, mas isso, por si só, não comprova conformidade com a LGPD: uma operação real exige validação de base legal, governança, acesso e retenção.', {})]], tam=11)
+texto(s, 0.6, 6.0, 12.1, 0.9, [[('Por que estes e não outros: ', {'negrito': True}), ('cada um derruba uma premissa do ROI. Os 3,5 pp foram medidos sobre um controle com 14,6% de saída; o público do plano sai 11,1%. O teto do CRM é respeitado pelo desenho. A demonstração limita os campos enviados à IA, mas isso, por si só, não comprova conformidade com a LGPD: uma operação real exige validação de base legal, governança, acesso e retenção.', {})],
+    [('Fora desta entrega: ', {'negrito': True}), ('o objetivo 5 do case, medir se texto e imagem (posts, chamados de suporte e mapas de calor) melhoram a previsão. Do texto, o modelo usa só o objetivo declarado no cadastro (Modelo_Preditivo.md, limites).', {})]], tam=10)
 
 # ------------------------------------------------------------------ anexos
 s = prs.slides.add_slide(BRANCO_LAYOUT)
@@ -463,7 +464,7 @@ tabela(s, 0.6, 1.75, 12.13, [
     ['08/12', 'Personas', 'Ar livre × ambiente fechado; risco pelo modelo', 'K=5 do Artefato 1', 'Devolutiva da etapa 1'],
     ['12/12', 'Efeito da campanha', 'Uplift por sorteio (ITT, 14.120)', 'Comparar quem abriu a mensagem', 'Só o sorteio separa efeito de seleção'],
     ['12/12', 'CS no anual', 'Piloto com controle, efeito zero no ROI', 'Contar o anual como ganho', 'Revisão do PR 6; cupom acordou o anual'],
-    ['16–17/12', 'Uso da API de IA', 'Mensagens salvas no app', 'Chamar a API a cada mensagem', 'Orientação do professor de Tecnologia'],
+    ['16–17/12', 'Uso da API de IA', 'Mensagens salvas no app', 'Chamar a API a cada mensagem', 'Orientação do Prof. Cesar (Tecnologia)'],
     ['17/12', 'D1 · Quando agir', 'Antes, pelo score (B)', 'No cancelamento (A)', 'A alcança 30% das saídas'],
     ['17/12', 'D2 · Renovação desligada', 'Sem desafio na onda 1; religação só em piloto (A6)', 'Ligação do CS para todos', '28,6% saem com ou sem mensagem'],
     ['17/12', 'D4 · Oferta', 'Um desafio por perfil', 'Mesmo desafio para todos', 'Rubrica penaliza oferta única'],
@@ -476,7 +477,7 @@ tabela(s, 0.6, 1.75, 12.13, [
     ['Ferramenta · uso', 'O que a IA propôs', 'O que o grupo fez', 'Motivo'],
     ['Claude Code (Opus 5.5) · modelo e regra de contato', 'Corte pela capacidade do CRM: 1.500 WhatsApp e 300 CS', 'Manteve; PR 11 aprovado na revisão', 'Os tetos do case limitam o alcance, não o score'],
     ['Claude Code · amostra pública do app', 'Assinantes reais, sem ID e com valores arredondados', 'Descartou: trocou por dados sintéticos', 'Revisão do PR 12 achou linhas únicas na amostra'],
-    ['Claude Code · mensagens', 'Gerar pela API do Claude Haiku 5.5', 'Mudou: mensagens escritas no Claude Code e salvas no app', 'O professor dispensou a API; o prompt é o mesmo'],
+    ['Claude Code · mensagens', 'Gerar pela API do Claude Haiku 5.5', 'Mudou: mensagens escritas no Claude Code e salvas no app', 'O Prof. Cesar dispensou a API; o prompt é o mesmo'],
     ['Claude Code · simulador', 'Tirar a cobrança recusada, com peso de sinal trocado', 'Manteve, sem retreinar o modelo', 'Só 238 casos no treino'],
     ['Claude Code · decisões D1 a D4', 'Desafio de recomeço para Sem treino', 'Manteve (17/12)', 'Desafio longo é demais para quem está parado'],
     ['Claude Code · ROI e deck', 'Corte de referência de 50% para comparar com o adotado', 'Manteve como referência no anexo', 'Sem registro da frase de 24/11, a comparação usa dados do teste'],
