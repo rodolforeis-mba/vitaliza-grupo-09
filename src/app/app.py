@@ -279,8 +279,17 @@ def _(N, aba, milhar, mo, pd):
     _contato = _p.canal_contato.ne("")
     _kpi = lambda rot, v, nota: f'<div class="vt-cartao"><p class="apoio">{rot}</p><p class="vt-num" style="font-size:1.8rem">{v}</p><p class="apoio">{nota}</p></div>'
     _nomes = {"WhatsApp": "WhatsApp", "push e e-mail": "Push e e-mail", "CS": "Ligação do CS (piloto)"}
+    # Cada linha mostra o canal e, embaixo, o desafio: sem isso, os canais se repetiam sem explicação.
+    _ordem = {"WhatsApp": 0, "push e e-mail": 1, "CS": 2}
+    _p = _p.assign(_g=_p.canal_contato.map(_ordem).fillna(_p.decisao.str.startswith("controle").map({True: 3, False: 4}))).sort_values(["_g", "assinantes"], ascending=[True, False])
+    def _rotulo(l):
+        if l.canal_contato:
+            return f'<b>{_nomes[l.canal_contato]}</b><br><small class="apoio">{l.oferta[:1].upper() + l.oferta[1:]}</small>'
+        if l.decisao.startswith("controle"):
+            return '<b>Grupo de controle</b><br><small class="apoio">Sorteado para medir o efeito</small>'
+        return '<b>Não contatar</b><br><small class="apoio">Renovação desligada ou anual longe da renovação</small>'
     _linhas = "".join(
-        f'<div><span>{_nomes.get(l.canal_contato) or ("Grupo de controle" if l.decisao.startswith("controle") else "Não contatar")}</span>'
+        f'<div><span>{_rotulo(l)}</span>'
         f'<div class="vt-barra"><i style="width:{100 * l.assinantes / _p.assinantes.max():.1f}%"></i></div>'
         f'<span class="n forte">{milhar(l.assinantes)}</span><span class="n apoio">{f"R$ {milhar(l.custo_contato_rs)}" if l.canal_contato else "sem custo"}</span></div>' for l in _p.itertuples())
     mo.Html(f"""<div class="vt"><div class="vt-kpis">
